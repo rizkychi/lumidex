@@ -6,8 +6,11 @@ const asset = (p) => `${BASE}assets/${p}`
 const LUMI = data.lumi
 const ELEMENTS = data.elements
 const CHART = data.type_chart
+const TRAINERS = data.trainer_skills || []
+const PAGE = 48
+const QUALITIES = ['White', 'Green', 'Blue', 'Purple', 'Gold', 'Color']
 
-/* Display labels for elements, matching the game */
+/* Display labels for elements, matching the game UI */
 const DISPLAY = {
   Neutral: 'Normal',
   Lighting: 'Electric',
@@ -21,6 +24,24 @@ const displayEl = (n) => DISPLAY[n] || n
 const elFile = (n) => n.toLowerCase()
 /* Rarity quality "Color" is displayed as "Rainbow" */
 const qlabel = (q) => (q === 'Color' ? 'Rainbow' : q)
+
+const ECOLOR = {}
+ELEMENTS.forEach((e) => {
+  ECOLOR[e.name] = e.color
+})
+
+function initials(name) {
+  const p = (name || '').replace(/[^A-Za-z ]/g, ' ').trim().split(/\s+/)
+  return (p.length > 1 && p[1] ? p[0][0] + p[1][0] : (name || '??').slice(0, 2)).toUpperCase()
+}
+/* Element-colour tinted gradient, as in the old design (tint(l, pct)) */
+function tintStyle(l, pct) {
+  const c1 = ECOLOR[l.types[0]] || '#EEE'
+  const c2 = l.types[1] ? ECOLOR[l.types[1]] : c1
+  return {
+    background: `linear-gradient(135deg, color-mix(in srgb, ${c1} ${pct}%, var(--card)) 0%, color-mix(in srgb, ${c2} ${pct}%, var(--card)) 100%)`,
+  }
+}
 
 const MISSING_SKILL_ICONS = new Set([
   'Bright_1002901',
@@ -45,52 +66,7 @@ LUMI.forEach((l) => {
   })
 })
 const CAPY = byId.get(100101)
-
-/* Editorial masthead portraits: Capy large, plus four more Lumi */
-const MASTHEAD_IDS = [100101, 106501, 101701, 108501, 100801]
-const MASTHEAD_ACCENTS = ['sage', 'peach', 'lavender', 'mint', 'butter']
-
-function Masthead({ onOpen }) {
-  const portraits = MASTHEAD_IDS.map((id) => byId.get(id)).filter(Boolean)
-  const [hero, ...rest] = portraits
-  return (
-    <section className="masthead" aria-label="LumiDex masthead">
-      <div className="masthead-title">
-        <p className="masthead-kicker">A picture encyclopedia for Lumi Master</p>
-        <h1 className="masthead-wordmark">LumiDex</h1>
-        <p className="masthead-sub">
-          Every Lumi, their skills, evolutions, teams and where to find them —
-          built from the game&apos;s own data and art.
-        </p>
-      </div>
-      <div className="masthead-portraits" aria-label="Featured portraits">
-        {hero && (
-          <button
-            type="button"
-            className="masthead-hero"
-            onClick={() => onOpen(hero.id)}
-            aria-label={`Open ${hero.name_en}`}
-          >
-            <img src={asset(`avatar/${hero.id}.webp`)} alt={`${hero.name_en} portrait`} />
-            <span>{hero.name_en}</span>
-          </button>
-        )}
-        {rest.map((l, i) => (
-          <button
-            key={l.id}
-            type="button"
-            className={`masthead-mini accent-${MASTHEAD_ACCENTS[(i + 1) % MASTHEAD_ACCENTS.length]}`}
-            onClick={() => onOpen(l.id)}
-            aria-label={`Open ${l.name_en}`}
-          >
-            <img src={asset(`avatar/${l.id}.webp`)} alt={`${l.name_en} portrait`} loading="lazy" />
-            <span>{l.name_en}</span>
-          </button>
-        ))}
-      </div>
-    </section>
-  )
-}
+const TEAM_LUMI = LUMI.filter((l) => (l.teams || []).length > 0)
 
 const ACQ_LABELS = {
   spin: 'Spin / Gacha',
@@ -102,19 +78,57 @@ const ACQ_LABELS = {
 }
 const ACQ_ORDER = ['spin', 'pokedex', 'wild', 'evolution', 'season_limited', 'unknown']
 
-function ElIcon({ name }) {
+const uniqDex = new Set(LUMI.map((l) => l.pokedex_id)).size
+const uniqSkills = (() => {
+  const s = new Set()
+  LUMI.forEach((l) => {
+    ;[l.normal_attack, l.active_skill, ...(l.skill_pool1 || []), ...(l.skill_pool2 || []), ...(l.skill_pool3 || [])].forEach(
+      (sk) => {
+        if (sk?.name_en && sk.name_en !== 'Basic Attack') s.add(sk.name_en)
+      }
+    )
+  })
+  return s.size
+})()
+
+function ElIcon({ name, size }) {
+  const k = elFile(name)
+  const cls = `eicon${size === 'lg' ? ' lg' : size === 'sm' ? ' sm' : ''}`
+  const hide = (e) => {
+    e.currentTarget.style.display = 'none'
+  }
   return (
-    <span className="el-icon" aria-hidden="true">
-      <img className="el-bg" src={asset(`element_bg/${elFile(name)}.webp`)} alt="" loading="lazy" />
-      <img className="el-fg" src={asset(`element/${elFile(name)}.webp`)} alt="" loading="lazy" />
+    <span className={cls} aria-hidden="true">
+      <img className="ebg" src={asset(`element_bg/${k}.webp`)} alt="" loading="lazy" onError={hide} />
+      <img className="esym" src={asset(`element/${k}.webp`)} alt="" loading="lazy" onError={hide} />
     </span>
   )
 }
 
-function TypePill({ name }) {
+function AllIcon({ sm }) {
   return (
-    <span className="type-pill">
-      <ElIcon name={name} />
+    <span className={`eicon all${sm ? ' sm' : ''}`} aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect x="4" y="4" width="7" height="7" rx="2" />
+        <rect x="13" y="4" width="7" height="7" rx="2" />
+        <rect x="4" y="13" width="7" height="7" rx="2" />
+        <rect x="13" y="13" width="7" height="7" rx="2" />
+      </svg>
+    </span>
+  )
+}
+
+function TypeBadge({ name }) {
+  return (
+    <span className="badge el">
+      <ElIcon name={name} size="sm" />
       {displayEl(name)}
     </span>
   )
@@ -124,18 +138,148 @@ function SkillIcon({ icon, name }) {
   const [err, setErr] = useState(false)
   if (!icon || MISSING_SKILL_ICONS.has(icon) || err) {
     return (
-      <span className="skill-icon-fallback" aria-hidden="true">
-        {(name || 'S').charAt(0)}
+      <span className="skicon" aria-hidden="true">
+        <span className="ph">{initials(name || 'Skill')}</span>
       </span>
     )
   }
   return (
+    <span className="skicon">
+      <img src={asset(`skill_icon/${icon}.webp`)} alt="" loading="lazy" onError={() => setErr(true)} />
+    </span>
+  )
+}
+
+function Athumb({ lumi }) {
+  return (
+    <span className="athumb" style={tintStyle(lumi, 55)}>
+      <span className="init">{initials(lumi.name_en)}</span>
+      <img
+        src={asset(`avatar/${lumi.id}.webp`)}
+        alt=""
+        loading="lazy"
+        onError={(e) => {
+          e.currentTarget.style.display = 'none'
+        }}
+      />
+    </span>
+  )
+}
+
+function TrainerIcon({ trainer }) {
+  if (!trainer) return null
+  return (
     <img
-      src={asset(`skill_icon/${icon}.webp`)}
+      src={asset(`trainer_skill/TrainerSkill_${String(trainer.id).padStart(2, '0')}.webp`)}
       alt=""
       loading="lazy"
-      onError={() => setErr(true)}
+      onError={(e) => {
+        e.currentTarget.style.display = 'none'
+      }}
     />
+  )
+}
+
+/* The old design's Lumi card (cardHTML), used for Featured and the LumiDex grid */
+function LumiCard({ lumi, onOpen }) {
+  const sig = lumi.active_skill
+  return (
+    <button type="button" className="lcard" onClick={() => onOpen(lumi.id)}>
+      <span className="art" style={tintStyle(lumi, 42)}>
+        <span className="init">{initials(lumi.name_en)}</span>
+        <img
+          src={asset(`avatar/${lumi.id}.webp`)}
+          alt={`${lumi.name_en} artwork`}
+          loading="lazy"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none'
+          }}
+        />
+      </span>
+      <span className="top">
+        <span className="nm">
+          <b>{lumi.name_en}</b>
+          <span>ID {lumi.id}</span>
+        </span>
+        <span className="dexno">
+          Dex
+          <br />#{lumi.pokedex_id}
+        </span>
+      </span>
+      <span className="badges">
+        {lumi.types.map((t) => (
+          <TypeBadge key={t} name={t} />
+        ))}
+        <span className="badge soft">Genius: {lumi.genius}</span>
+        {lumi.teams?.length ? <span className="badge team">Official team</span> : null}
+      </span>
+      <span className="sig">
+        Active skill: <b>{sig?.name_en || '—'}</b>
+        {lumi.battle_passive ? (
+          <>
+            {' · '}Battle passive: <b>{lumi.battle_passive.name_en}</b>
+          </>
+        ) : null}
+        {lumi.home_passive ? (
+          <>
+            {' · '}Home passive: <b>{lumi.home_passive.name_en}</b>
+          </>
+        ) : null}
+      </span>
+      <span className="ministats">
+        <div>
+          <span>HP</span>
+          <b>{lumi.hp ? lumi.hp[1] : '—'}</b>
+        </div>
+        <div>
+          <span>ATK</span>
+          <b>{lumi.atk ? lumi.atk[1] : '—'}</b>
+        </div>
+        <div>
+          <span>DEF</span>
+          <b>{lumi.def ? lumi.def[1] : '—'}</b>
+        </div>
+        <div>
+          <span>BST</span>
+          <b>{lumi.bst_max}</b>
+        </div>
+      </span>
+    </button>
+  )
+}
+
+/* The old design's official team card */
+function TeamCard({ lumi, team, index, onOpen }) {
+  return (
+    <div className="teamcard">
+      <div className="thead">
+        <b>Team {index + 1}</b>
+        <span className="badge soft">for {lumi.name_en}</span>
+        {team.trainer && (
+          <span className="trainer-chip">
+            <TrainerIcon trainer={team.trainer} />
+            {team.trainer.name_en}
+          </span>
+        )}
+      </div>
+      <div className="members">
+        {team.members.map((m) => {
+          const ml = byId.get(m.id)
+          if (!ml) return null
+          return (
+            <button key={m.id} type="button" className="member" onClick={() => onOpen(ml.id)}>
+              <Athumb lumi={ml} />
+              <span>
+                <b>{ml.name_en}</b>
+                <span>
+                  {ml.types.map(displayEl).join(' / ')} · Skill: {m.skill_name_en}
+                </span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
   )
 }
 
@@ -165,186 +309,6 @@ function costText(s) {
   if (!s.cost || !s.cost.length) return '—'
   const parts = s.cost.filter((c) => c)
   return parts.length ? parts.join(' + ') : '—'
-}
-
-function LumiCard({ lumi, onOpen }) {
-  return (
-    <button type="button" className="lumi-card" onClick={() => onOpen(lumi.id)}>
-      <img className="avatar" src={asset(`avatar/${lumi.id}.webp`)} alt={`${lumi.name_en} portrait`} loading="lazy" />
-      <h3>{lumi.name_en}</h3>
-      <div className="type-row">
-        {lumi.types.map((t) => (
-          <TypePill key={t} name={t} />
-        ))}
-      </div>
-      <div className="rarity-chips">
-        {(lumi.rarity?.qualities || []).map((q) => (
-          <span key={q.quality_id} className={`qchip q-${qlabel(q.quality)}`}>
-            {qlabel(q.quality)}
-          </span>
-        ))}
-      </div>
-      <div className="bst">BST {lumi.bst_max}</div>
-    </button>
-  )
-}
-
-function TeamCard({ team, onOpen }) {
-  return (
-    <div className="team-card">
-      <b>Official recommended team</b>
-      <div className="team-members">
-        {team.members.map((m) => {
-          const ml = byId.get(m.id)
-          return ml ? (
-            <button key={m.id} type="button" className="mini-lumi" onClick={() => onOpen(m.id)}>
-              <img src={asset(`avatar/${m.id}.webp`)} alt="" loading="lazy" />
-              {m.name_en} · {m.skill_name_en}
-            </button>
-          ) : (
-            <span key={m.id} className="mini-lumi">
-              {m.name_en} · {m.skill_name_en}
-            </span>
-          )
-        })}
-      </div>
-      {team.trainer && (
-        <div className="trainer-line">
-          <img
-            src={asset(`trainer_skill/TrainerSkill_${String(team.trainer.id).padStart(2, '0')}.webp`)}
-            alt={`${team.trainer.name_en} icon`}
-            loading="lazy"
-          />
-          <span><b>Trainer Skill: {team.trainer.name_en}</b> — {team.trainer.des_en}</span>
-        </div>
-      )}
-    </div>
-  )
-}
-
-const TEAM_LUMI = [...LUMI]
-  .filter((l) => (l.teams || []).length > 0)
-  .sort((a, b) => a.name_en.localeCompare(b.name_en))
-
-function TeamsSection({ onOpen }) {
-  const [selId, setSelId] = useState(TEAM_LUMI[0]?.id)
-  const sel = TEAM_LUMI.find((l) => l.id === selId) || TEAM_LUMI[0]
-  return (
-    <section id="teams" aria-label="Teams">
-      <h2>Teams</h2>
-      <p>
-        Official recommended teams from the game — {data.meta?.official_teams_total || 591} teams
-        for {TEAM_LUMI.length} Lumi. Pick a Lumi to see its official teams.
-      </p>
-      <div className="teams-picker">
-        <label htmlFor="team-lumi">Lumi</label>
-        <select
-          id="team-lumi"
-          value={sel?.id}
-          onChange={(e) => setSelId(Number(e.target.value))}
-          aria-label="Pick a Lumi to see its official teams"
-        >
-          {TEAM_LUMI.map((l) => (
-            <option key={l.id} value={l.id}>
-              {l.name_en} ({(l.teams || []).length} team{(l.teams || []).length === 1 ? '' : 's'})
-            </option>
-          ))}
-        </select>
-        <span className="teams-count">
-          {sel ? `${sel.teams.length} team${sel.teams.length === 1 ? '' : 's'} for ${sel.name_en}` : ''}
-        </span>
-      </div>
-      {sel && (
-        <div className="teams-showcase">
-          <button type="button" className="mini-lumi" onClick={() => onOpen(sel.id)}>
-            <img src={asset(`avatar/${sel.id}.webp`)} alt="" loading="lazy" />
-            {sel.name_en}
-          </button>
-          {sel.teams.map((team) => (
-            <TeamCard key={team.team_id} team={team} onOpen={onOpen} />
-          ))}
-        </div>
-      )}
-    </section>
-  )
-}
-
-function TrainersSection() {
-  return (
-    <section id="trainers" aria-label="Trainers">
-      <h2>Trainers</h2>
-      <p>The 5 Trainer Skills from the game.</p>
-      <div className="trainers-grid">
-        {(data.trainer_skills || []).map((t) => (
-          <div key={t.id} className="trainer-card">
-            <img
-              src={asset(`trainer_skill/TrainerSkill_${String(t.id).padStart(2, '0')}.webp`)}
-              alt={`${t.name_en} icon`}
-              loading="lazy"
-            />
-            <h3>{t.name_en}</h3>
-            <p>{t.des_en}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function TypeChart() {
-  const names = ELEMENTS.map((e) => e.name)
-  return (
-    <section id="type-chart" aria-label="Type chart">
-      <h2>Type Chart</h2>
-      <p>
-        How each attacking element fares against each defending element. There
-        is no immunity in this chart.
-      </p>
-      <div className="chart-wrap">
-        <table className="chart">
-          <thead>
-            <tr>
-              <th>Attack ↓ / Defend →</th>
-              {names.map((n) => (
-                <th key={n}>
-                  <span className="chart-el">
-                    <ElIcon name={n} />
-                    {displayEl(n)}
-                  </span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {names.map((atk) => (
-              <tr key={atk}>
-                <th>
-                  <span className="chart-el">
-                    <ElIcon name={atk} />
-                    {displayEl(atk)}
-                  </span>
-                </th>
-                {names.map((def) => {
-                  const v = CHART[atk][def]
-                  const cls = v === 1.6 ? 'se' : v === 0.625 ? 'res' : 'norm'
-                  return (
-                    <td key={def} className={cls} title={`${displayEl(atk)} vs ${displayEl(def)}: ${v}×`}>
-                      {v === 1 ? '–' : v}
-                    </td>
-                  )
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="chart-legend">
-        <span><span className="legend-swatch" style={{ background: '#cfe8c6' }} />1.6× Super-effective</span>
-        <span><span className="legend-swatch" style={{ background: '#fffdf7', border: '1px solid #e3d9c3' }} />1.0× Normal</span>
-        <span><span className="legend-swatch" style={{ background: '#f3d3c8' }} />0.625× Resisted</span>
-      </div>
-    </section>
-  )
 }
 
 function DetailView({ lumi, onOpen, onBack }) {
@@ -402,11 +366,11 @@ function DetailView({ lumi, onOpen, onBack }) {
           <p className="meta-line">
             <b>Pokedex #{lumi.pokedex_id}</b>
             {lumi.model ? ` · ${lumi.model}` : ''}
-            {lumi.genius ? ` · ${lumi.genius === 1 || lumi.genius === 'Battle' ? 'Battle' : lumi.genius}` : ''}
+            {lumi.genius ? ` · ${lumi.genius}` : ''}
           </p>
           <div className="type-row" style={{ justifyContent: 'flex-start' }}>
             {lumi.types.map((t) => (
-              <TypePill key={t} name={t} />
+              <TypeBadge key={t} name={t} />
             ))}
           </div>
           {lumi.story_en && <p className="story">{lumi.story_en}</p>}
@@ -427,11 +391,11 @@ function DetailView({ lumi, onOpen, onBack }) {
             ) : null}
             {r.limited_edition ? (
               <>
-                {' '}<span className="badge-limited">Limited Edition</span>
+                {' '}<span className="badge lim">Limited Edition</span>
               </>
             ) : null}
           </p>
-          <p className="meta-line" style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>
+          <p className="meta-line" style={{ fontSize: '0.85rem', color: 'var(--ink2)' }}>
             Quality bands —{' '}
             {bands.map((b) => `${b.label} ${b.range}`).join(' · ')}
           </p>
@@ -467,22 +431,21 @@ function DetailView({ lumi, onOpen, onBack }) {
                 <tr>
                   <th>Skill</th>
                   <th>Description</th>
-                  <th>Power</th>
-                  <th>Cost</th>
+                  <th className="num">Power</th>
+                  <th className="num">Cost</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((s, i) => (
                   <tr key={`${s.id}-${i}`}>
-                    <td>
-                      <div className="skill-cell">
-                        <SkillIcon icon={s.icon} name={s.name_en} />
-                        <span>
-                          <span className="skill-name">{s.name_en || s.group}</span>
-                          <br />
-                          <span className="skill-group">{s.group}</span>
+                    <td className="nm">
+                      <span className="skcell">
+                        <SkillIcon icon={s.icon} name={s.name_en || s.group} />
+                        <span className="sktxt">
+                          <span className="slot">{s.group}</span>
+                          {s.name_en || '—'}
                         </span>
-                      </div>
+                      </span>
                     </td>
                     <td>{s.des_en || '—'}</td>
                     <td className="num">{powerText(s)}</td>
@@ -537,35 +500,64 @@ function DetailView({ lumi, onOpen, onBack }) {
             <p>No acquisition recorded in the extracted 2.0.0 data</p>
           ) : (
             acqGroups.map((g) => (
-              <div key={g.source} className="acq-group">
-                <span className="acq-label">{ACQ_LABELS[g.source]}</span>
-                {g.lines.map((line, i) => (
-                  <p key={i}>{line}</p>
-                ))}
+              <div key={g.source} className="acqgroup">
+                <span className="acqlabel" data-src={g.source}>{ACQ_LABELS[g.source]}</span>
+                <ul className="acqlist">
+                  {g.lines.map((line, i) => (
+                    <li key={i}>{line}</li>
+                  ))}
+                </ul>
               </div>
             ))
           )}
         </section>
 
         <section aria-label="Teams">
-          <h2>Teams</h2>
           {officialTeams.length > 0 ? (
-            officialTeams.map((team) => (
-              <TeamCard key={team.team_id} team={team} onOpen={onOpen} />
-            ))
+            <>
+              <h2>
+                Official Recommended Teams <span className="tag official">Game data</span>
+              </h2>
+              <div className="teamgrid" style={{ gridTemplateColumns: '1fr' }}>
+                {officialTeams.map((team, i) => (
+                  <TeamCard key={team.team_id} lumi={lumi} team={team} index={i} onOpen={onOpen} />
+                ))}
+              </div>
+              <p className="note">
+                The three teams above are the game's own <i>LumiRecommendedTeam</i> data — members,
+                chosen skills and trainer skill exactly as in the table.
+              </p>
+            </>
           ) : (
             <>
-              <p className="computed-note">
-                No official recommended team for this Lumi. These are computed
-                partner suggestions based on type coverage, not official teams.
+              <h2>
+                Weakness Cover Partners <span className="tag computed">Computed suggestion</span>
+              </h2>
+              <p className="note" style={{ margin: '0 0 11px' }}>
+                This Lumi has <b>no official team</b> in the game data. The partners below are
+                computed from the type chart: their element is <b>super effective (1.6×)</b> against
+                the elements {lumi.name_en} is weak to (
+                {(lumi.weak_vs || []).map(displayEl).join(', ')}) — they threaten back the types
+                that threaten {lumi.name_en}.
               </p>
-              <div className="team-members">
-                {computed.map((p) => (
-                  <button key={p.id} type="button" className="mini-lumi" onClick={() => onOpen(p.id)}>
-                    <img src={asset(`avatar/${p.id}.webp`)} alt="" loading="lazy" />
-                    {p.name_en}
-                  </button>
-                ))}
+              <div className="covergrid">
+                {computed.map((c) => {
+                  const hits = (lumi.weak_vs || []).filter((w) =>
+                    c.types.some((t) => (CHART[t] || {})[w] > 1)
+                  )
+                  return (
+                    <button key={c.id} type="button" className="member" onClick={() => onOpen(c.id)}>
+                      <Athumb lumi={c} />
+                      <span>
+                        <b>{c.name_en}</b>
+                        <span>
+                          {c.types.map(displayEl).join(' / ')} · Super effective vs:{' '}
+                          {hits.map(displayEl).join(', ')}
+                        </span>
+                      </span>
+                    </button>
+                  )
+                })}
               </div>
             </>
           )}
@@ -575,19 +567,301 @@ function DetailView({ lumi, onOpen, onBack }) {
   )
 }
 
+function TypeChart() {
+  const names = ELEMENTS.map((e) => e.name)
+  return (
+    <section className="block" id="types" aria-label="Type chart">
+      <div className="sec-head">
+        <h2>Type Chart — 17 Elements</h2>
+        <p className="sub">
+          From the <i>LumiTypeCounter</i> table in the game data, an attack has only three possible
+          results: <b>super effective 1.6×</b>, <b>normal 1.0×</b>, or <b>resisted 0.625×</b>. There
+          is no immunity (0×) in this chart.
+        </p>
+      </div>
+      <div className="chart-wrap">
+        <table className="chart">
+          <thead>
+            <tr>
+              <th>Attack ↓ / Defend →</th>
+              {names.map((n) => (
+                <th key={n}>
+                  <span className="chart-el">
+                    <ElIcon name={n} />
+                    {displayEl(n)}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {names.map((atk) => (
+              <tr key={atk}>
+                <th>
+                  <span className="chart-el">
+                    <ElIcon name={atk} />
+                    {displayEl(atk)}
+                  </span>
+                </th>
+                {names.map((def) => {
+                  const v = CHART[atk][def]
+                  const cls = v === 1.6 ? 'se' : v === 0.625 ? 'res' : 'norm'
+                  return (
+                    <td key={def} className={cls} title={`${displayEl(atk)} vs ${displayEl(def)}: ${v}×`}>
+                      {v === 1 ? '–' : v}
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="chart-legend">
+        <span><span className="legend-swatch" style={{ background: '#cfe8c6' }} />1.6× Super-effective</span>
+        <span><span className="legend-swatch" style={{ background: '#fffdf7', border: '1px solid #e3d9c3' }} />1.0× Normal</span>
+        <span><span className="legend-swatch" style={{ background: '#f3d3c8' }} />0.625× Resisted</span>
+      </div>
+      <div className="sec-head" style={{ marginTop: 34 }}>
+        <h3 style={{ fontSize: 22 }}>Trainer Skills</h3>
+        <p className="sub">
+          The five trainer skills from the <i>TrainerSkill</i> table — one trainer skill accompanies
+          every official recommended team.
+        </p>
+      </div>
+      <div className="trainers">
+        {TRAINERS.map((t) => (
+          <div key={t.id} className="tcard">
+            <span className="ic">
+              <img
+                src={asset(`trainer_skill/TrainerSkill_${String(t.id).padStart(2, '0')}.webp`)}
+                alt=""
+                loading="lazy"
+              />
+            </span>
+            <b>{t.name_en}</b>
+            <p>{t.des_en}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function TeamsSection({ onOpen }) {
+  const [q, setQ] = useState('')
+  const pool = TEAM_LUMI.filter(
+    (l) => !q.trim() || l.name_en.toLowerCase().includes(q.trim().toLowerCase())
+  )
+  const show = pool.slice(0, 6)
+  return (
+    <section className="block" id="teams" aria-label="Official recommended teams">
+      <div className="sec-head">
+        <h2>Official Recommended Teams</h2>
+        <p className="sub">
+          The game's own <i>LumiRecommendedTeam</i> data: <b>{TEAM_LUMI.length} Lumi</b> each have{' '}
+          <b>3 official teams</b> ({data.meta?.official_teams_total || 591} teams in total) — the
+          Lumi itself, two partners, a chosen skill for each member, and one trainer skill. Search
+          for a Lumi to see its official teams.
+        </p>
+      </div>
+      <div className="toolbar">
+        <div className="searchrow">
+          <label className="searchbox">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.8-3.8" />
+            </svg>
+            <input
+              type="search"
+              placeholder="Search a Lumi with an official team… (e.g. Chickadet, Flaricat, Charwyn)"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              aria-label="Search a Lumi with an official team"
+            />
+          </label>
+        </div>
+        <p className="resultline">
+          <span>
+            {q.trim()
+              ? `${pool.length} Lumi with official teams match your search`
+              : `Showing ${Math.min(6, TEAM_LUMI.length)} of ${TEAM_LUMI.length} Lumi with official teams — search to find others`}
+          </span>
+        </p>
+      </div>
+      <div>
+        {show.length === 0 ? (
+          <div className="empty">
+            That Lumi has no official team in the game data (or the name was not found).
+            <br />
+            Open any Lumi detail page to see its weakness cover partners.
+          </div>
+        ) : (
+          show.map((l) => (
+            <div key={l.id}>
+              <h3 style={{ fontSize: 19, margin: '22px 0 4px' }}>
+                {l.name_en}{' '}
+                <span style={{ color: 'var(--ink2)', fontSize: 14 }}>
+                  {l.types.map(displayEl).join(' / ')}
+                </span>
+              </h3>
+              <div className="teamgrid">
+                {l.teams.map((t, i) => (
+                  <TeamCard key={t.team_id} lumi={l} team={t} index={i} onOpen={onOpen} />
+                ))}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+      <p className="note">
+        The other {LUMI.length - TEAM_LUMI.length} Lumi have no official team in the game data.
+        Their detail pages instead show <b>weakness cover partners</b> — suggestions computed from
+        the type chart, always labelled as computed, never as official teams.
+      </p>
+    </section>
+  )
+}
+
+const GUIDES = [
+  {
+    cat: 'Battle Strategies',
+    title: 'Understanding the Type Chart',
+    teaser: 'Just three numbers: 1.6×, 1.0× and 0.625× — and no immunities.',
+    body: '<p>The Lumi Master type chart (the <i>LumiTypeCounter</i> table) is much simpler than in most similar games. Every attacking–defending element pair produces exactly one of three multipliers:</p><ul><li><b>1.6×</b> — super effective.</li><li><b>1.0×</b> — normal.</li><li><b>0.625×</b> — resisted.</li></ul><p>There is no 0× immunity in this chart, so no attack is ever completely wasted. Each Lumi\'s weaknesses and resistances are computed from this chart based on its element(s) and shown on its detail page as <b>Weak to</b> and <b>Resists</b>. Use the type chart explorer above to check one attacking element against every defending element.</p>',
+  },
+  {
+    cat: 'Beginner Guides',
+    title: 'How to Read a Lumi Page',
+    teaser: 'Basic attack, active skill, Pools 1–3, and two kinds of passive.',
+    body: '<p>Every Lumi in the game data carries the same skill structure:</p><ul><li><b>Basic Attack</b> — the normal attack. In the game table it has no name or description, only a Power value.</li><li><b>Active skill</b> — the Lumi\'s signature skill (one).</li><li><b>Pools 1, 2 and 3</b> — groups of skills the Lumi can learn, usually two skills per pool.</li><li><b>Battle passive</b> — a passive that works in battle (287 Lumi have one).</li><li><b>Home passive</b> — a production bonus at Home, such as Blessing, Crafting or Farming speed +30–45% (all 71 Genius: Work Lumi have one).</li></ul><p>In every skill table, <b>Power</b> and <b>Cost</b> are separate columns holding the raw values from the game tables (<i>SkillPowerList</i> and <i>SkillCost</i>): Power shows the first value of the list, and Cost shows the list joined with “ + ” — a dash means the value is 0 or empty. Stats are shown as min–max ranges exactly as in the data, and BST is the max stat total.</p>',
+  },
+  {
+    cat: 'Battle Strategies',
+    title: 'Official Teams vs Computed Suggestions',
+    teaser: 'Which recommendations come from the game, and which the wiki computes.',
+    body: '<p>This wiki keeps two things strictly separate:</p><ul><li><b>Official recommended teams</b> — from the game\'s own <i>LumiRecommendedTeam</i> table. 197 Lumi each have exactly 3 teams: the Lumi itself + 2 partners, a chosen skill for each member, and 1 trainer skill (Shield, Healing, Inspire, Purify or Exert).</li><li><b>Weakness cover partners</b> — for the 167 Lumi with no official team, the wiki computes partners whose element is super effective (1.6×) against the elements that threaten that Lumi, so they can threaten its counters back. These are <b>computed suggestions</b>, always labelled as such, and are not official game data.</li></ul><p>When in doubt, prefer the official team — it is the lineup the game itself provides.</p>',
+  },
+  {
+    cat: 'Home & Management',
+    title: 'Genius: Battle and Work',
+    teaser: 'Two innate talents that split Lumi between the arena and Home.',
+    body: '<p>The <b>Genius</b> field in the game data splits all 364 Lumi into two clean groups:</p><ul><li><b>Genius: Battle</b> — 293 Lumi. Almost all of them (287) have a battle passive, and none of them has a home passive.</li><li><b>Genius: Work</b> — 71 Lumi. All of them have a home passive (bonuses to blessing, crafting, farming, mining and similar production speeds) and none has a battle passive.</li></ul><p>So when assigning Lumi to work at Home, filter the LumiDex by <b>Genius: Work</b> and read each home passive — that is where its production bonus is written, exactly as in the game data.</p>',
+  },
+]
+
+function GuidesSection() {
+  const [open, setOpen] = useState(null)
+  useEffect(() => {
+    if (open === null) return
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(null)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  const g = open !== null ? GUIDES[open] : null
+  return (
+    <>
+      <section className="block" id="guides" aria-label="Guides and articles">
+        <div className="sec-head">
+          <h2>Guides &amp; Articles</h2>
+          <p className="sub">
+            Battle basics drawn only from the extracted game data — the type chart, skills, official
+            teams and passives. No invented mechanics.
+          </p>
+        </div>
+        <div className="guides">
+          {GUIDES.map((gd, i) => (
+            <button key={gd.title} type="button" className="gcard" onClick={() => setOpen(i)}>
+              <span className="cat">{gd.cat}</span>
+              <b>{gd.title}</b>
+              <p>{gd.teaser}</p>
+            </button>
+          ))}
+        </div>
+      </section>
+      {g && (
+        <div
+          className="overlay open"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setOpen(null)
+          }}
+        >
+          <div className="sheet" role="dialog" aria-modal="true">
+            <div className="sheethead">
+              <div>
+                <span className="cat">{g.cat}</span>
+                <h2 style={{ marginTop: 4 }}>{g.title}</h2>
+              </div>
+              <button className="closebtn" type="button" onClick={() => setOpen(null)} aria-label="Close guide">
+                ✕
+              </button>
+            </div>
+            <div className="sheetbody">
+              <article className="guide-body" dangerouslySetInnerHTML={{ __html: g.body }} />
+              <p className="note">
+                Last updated: follows the extracted game data, version 2.0.0. Related: see the{' '}
+                <a href="#types" onClick={() => setOpen(null)}>Type Chart</a> and{' '}
+                <a href="#teams" onClick={() => setOpen(null)}>Official Teams</a> sections on the
+                main page.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
+
 function parseHash() {
   const m = window.location.hash.match(/#\/lumi\/(\d+)/)
   return m ? Number(m[1]) : null
+}
+
+function MagnifierIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.8-3.8" />
+    </svg>
+  )
+}
+
+function MoonIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 13.2A8.5 8.5 0 0 1 10.8 4 8.5 8.5 0 1 0 20 13.2Z" />
+    </svg>
+  )
+}
+
+function LogoMark() {
+  return (
+    <svg className="mark" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="#DDEBD2" />
+      <path d="M24 38c-7-4.5-11-9.6-11-16.2C13 15 18 10.5 24 10c6-.5 11 4 11 10.8C35 28.4 31 33.5 24 38Z" fill="#789A78" />
+      <path d="M24 36V16" stroke="#F8F3E8" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M24 24c-3.5-.4-6-2.4-7-5.4 3.2.2 5.7 1.9 7 5.4Zm0 5c3.5-.4 6-2.4 7-5.4-3.2.2-5.7 1.9-7 5.4Z" fill="#F8F3E8" />
+    </svg>
+  )
 }
 
 export default function App() {
   const [dusk, setDusk] = useState(false)
   const [detailId, setDetailId] = useState(parseHash)
   const [search, setSearch] = useState('')
-  const [elementFilter, setElementFilter] = useState('All')
-  const [rarityFilter, setRarityFilter] = useState('All')
-  const [sort, setSort] = useState('name')
+  const [welcomeQ, setWelcomeQ] = useState('')
+  const [elementFilter, setElementFilter] = useState('')
+  const [rarityFilter, setRarityFilter] = useState('')
+  const [flags, setFlags] = useState({})
+  const [sort, setSort] = useState('dex')
   const [filtersOpen, setFiltersOpen] = useState(false)
+  const [shown, setShown] = useState(PAGE)
 
   useEffect(() => {
     const onHash = () => setDetailId(parseHash())
@@ -604,230 +878,450 @@ export default function App() {
     window.location.hash = ''
     setDetailId(null)
   }
+  const navTo = (id) => {
+    goList()
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    }, 60)
+  }
 
   const featured = useMemo(
-    () => [...LUMI].sort((a, b) => b.bst_max - a.bst_max).slice(0, 8),
-    []
-  )
-  const wildCount = useMemo(
     () =>
-      LUMI.filter((l) => (l.acquisition_v3 || []).some((e) => e.source === 'wild'))
-        .length,
+      [...LUMI]
+        .sort((a, b) => b.bst_max - a.bst_max || a.pokedex_id - b.pokedex_id || a.id - b.id)
+        .slice(0, 8),
     []
   )
-  const rarityCounts = useMemo(() => {
-    const counts = {}
-    LUMI.forEach((l) =>
-      (l.rarity?.qualities || []).forEach((q) => {
-        counts[q.quality] = (counts[q.quality] || 0) + 1
-      })
-    )
-    return counts
-  }, [])
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
-    let list = LUMI.filter((l) => {
-      if (q && !l.name_en.toLowerCase().includes(q)) return false
-      if (elementFilter !== 'All' && !l.types.includes(elementFilter)) return false
-      if (
-        rarityFilter !== 'All' &&
-        !(l.rarity?.qualities || []).some((x) => x.quality === rarityFilter)
-      )
+    const list = LUMI.filter((l) => {
+      if (elementFilter && !l.types.includes(elementFilter)) return false
+      if (rarityFilter && !(l.rarity?.qualities || []).some((x) => x.quality === rarityFilter))
         return false
+      if (flags.team && !(l.teams || []).length) return false
+      if (flags.Battle && l.genius !== 'Battle') return false
+      if (flags.Work && l.genius !== 'Work') return false
+      if (flags.dual && l.types.length < 2) return false
+      if (q) {
+        const hay = [
+          l.name_en,
+          String(l.id),
+          ...l.types,
+          ...l.types.map(displayEl),
+          ...skillRows(l).map((s) => s.name_en || ''),
+        ]
+          .join(' ')
+          .toLowerCase()
+        if (!hay.includes(q)) return false
+      }
       return true
     })
-    if (sort === 'name') list = [...list].sort((a, b) => a.name_en.localeCompare(b.name_en))
-    if (sort === 'bst') list = [...list].sort((a, b) => b.bst_max - a.bst_max)
-    if (sort === 'pokedex') list = [...list].sort((a, b) => a.pokedex_id - b.pokedex_id)
-    return list
-  }, [search, elementFilter, rarityFilter, sort])
+    const sorted = [...list]
+    if (sort === 'name') sorted.sort((a, b) => a.name_en.localeCompare(b.name_en))
+    else if (sort === 'bst') sorted.sort((a, b) => b.bst_max - a.bst_max)
+    else if (sort === 'atk') sorted.sort((a, b) => (b.atk?.[1] || 0) - (a.atk?.[1] || 0))
+    else if (sort === 'hp') sorted.sort((a, b) => (b.hp?.[1] || 0) - (a.hp?.[1] || 0))
+    else if (sort === 'def') sorted.sort((a, b) => (b.def?.[1] || 0) - (a.def?.[1] || 0))
+    else if (sort === 'id') sorted.sort((a, b) => a.id - b.id)
+    else sorted.sort((a, b) => a.pokedex_id - b.pokedex_id || a.id - b.id)
+    return sorted
+  }, [search, elementFilter, rarityFilter, flags, sort])
 
-  const pickElement = (name) => {
+  const shownList = filtered.slice(0, shown)
+  const resultText =
+    `Showing ${Math.min(shown, filtered.length)} of ${filtered.length} matching Lumi (${LUMI.length} total)` +
+    (elementFilter ? ` · element ${displayEl(elementFilter)}` : '') +
+    (rarityFilter ? ` · rarity ${qlabel(rarityFilter)}` : '') +
+    (search.trim() ? ` · search "${search.trim()}"` : '')
+
+  const pickElement = (name, scroll) => {
     setElementFilter(name)
+    setShown(PAGE)
     setFiltersOpen(false)
-    document.getElementById('lumidex')?.scrollIntoView({ behavior: 'smooth' })
+    if (scroll) document.getElementById('lumidex')?.scrollIntoView({ behavior: 'smooth' })
+  }
+  const toggleFlag = (f) => {
+    setFlags((prev) => ({ ...prev, [f]: !prev[f] }))
+    setShown(PAGE)
+  }
+  const clearFilters = () => {
+    setSearch('')
+    setWelcomeQ('')
+    setElementFilter('')
+    setRarityFilter('')
+    setFlags({})
+    setSort('dex')
+    setShown(PAGE)
   }
 
   const detailLumi = detailId ? byId.get(detailId) : null
 
   return (
     <div className={dusk ? 'app dusk' : 'app'}>
-      <header className="topnav">
-        <button type="button" className="logo" onClick={goList} aria-label="LumiDex home">
-          <img src={CAPY ? asset(`avatar/${CAPY.id}.webp`) : ''} alt="" />
-          <span>LumiDex</span>
-        </button>
-        <nav className="nav-links" aria-label="Sections">
-          <a href="#lumidex">LumiDex</a>
-          <a href="#type-chart">Type Chart</a>
-          <a href="#teams">Teams</a>
-          <a href="#trainers">Trainers</a>
-        </nav>
-        <button
-          type="button"
-          className="theme-toggle"
-          onClick={() => setDusk((d) => !d)}
-          aria-label={dusk ? 'Switch to light theme' : 'Switch to Dusk theme'}
-        >
-          {dusk ? '☀ Light' : '☾ Dusk'}
-        </button>
+      <header className="topbar">
+        <div className="topbar-in">
+          <button type="button" className="logo" onClick={goList} aria-label="LumiDex — home">
+            <LogoMark />
+            LumiDex
+          </button>
+          <nav className="mainnav" aria-label="Main navigation">
+            <a
+              href="#featured"
+              onClick={(e) => {
+                e.preventDefault()
+                navTo('featured')
+              }}
+            >
+              Featured
+            </a>
+            <a
+              href="#lumidex"
+              onClick={(e) => {
+                e.preventDefault()
+                navTo('lumidex')
+              }}
+            >
+              LumiDex
+            </a>
+            <a
+              href="#types"
+              onClick={(e) => {
+                e.preventDefault()
+                navTo('types')
+              }}
+            >
+              Type Chart
+            </a>
+            <a
+              href="#teams"
+              onClick={(e) => {
+                e.preventDefault()
+                navTo('teams')
+              }}
+            >
+              Teams
+            </a>
+            <a
+              href="#guides"
+              onClick={(e) => {
+                e.preventDefault()
+                navTo('guides')
+              }}
+            >
+              Guides
+            </a>
+          </nav>
+          <button
+            className="themebtn"
+            type="button"
+            onClick={() => setDusk((d) => !d)}
+            aria-pressed={dusk}
+          >
+            <MoonIcon />
+            <span>{dusk ? 'Day' : 'Dusk'}</span>
+          </button>
+        </div>
       </header>
 
       {detailLumi ? (
         <DetailView lumi={detailLumi} onOpen={openDetail} onBack={goList} />
       ) : (
         <main className="page">
-          <Masthead onOpen={openDetail} />
-          <section className="welcome" aria-label="Welcome">
-            <div className="welcome-text">
+          <header className="welcome" id="home">
+            <div className="welcome-copy">
+              <span className="eyebrow">Fan Encyclopedia for Lumi Master</span>
               <h1>Welcome to the World of Lumia!</h1>
-              <p>LumiDex is a picture encyclopedia for Lumi Master.</p>
-              <div className="search-row">
-                <input
-                  type="search"
-                  placeholder="Search a Lumi…"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      document.getElementById('lumidex')?.scrollIntoView({ behavior: 'smooth' })
-                    }
-                  }}
-                  aria-label="Search Lumi"
-                />
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => document.getElementById('lumidex')?.scrollIntoView({ behavior: 'smooth' })}
-                >
-                  Search
+              <p className="lede">
+                LumiDex is a picture encyclopedia for Lumi Master. Browse every Lumi with its real
+                game artwork, element, stats and skills, learn the type chart, and find the official
+                recommended teams — all taken straight from the version 2.0.0 game data.
+              </p>
+              <form
+                className="welcome-search"
+                role="search"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  setSearch(welcomeQ.trim())
+                  setShown(PAGE)
+                  document.getElementById('lumidex')?.scrollIntoView({ behavior: 'smooth' })
+                }}
+              >
+                <label className="searchbox">
+                  <MagnifierIcon />
+                  <input
+                    type="search"
+                    placeholder="Search for a Lumi, item, region..."
+                    value={welcomeQ}
+                    onChange={(e) => setWelcomeQ(e.target.value)}
+                    aria-label="Search Lumi"
+                  />
+                </label>
+                <button className="btn" type="submit">
+                  Search Lumi
                 </button>
+              </form>
+              <div className="welcomestats">
+                <div>
+                  <b>{LUMI.length}</b>
+                  <span>Lumi</span>
+                </div>
+                <div>
+                  <b>{uniqDex}</b>
+                  <span>unique Pokedex entries</span>
+                </div>
+                <div>
+                  <b>{ELEMENTS.length}</b>
+                  <span>elements</span>
+                </div>
+                <div>
+                  <b>{uniqSkills}</b>
+                  <span>unique skills</span>
+                </div>
+                <div>
+                  <b>{data.meta?.official_teams_total || 591}</b>
+                  <span>official teams</span>
+                </div>
+                <div>
+                  <b>{TRAINERS.length}</b>
+                  <span>trainer skills</span>
+                </div>
               </div>
-              <div className="stats-row">
-                <div className="stat"><b>{LUMI.length}</b><span>Lumi</span></div>
-                <div className="stat"><b>{ELEMENTS.length}</b><span>Elements</span></div>
-                <div className="stat"><b>{data.meta?.official_teams_total || 591}</b><span>Official Teams</span></div>
-                <div className="stat"><b>{wildCount}</b><span>Wild Catch</span></div>
-              </div>
-              <p className="strip-label">Browse by element</p>
-              <div className="element-strip" aria-label="Browse by element">
+              <div className="elstrip" role="group" aria-label="Browse Lumi by element">
+                <span className="elcap">Browse by element</span>
                 {ELEMENTS.map((e) => (
                   <button
                     key={e.id}
                     type="button"
-                    className={`el-chip${elementFilter === e.name ? ' active' : ''}`}
-                    onClick={() => pickElement(elementFilter === e.name ? 'All' : e.name)}
-                    title={`Filter by ${displayEl(e.name)}`}
+                    className="elbtn"
+                    onClick={() => pickElement(e.name, true)}
+                    title={`Filter the LumiDex by ${displayEl(e.name)}`}
+                    aria-label={`Filter the LumiDex by ${displayEl(e.name)}`}
                   >
                     <ElIcon name={e.name} />
-                    {displayEl(e.name)}
                   </button>
                 ))}
               </div>
             </div>
             {CAPY && (
-              <figure className="welcome-hero">
-                <button type="button" onClick={() => openDetail(CAPY.id)} aria-label="Open Capy">
-                  <img src={asset(`avatar/${CAPY.id}.webp`)} alt="Capy portrait" />
-                </button>
-                <figcaption>Meet Capy — tap to open</figcaption>
-              </figure>
+              <button
+                type="button"
+                className="welcome-art"
+                style={tintStyle(CAPY, 42)}
+                onClick={() => openDetail(CAPY.id)}
+                aria-label="Open the encyclopedia page for Capy"
+              >
+                <span className="init">{initials(CAPY.name_en)}</span>
+                <img
+                  src={asset(`avatar/${CAPY.id}.webp`)}
+                  alt="Capy artwork"
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none'
+                  }}
+                />
+                <span className="cap">
+                  {CAPY.name_en} · Dex #{CAPY.pokedex_id}
+                </span>
+              </button>
             )}
-          </section>
+          </header>
 
-          <section id="featured" aria-label="Featured Lumi">
-            <h2>Featured Lumi</h2>
-            <p>The 8 highest-BST Lumi in the extracted 2.0.0 data.</p>
-            <div className="featured-grid">
+          <section className="block" id="featured" style={{ marginTop: 40 }} aria-label="Featured Lumi">
+            <div className="sec-head">
+              <h2>Featured Lumi</h2>
+              <p className="sub">
+                The eight Lumi with the highest max stat total (BST) in the game data — collectible
+                cards to start your exploration. Click any card to open its encyclopedia page.
+              </p>
+            </div>
+            <div className="grid">
               {featured.map((l) => (
                 <LumiCard key={l.id} lumi={l} onOpen={openDetail} />
               ))}
             </div>
           </section>
 
-          <section id="lumidex" aria-label="LumiDex">
-            <h2>LumiDex</h2>
+          <section className="block" id="lumidex" aria-label="LumiDex">
+            <div className="sec-head">
+              <h2>LumiDex — All Lumi</h2>
+              <p className="sub">
+                The complete collection: all 364 Lumi from Lumi Master 2.0.0 with their real in-game
+                artwork. Filter by element or by rarity quality — White, Green, Blue, Purple, Gold
+                and Rainbow — and open any Lumi for its score range, evolution and how to obtain it.
+              </p>
+            </div>
             <button
+              className="filtertoggle"
               type="button"
-              className="btn filters-toggle"
               onClick={() => setFiltersOpen((o) => !o)}
               aria-expanded={filtersOpen}
+              aria-controls="sidepanel"
             >
-              {filtersOpen ? 'Hide Filters' : 'Filters & Search'}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8L4 5Z" />
+              </svg>
+              <span>Filters &amp; search</span>
+              <span className="fcount">{filtered.length} Lumi</span>
+              <svg className="fchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </button>
-            <div className="dex-layout">
-              <aside className={`sidebar${filtersOpen ? ' open' : ''}`} aria-label="Filters">
-                <h3>Search</h3>
-                <input
-                  type="search"
-                  placeholder="Search a Lumi…"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  aria-label="Search Lumi"
-                />
-                <h3>Type</h3>
-                <div className="pill-wrap type-grid">
+            <div className="dexlayout">
+              <aside
+                className={`sidepanel${filtersOpen ? ' open' : ''}`}
+                id="sidepanel"
+                aria-label="LumiDex search and filters"
+              >
+                <div className="panelhead">
+                  <span>Search &amp; filters</span>
                   <button
+                    className="panelclose"
                     type="button"
-                    className={`pill${elementFilter === 'All' ? ' active' : ''}`}
-                    onClick={() => pickElement('All')}
+                    onClick={() => setFiltersOpen(false)}
+                    aria-label="Close filters"
                   >
-                    All
+                    ✕
                   </button>
-                  {ELEMENTS.map((e) => (
-                    <button
-                      key={e.id}
-                      type="button"
-                      className={`pill${elementFilter === e.name ? ' active' : ''}`}
-                      onClick={() => pickElement(e.name)}
-                    >
-                      <ElIcon name={e.name} />
-                      {displayEl(e.name)}
-                    </button>
-                  ))}
                 </div>
-                <h3>Rarity</h3>
-                <div className="pill-wrap">
-                  <button
-                    type="button"
-                    className={`pill${rarityFilter === 'All' ? ' active' : ''}`}
-                    onClick={() => { setRarityFilter('All'); setFiltersOpen(false) }}
-                  >
-                    All
-                  </button>
-                  {(data.meta?.quality_bands || []).map((b) => (
-                    <button
-                      key={b.quality_id}
-                      type="button"
-                      className={`pill${rarityFilter === b.quality ? ' active' : ''}`}
-                      onClick={() => { setRarityFilter(b.quality); setFiltersOpen(false) }}
-                    >
-                      {qlabel(b.quality)} ({rarityCounts[b.quality] || 0})
-                    </button>
-                  ))}
+                <div className="searchwrap">
+                  <label className="searchbox">
+                    <MagnifierIcon />
+                    <input
+                      type="search"
+                      placeholder="Search name or skill… (e.g. Capy, Leech Seed)"
+                      value={search}
+                      onChange={(e) => {
+                        setSearch(e.target.value)
+                        setShown(PAGE)
+                      }}
+                      aria-label="Search Lumi by name or skill"
+                    />
+                  </label>
                 </div>
-                <h3>Sort</h3>
-                <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort Lumi">
-                  <option value="name">Name (A–Z)</option>
-                  <option value="bst">Highest BST</option>
-                  <option value="pokedex">Pokedex #</option>
+                <select
+                  className="sortsel"
+                  value={sort}
+                  onChange={(e) => {
+                    setSort(e.target.value)
+                    setShown(PAGE)
+                  }}
+                  aria-label="Sort"
+                >
+                  <option value="dex">Sort: Pokedex No.</option>
+                  <option value="id">Sort: Lumi ID</option>
+                  <option value="name">Sort: Name A–Z</option>
+                  <option value="bst">Sort: Highest BST</option>
+                  <option value="atk">Sort: Highest ATK</option>
+                  <option value="hp">Sort: Highest HP</option>
+                  <option value="def">Sort: Highest DEF</option>
                 </select>
-              </aside>
-              <div className="dex-main">
-                <p className="result-line">
-                  {filtered.length} Lumi
-                  {elementFilter !== 'All' ? ` · ${displayEl(elementFilter)}` : ''}
-                  {rarityFilter !== 'All' ? ` · ${qlabel(rarityFilter)}` : ''}
-                  {search ? ` · matching “${search}”` : ''}
-                </p>
-                {filtered.length === 0 ? (
-                  <p className="empty">No Lumi match these filters.</p>
-                ) : (
-                  <div className="lumi-grid">
-                    {filtered.map((l) => (
-                      <LumiCard key={l.id} lumi={l} onOpen={openDetail} />
+                <div className="typewrap">
+                  <span className="lbl" id="typelbl">Type</span>
+                  <div className="typegrid" role="group" aria-label="Filter by element" aria-labelledby="typelbl">
+                    <button
+                      type="button"
+                      className="epill"
+                      aria-pressed={elementFilter === ''}
+                      onClick={() => pickElement('')}
+                    >
+                      <AllIcon />
+                      <span>All</span>
+                    </button>
+                    {ELEMENTS.map((e) => (
+                      <button
+                        key={e.id}
+                        type="button"
+                        className="epill"
+                        aria-pressed={elementFilter === e.name}
+                        onClick={() => pickElement(e.name)}
+                        aria-label={`Filter by ${displayEl(e.name)}`}
+                      >
+                        <ElIcon name={e.name} />
+                        <span>{displayEl(e.name)}</span>
+                      </button>
                     ))}
+                  </div>
+                </div>
+                <div className="typewrap">
+                  <span className="lbl" id="rarlbl">Rarity</span>
+                  <div className="typegrid" role="group" aria-label="Filter by rarity quality" aria-labelledby="rarlbl">
+                    <button
+                      type="button"
+                      className="epill"
+                      aria-pressed={rarityFilter === ''}
+                      onClick={() => {
+                        setRarityFilter('')
+                        setShown(PAGE)
+                        setFiltersOpen(false)
+                      }}
+                    >
+                      <AllIcon />
+                      <span>All</span>
+                    </button>
+                    {QUALITIES.map((q) => (
+                      <button
+                        key={q}
+                        type="button"
+                        className="epill"
+                        aria-pressed={rarityFilter === q}
+                        onClick={() => {
+                          setRarityFilter(q)
+                          setShown(PAGE)
+                          setFiltersOpen(false)
+                        }}
+                        aria-label={`Filter by ${qlabel(q)} quality`}
+                      >
+                        <span className="qdot" data-q={q} aria-hidden="true" />
+                        <span>{qlabel(q)}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="chips" role="group" aria-label="More filters">
+                  <span className="lbl">More</span>
+                  <button type="button" className="chip" aria-pressed={!!flags.team} onClick={() => toggleFlag('team')}>
+                    Has official team
+                  </button>
+                  <button type="button" className="chip" aria-pressed={!!flags.Battle} onClick={() => toggleFlag('Battle')}>
+                    Genius: Battle
+                  </button>
+                  <button type="button" className="chip" aria-pressed={!!flags.Work} onClick={() => toggleFlag('Work')}>
+                    Genius: Work
+                  </button>
+                  <button type="button" className="chip" aria-pressed={!!flags.dual} onClick={() => toggleFlag('dual')}>
+                    Dual-type
+                  </button>
+                </div>
+                <p className="resultline">
+                  <span>{resultText}</span>
+                  <button type="button" onClick={clearFilters}>
+                    Clear all filters
+                  </button>
+                </p>
+                <button className="btn paneldone" type="button" onClick={() => setFiltersOpen(false)}>
+                  Show results
+                </button>
+              </aside>
+              <div className="dexmain">
+                <div className="grid">
+                  {shownList.length === 0 ? (
+                    <div className="empty">
+                      No Lumi match these filters.
+                      <br />
+                      Try loosening the element filter or keyword — or press “Clear all filters”.
+                    </div>
+                  ) : (
+                    shownList.map((l) => (
+                      <LumiCard key={l.id} lumi={l} onOpen={openDetail} />
+                    ))
+                  )}
+                </div>
+                {filtered.length > shown && (
+                  <div className="loadmore">
+                    <button className="btn ghost" type="button" onClick={() => setShown((s) => s + PAGE)}>
+                      Load more Lumi
+                    </button>
                   </div>
                 )}
               </div>
@@ -836,11 +1330,13 @@ export default function App() {
 
           <TypeChart />
           <TeamsSection onOpen={openDetail} />
-          <TrainersSection />
+          <GuidesSection />
         </main>
       )}
 
-      <footer>Built from data mined from the Lumi Master app.</footer>
+      <footer>
+        <p>Built from data mined from the Lumi Master app.</p>
+      </footer>
     </div>
   )
 }
