@@ -358,6 +358,28 @@ footer {
 *::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--sage), var(--forest)); border-radius: 999px; }
 *::-webkit-scrollbar-thumb:hover, *::-webkit-scrollbar-thumb:active { background: var(--brown); }
 
+/* ---------- Teams showcase ---------- */
+.teams-picker { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0 16px; }
+.teams-picker label { font-weight: 700; color: var(--text-strong); }
+.teams-picker select {
+  min-height: 44px; padding: 8px 12px; font-size: 1rem; flex: 1 1 240px; max-width: 340px;
+  border: 1px solid var(--border); border-radius: var(--radius-xs);
+  background: var(--bg); color: var(--text);
+}
+.teams-count { font-size: 0.9rem; color: var(--muted); }
+.teams-showcase { display: grid; gap: 12px; }
+.teams-showcase > .mini-lumi { justify-self: start; }
+
+/* ---------- Trainers ---------- */
+.trainers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.trainer-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); text-align: center;
+}
+.trainer-card img { width: 64px; height: 64px; }
+.trainer-card h3 { margin: 8px 0 4px; }
+.trainer-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .filters-toggle { display: inline-flex; }

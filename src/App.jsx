@@ -35,6 +35,15 @@ const MISSING_SKILL_ICONS = new Set([
 
 const byId = new Map(LUMI.map((l) => [l.id, l]))
 const byName = new Map(LUMI.map((l) => [l.name_en, l]))
+/* Level + cost of an evolution live on the source Lumi's evolves_to entry */
+const EVOLVE_INTO = new Map()
+LUMI.forEach((l) => {
+  ;(l.evolution?.evolves_to || []).forEach((e) => {
+    if (e.to_lumi_id && byId.get(e.to_lumi_id)) {
+      EVOLVE_INTO.set(`${l.id}:${e.to_lumi_id}`, { level: e.evo_level, cost: e.cost || [] })
+    }
+  })
+})
 const CAPY = byId.get(100101)
 
 /* Editorial masthead portraits: Capy large, plus four more Lumi */
@@ -177,6 +186,108 @@ function LumiCard({ lumi, onOpen }) {
       </div>
       <div className="bst">BST {lumi.bst_max}</div>
     </button>
+  )
+}
+
+function TeamCard({ team, onOpen }) {
+  return (
+    <div className="team-card">
+      <b>Official recommended team</b>
+      <div className="team-members">
+        {team.members.map((m) => {
+          const ml = byId.get(m.id)
+          return ml ? (
+            <button key={m.id} type="button" className="mini-lumi" onClick={() => onOpen(m.id)}>
+              <img src={asset(`avatar/${m.id}.webp`)} alt="" loading="lazy" />
+              {m.name_en} · {m.skill_name_en}
+            </button>
+          ) : (
+            <span key={m.id} className="mini-lumi">
+              {m.name_en} · {m.skill_name_en}
+            </span>
+          )
+        })}
+      </div>
+      {team.trainer && (
+        <div className="trainer-line">
+          <img
+            src={asset(`trainer_skill/TrainerSkill_${String(team.trainer.id).padStart(2, '0')}.webp`)}
+            alt={`${team.trainer.name_en} icon`}
+            loading="lazy"
+          />
+          <span><b>Trainer Skill: {team.trainer.name_en}</b> — {team.trainer.des_en}</span>
+        </div>
+      )}
+    </div>
+  )
+}
+
+const TEAM_LUMI = [...LUMI]
+  .filter((l) => (l.teams || []).length > 0)
+  .sort((a, b) => a.name_en.localeCompare(b.name_en))
+
+function TeamsSection({ onOpen }) {
+  const [selId, setSelId] = useState(TEAM_LUMI[0]?.id)
+  const sel = TEAM_LUMI.find((l) => l.id === selId) || TEAM_LUMI[0]
+  return (
+    <section id="teams" aria-label="Teams">
+      <h2>Teams</h2>
+      <p>
+        Official recommended teams from the game — {data.meta?.official_teams_total || 591} teams
+        for {TEAM_LUMI.length} Lumi. Pick a Lumi to see its official teams.
+      </p>
+      <div className="teams-picker">
+        <label htmlFor="team-lumi">Lumi</label>
+        <select
+          id="team-lumi"
+          value={sel?.id}
+          onChange={(e) => setSelId(Number(e.target.value))}
+          aria-label="Pick a Lumi to see its official teams"
+        >
+          {TEAM_LUMI.map((l) => (
+            <option key={l.id} value={l.id}>
+              {l.name_en} ({(l.teams || []).length} team{(l.teams || []).length === 1 ? '' : 's'})
+            </option>
+          ))}
+        </select>
+        <span className="teams-count">
+          {sel ? `${sel.teams.length} team${sel.teams.length === 1 ? '' : 's'} for ${sel.name_en}` : ''}
+        </span>
+      </div>
+      {sel && (
+        <div className="teams-showcase">
+          <button type="button" className="mini-lumi" onClick={() => onOpen(sel.id)}>
+            <img src={asset(`avatar/${sel.id}.webp`)} alt="" loading="lazy" />
+            {sel.name_en}
+          </button>
+          {sel.teams.map((team) => (
+            <TeamCard key={team.team_id} team={team} onOpen={onOpen} />
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
+
+function TrainersSection() {
+  return (
+    <section id="trainers" aria-label="Trainers">
+      <h2>Trainers</h2>
+      <p>The 5 Trainer Skills from the game.</p>
+      <div className="trainers-grid">
+        {(data.trainer_skills || []).map((t) => (
+          <div key={t.id} className="trainer-card">
+            <img
+              src={asset(`trainer_skill/TrainerSkill_${String(t.id).padStart(2, '0')}.webp`)}
+              alt={`${t.name_en} icon`}
+              loading="lazy"
+            />
+            <h3>{t.name_en}</h3>
+            <p>{t.des_en}</p>
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -389,15 +500,22 @@ function DetailView({ lumi, onOpen, onBack }) {
             <p>This Lumi does not evolve.</p>
           ) : (
             <>
-              {evoFrom.map((f) => (
-                <p key={f.id} className="evo-row">
-                  Evolves from{' '}
-                  <button type="button" onClick={() => onOpen(f.id)}>
-                    <img src={asset(`avatar/${f.id}.webp`)} alt="" loading="lazy" />
-                    {f.name_en}
-                  </button>
-                </p>
-              ))}
+              {evoFrom.map((f) => {
+                const info = EVOLVE_INTO.get(`${f.id}:${lumi.id}`)
+                return (
+                  <p key={f.id} className="evo-row">
+                    Evolves from{' '}
+                    <button type="button" onClick={() => onOpen(f.id)}>
+                      <img src={asset(`avatar/${f.id}.webp`)} alt="" loading="lazy" />
+                      {f.name_en}
+                    </button>
+                    {info?.level ? ` at Lv ${info.level}` : ''}
+                    {info?.cost?.length
+                      ? ` · Cost: ${info.cost.map((c) => `${c.count}× ${c.name_en}`).join(', ')}`
+                      : ''}
+                  </p>
+                )
+              })}
               {evoTargets.map(({ kind, entry, target }) => (
                 <p key={`${kind}-${target.id}`} className="evo-row">
                   {kind === 'gender' ? 'Gender evolution to ' : 'Evolves to '}
@@ -433,34 +551,7 @@ function DetailView({ lumi, onOpen, onBack }) {
           <h2>Teams</h2>
           {officialTeams.length > 0 ? (
             officialTeams.map((team) => (
-              <div key={team.team_id} className="team-card">
-                <b>Official recommended team</b>
-                <div className="team-members">
-                  {team.members.map((m) => {
-                    const ml = byId.get(m.id)
-                    return ml ? (
-                      <button key={m.id} type="button" className="mini-lumi" onClick={() => onOpen(m.id)}>
-                        <img src={asset(`avatar/${m.id}.webp`)} alt="" loading="lazy" />
-                        {m.name_en} · {m.skill_name_en}
-                      </button>
-                    ) : (
-                      <span key={m.id} className="mini-lumi">
-                        {m.name_en} · {m.skill_name_en}
-                      </span>
-                    )
-                  })}
-                </div>
-                {team.trainer && (
-                  <div className="trainer-line">
-                    <img
-                      src={asset(`trainer_skill/TrainerSkill_${String(team.trainer.id).padStart(2, '0')}.webp`)}
-                      alt={`${team.trainer.name_en} icon`}
-                      loading="lazy"
-                    />
-                    <span><b>Trainer Skill: {team.trainer.name_en}</b> — {team.trainer.des_en}</span>
-                  </div>
-                )}
-              </div>
+              <TeamCard key={team.team_id} team={team} onOpen={onOpen} />
             ))
           ) : (
             <>
@@ -570,7 +661,8 @@ export default function App() {
         <nav className="nav-links" aria-label="Sections">
           <a href="#lumidex">LumiDex</a>
           <a href="#type-chart">Type Chart</a>
-          <a href="#featured">Featured</a>
+          <a href="#teams">Teams</a>
+          <a href="#trainers">Trainers</a>
         </nav>
         <button
           type="button"
@@ -590,11 +682,7 @@ export default function App() {
           <section className="welcome" aria-label="Welcome">
             <div className="welcome-text">
               <h1>Welcome to the World of Lumia!</h1>
-              <p>
-                LumiDex is a picture encyclopedia for Lumi Master. Browse all
-                364 Lumi, their skills, evolutions, teams, and where to find
-                them — built from the game&apos;s own data and art.
-              </p>
+              <p>LumiDex is a picture encyclopedia for Lumi Master.</p>
               <div className="search-row">
                 <input
                   type="search"
@@ -747,6 +835,8 @@ export default function App() {
           </section>
 
           <TypeChart />
+          <TeamsSection onOpen={openDetail} />
+          <TrainersSection />
         </main>
       )}
 
