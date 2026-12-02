@@ -37,6 +37,52 @@ const byId = new Map(LUMI.map((l) => [l.id, l]))
 const byName = new Map(LUMI.map((l) => [l.name_en, l]))
 const CAPY = byId.get(100101)
 
+/* Editorial masthead portraits: Capy large, plus four more Lumi */
+const MASTHEAD_IDS = [100101, 106501, 101701, 108501, 100801]
+const MASTHEAD_ACCENTS = ['sage', 'peach', 'lavender', 'mint', 'butter']
+
+function Masthead({ onOpen }) {
+  const portraits = MASTHEAD_IDS.map((id) => byId.get(id)).filter(Boolean)
+  const [hero, ...rest] = portraits
+  return (
+    <section className="masthead" aria-label="LumiDex masthead">
+      <div className="masthead-title">
+        <p className="masthead-kicker">A picture encyclopedia for Lumi Master</p>
+        <h1 className="masthead-wordmark">LumiDex</h1>
+        <p className="masthead-sub">
+          Every Lumi, their skills, evolutions, teams and where to find them —
+          built from the game&apos;s own data and art.
+        </p>
+      </div>
+      <div className="masthead-portraits" aria-label="Featured portraits">
+        {hero && (
+          <button
+            type="button"
+            className="masthead-hero"
+            onClick={() => onOpen(hero.id)}
+            aria-label={`Open ${hero.name_en}`}
+          >
+            <img src={asset(`avatar/${hero.id}.webp`)} alt={`${hero.name_en} portrait`} />
+            <span>{hero.name_en}</span>
+          </button>
+        )}
+        {rest.map((l, i) => (
+          <button
+            key={l.id}
+            type="button"
+            className={`masthead-mini accent-${MASTHEAD_ACCENTS[(i + 1) % MASTHEAD_ACCENTS.length]}`}
+            onClick={() => onOpen(l.id)}
+            aria-label={`Open ${l.name_en}`}
+          >
+            <img src={asset(`avatar/${l.id}.webp`)} alt={`${l.name_en} portrait`} loading="lazy" />
+            <span>{l.name_en}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 const ACQ_LABELS = {
   spin: 'Spin / Gacha',
   pokedex: 'Pokedex Completion',
@@ -149,14 +195,24 @@ function TypeChart() {
             <tr>
               <th>Attack ↓ / Defend →</th>
               {names.map((n) => (
-                <th key={n}>{displayEl(n)}</th>
+                <th key={n}>
+                  <span className="chart-el">
+                    <ElIcon name={n} />
+                    {displayEl(n)}
+                  </span>
+                </th>
               ))}
             </tr>
           </thead>
           <tbody>
             {names.map((atk) => (
               <tr key={atk}>
-                <th>{displayEl(atk)}</th>
+                <th>
+                  <span className="chart-el">
+                    <ElIcon name={atk} />
+                    {displayEl(atk)}
+                  </span>
+                </th>
                 {names.map((def) => {
                   const v = CHART[atk][def]
                   const cls = v === 1.6 ? 'se' : v === 0.625 ? 'res' : 'norm'
@@ -530,6 +586,7 @@ export default function App() {
         <DetailView lumi={detailLumi} onOpen={openDetail} onBack={goList} />
       ) : (
         <main className="page">
+          <Masthead onOpen={openDetail} />
           <section className="welcome" aria-label="Welcome">
             <div className="welcome-text">
               <h1>Welcome to the World of Lumia!</h1>
@@ -565,6 +622,7 @@ export default function App() {
                 <div className="stat"><b>{data.meta?.official_teams_total || 591}</b><span>Official Teams</span></div>
                 <div className="stat"><b>{wildCount}</b><span>Wild Catch</span></div>
               </div>
+              <p className="strip-label">Browse by element</p>
               <div className="element-strip" aria-label="Browse by element">
                 {ELEMENTS.map((e) => (
                   <button
@@ -621,7 +679,7 @@ export default function App() {
                   aria-label="Search Lumi"
                 />
                 <h3>Type</h3>
-                <div className="pill-wrap">
+                <div className="pill-wrap type-grid">
                   <button
                     type="button"
                     className={`pill${elementFilter === 'All' ? ' active' : ''}`}
@@ -636,6 +694,7 @@ export default function App() {
                       className={`pill${elementFilter === e.name ? ' active' : ''}`}
                       onClick={() => pickElement(e.name)}
                     >
+                      <ElIcon name={e.name} />
                       {displayEl(e.name)}
                     </button>
                   ))}
