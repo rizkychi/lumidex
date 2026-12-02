@@ -705,7 +705,7 @@ function TeamsSection({ onOpen }) {
                   {l.types.map(displayEl).join(' / ')}
                 </span>
               </h3>
-              <div className="teamgrid">
+              <div className="teamgrid teams-grid">
                 {l.teams.map((t, i) => (
                   <TeamCard key={t.team_id} lumi={l} team={t} index={i} onOpen={onOpen} />
                 ))}
