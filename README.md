@@ -2,7 +2,7 @@
 
 A picture encyclopedia for **Lumi Master** — browse all 364 Lumi with their
 skills, evolutions, teams, type chart, and where to find them. Built from the
-game's own extracted data and art (vibstream tables, version 2.0.0).
+game's own extracted data and art.
 
 Built with [Vite](https://vite.dev/) + [React](https://react.dev/) (plain
 JavaScript, no TypeScript). The site is a fully static single-page app, so it
@@ -42,8 +42,7 @@ lumidex/
 
 ## Data
 
-`src/data/lumi.json` is the extracted 2.0.0 dataset: 364 Lumi, 17 elements,
-the type chart (1.6× / 1.0× / 0.625×, no immunity), 591 official recommended
+`src/data/lumi.json` is the extracted 2.0.0 dataset: 364 Lumi, 17 elements, 591 official recommended
 teams, and per-Lumi acquisition data (spin/gacha, Pokedex completion, wild
 catch, evolution, season-limited). Nothing in the app is invented — if a
 source is not in the data, the page says so honestly.
