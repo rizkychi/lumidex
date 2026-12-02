@@ -279,6 +279,46 @@ table.skills td.num{ font-family:"Quicksand"; font-weight:700; white-space:nowra
 @media (min-width:640px){ .covergrid{ grid-template-columns:1fr 1fr; } }
 article.guide-body p{ color:var(--ink); max-width:68ch; }
 article.guide-body li{ margin:5px 0; }
+/* ---------- support ---------- */
+.support-card{
+  background:linear-gradient(135deg, color-mix(in srgb, var(--sage) 55%, var(--card)) 0%, var(--card) 52%, color-mix(in srgb, var(--peach) 42%, var(--card)) 100%);
+  border:1.5px solid var(--line); border-radius:20px; box-shadow:var(--shadow);
+  padding:26px 26px 22px; display:grid; gap:22px; overflow:hidden;
+}
+.support-card .eyebrow{
+  display:inline-block; font-size:12px; font-weight:900; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--forest); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:3px 12px;
+}
+.support-card h2{ font-family:"Quicksand"; font-size:26px; margin:12px 0 0; }
+.support-card .lede{ color:var(--ink2); font-size:16.5px; max-width:56ch; margin:10px 0 0; }
+.support-points{ list-style:none; margin:16px 0 0; padding:0; display:grid; gap:7px; }
+.support-points li{ display:flex; gap:9px; align-items:flex-start; font-weight:700; font-size:14.5px; color:var(--ink); }
+.support-points li::before{
+  content:""; flex:none; width:9px; height:9px; margin-top:6px; border-radius:50%;
+  background:var(--forest); box-shadow:0 0 0 3px color-mix(in srgb, var(--forest) 22%, transparent);
+}
+.support-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:22px; }
+.btn.kofi{
+  background:#FF5E5B; color:#fff; box-shadow:0 3px 0 rgba(74,64,54,.25);
+  display:inline-flex; align-items:center; gap:9px; padding:13px 26px; font-size:16px; text-decoration:none;
+}
+.btn.kofi:hover{ background:#F04A47; }
+.btn.kofi svg{ width:20px; height:20px; }
+.support-note{ font-size:13.5px; font-weight:700; color:var(--ink2); }
+.support-art{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  min-height:170px; border:1.5px solid var(--line); border-radius:16px; overflow:hidden;
+  background:linear-gradient(150deg, color-mix(in srgb, var(--peach) 55%, var(--card)), color-mix(in srgb, var(--butter) 40%, var(--card)));
+}
+.support-art svg{ width:72px; height:72px; color:var(--forest); }
+.support-art span{ font-family:"Quicksand"; font-weight:700; font-size:17px; color:var(--ink); }
+@media (min-width:900px){
+  .support-card{ grid-template-columns:minmax(0,1fr) 264px; align-items:center; padding:32px 34px 26px; }
+}
+@media (max-width:560px){
+  .support-actions .btn.kofi{ width:100%; justify-content:center; }
+}
+
 footer{ margin-top:60px; border-top:1.5px solid var(--line); padding-top:18px; color:var(--ink2); font-size:13.5px; }
 footer p{ margin:4px 0; max-width:95ch; }
 

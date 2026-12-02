@@ -56,6 +56,8 @@ const MISSING_SKILL_ICONS = new Set([
 
 const byId = new Map(LUMI.map((l) => [l.id, l]))
 const byName = new Map(LUMI.map((l) => [l.name_en, l]))
+/* Ko-fi page for donations — confirmed by sensei 2026-12-02 */
+const KOFI_URL = 'https://ko-fi.com/rizkychi'
 /* Level + cost of an evolution live on the source Lumi's evolves_to entry */
 const EVOLVE_INTO = new Map()
 LUMI.forEach((l) => {
@@ -818,6 +820,52 @@ function GuidesSection() {
   )
 }
 
+function SupportSection() {
+  return (
+    <section className="block support" id="support" aria-label="Support LumiDex">
+      <div className="support-card">
+        <div className="support-copy">
+          <span className="eyebrow">Support LumiDex</span>
+          <h2>Love the Dex? Buy me a coffee</h2>
+          <p className="lede">
+            LumiDex is a fan project built from the real version 2.0.0 game data — every Lumi,
+            skill and team researched by hand. Your support keeps the Dex updated when new Lumi
+            and seasons arrive.
+          </p>
+          <ul className="support-points">
+            <li>Keeps the Dex updated with each game version</li>
+            <li>Covers the hours spent digging through game data</li>
+            <li>Every coffee helps — one-time or monthly</li>
+          </ul>
+          <div className="support-actions">
+            <a className="btn kofi" href={KOFI_URL} target="_blank" rel="noopener noreferrer">
+              <CoffeeIcon />
+              Support me on Ko-fi
+            </a>
+            <span className="support-note">Secure payment via Ko-fi · any amount · no account needed</span>
+          </div>
+        </div>
+        <div className="support-art" aria-hidden="true">
+          <CoffeeIcon />
+          <span>Thank you!</span>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function CoffeeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+      <line x1="6" x2="6" y1="2" y2="4" />
+      <line x1="10" x2="10" y1="2" y2="4" />
+      <line x1="14" x2="14" y1="2" y2="4" />
+    </svg>
+  )
+}
+
 function parseHash() {
   const m = window.location.hash.match(/#\/lumi\/(\d+)/)
   return m ? Number(m[1]) : null
@@ -868,6 +916,20 @@ export default function App() {
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
+
+  /* Analytics (GA4): send a page_view with a virtual path whenever a Lumi
+     detail page is opened, so GA4 can report per-Lumi popularity. The list
+     pageview is already covered by the gtag config's initial page_view. */
+  useEffect(() => {
+    if (!detailId) return
+    const lumi = byId.get(detailId)
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_path: `/lumidex/lumi/${detailId}`,
+        page_title: lumi ? `${lumi.name_en} — LumiDex` : 'LumiDex',
+      })
+    }
+  }, [detailId])
 
   const openDetail = (id) => {
     window.location.hash = `#/lumi/${id}`
@@ -1010,6 +1072,15 @@ export default function App() {
               }}
             >
               Guides
+            </a>
+            <a
+              href="#support"
+              onClick={(e) => {
+                e.preventDefault()
+                navTo('support')
+              }}
+            >
+              Support
             </a>
           </nav>
           <button
@@ -1331,6 +1402,7 @@ export default function App() {
           <TypeChart />
           <TeamsSection onOpen={openDetail} />
           <GuidesSection />
+          <SupportSection />
         </main>
       )}
 
