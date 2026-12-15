@@ -458,3 +458,111 @@ body{ overflow-x:clip; }
   .art{ height:120px; }
   .art img{ width:110px; height:110px; }
 }
+
+/* ---------- lumi links open in a new tab ---------- */
+a.lcard, a.member, a.welcome-art{ text-decoration:none; }
+.evo-row a{
+  display:inline-flex; align-items:center; gap:6px;
+  border:1.5px solid var(--line); background:var(--card2); color:var(--ink);
+  border-radius:var(--r-sm); padding:6px 10px; font-weight:700; min-height:44px;
+  text-decoration:none; vertical-align:middle;
+}
+.evo-row a:hover{ border-color:var(--forest); }
+.evo-row a img{ width:32px; height:32px; object-fit:contain; }
+.compare-cta{ margin-top:14px; }
+
+/* ---------- compare ---------- */
+.cmp-toolbar{ display:flex; gap:14px; align-items:flex-end; flex-wrap:wrap; }
+.cmp-picker{ flex:1 1 240px; min-width:0; }
+.cmp-picker .lbl{ display:block; font-size:12px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; color:var(--ink2); margin-bottom:6px; }
+.cmp-pickwrap{ position:relative; }
+.cmp-pickwrap .searchbox{ background:var(--card2); }
+.cmp-results{
+  position:absolute; z-index:40; left:0; right:0; top:calc(100% + 6px);
+  background:var(--card); border:1.5px solid var(--line); border-radius:var(--r-md);
+  box-shadow:var(--shadow); overflow:hidden; max-height:340px; overflow-y:auto;
+}
+.cmp-result{
+  display:flex; gap:10px; align-items:center; width:100%; text-align:left;
+  background:none; border:0; border-bottom:1px solid var(--line);
+  padding:8px 11px; cursor:pointer; color:inherit;
+}
+.cmp-result:last-child{ border-bottom:0; }
+.cmp-result:hover{ background:var(--card2); }
+.cmp-result b{ font-family:"Quicksand"; font-size:15px; display:block; line-height:1.2; }
+.cmp-result span span{ font-size:12.5px; color:var(--ink2); font-weight:700; }
+.cmp-swap{ flex:none; }
+.cmp-table{
+  margin-top:18px; background:var(--card); border:1.5px solid var(--line);
+  border-radius:var(--r-lg); box-shadow:var(--shadow); overflow:hidden;
+}
+.cmp-row{ display:grid; grid-template-columns:150px minmax(0,1fr) minmax(0,1fr); border-bottom:1px solid var(--line); }
+.cmp-row:last-child{ border-bottom:0; }
+.cmp-label{
+  padding:12px 14px; font-weight:900; font-size:13px; letter-spacing:.03em;
+  color:var(--ink2); background:var(--card2); display:flex; flex-direction:column; gap:2px;
+}
+.cmp-cell{ padding:12px 14px; min-width:0; overflow-wrap:break-word; display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
+.cmp-cell + .cmp-cell{ border-left:1px solid var(--line); }
+.cmp-cell.win{ background:color-mix(in srgb, var(--sage) 55%, var(--card)); font-weight:900; }
+.cmp-sub{ display:block; font-size:12.5px; color:var(--ink2); font-weight:700; }
+.cmp-head{ display:flex; flex-direction:column; gap:5px; align-items:flex-start; }
+.cmp-head > b{ font-family:"Quicksand"; font-size:21px; line-height:1.15; }
+.cmp-art{
+  position:relative; width:100%; max-width:220px; height:170px; border-radius:var(--r-md);
+  overflow:hidden; display:flex; align-items:center; justify-content:center; border:1px solid var(--line);
+}
+.cmp-art .init{ font-family:"Quicksand"; font-weight:700; font-size:40px; color:var(--ink2); opacity:.45; }
+.cmp-art img{ position:absolute; inset:0; margin:auto; width:92%; height:92%; object-fit:contain; }
+.cmp-match{ display:flex; gap:6px; flex-wrap:wrap; }
+.cmp-mult{ font-size:12.5px; font-weight:900; border-radius:999px; padding:3px 11px; border:1px solid var(--line); }
+.cmp-mult.se{ background:#cfe8c6; color:#2e5b26; }
+.cmp-mult.res{ background:#f3d3c8; color:#7a3b26; }
+.cmp-mult.norm{ background:var(--card2); color:var(--ink2); }
+.app.dusk .cmp-mult.se{ background:#3c5a36; color:#cfe8c6; }
+.app.dusk .cmp-mult.res{ background:#5f3a30; color:#f3d3c8; }
+.cmp-skill{ display:flex; flex-direction:column; gap:4px; }
+.cmp-skillmeta{ font-size:12.5px; font-weight:800; color:var(--ink2); }
+.cmp-skill p{ margin:0; font-size:13.5px; color:var(--ink2); }
+@media (max-width:680px){
+  .cmp-row{ grid-template-columns:92px minmax(0,1fr) minmax(0,1fr); }
+  .cmp-label{ padding:10px; font-size:12px; }
+  .cmp-cell{ padding:10px; font-size:14px; }
+  .cmp-art{ height:120px; }
+  .cmp-head > b{ font-size:17px; }
+  .cmp-swap{ order:3; }
+}
+
+/* ---------- buffs & debuffs (preview) ---------- */
+.buffgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; margin-top:18px; }
+.buffcard{
+  background:var(--card); border:1.5px solid var(--line); border-radius:var(--r-lg);
+  padding:16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px; min-width:0;
+}
+.buffhead{ display:flex; align-items:center; gap:9px; }
+.buffhead b{ font-family:"Quicksand"; font-size:17.5px; line-height:1.2; }
+.buff-icon{ width:34px; height:34px; object-fit:contain; flex:none; }
+.badge.buffkind{ margin-left:auto; text-transform:uppercase; letter-spacing:.05em; font-size:11px; }
+.badge.buffkind.buff{ background:var(--sage); }
+.badge.buffkind.debuff{ background:var(--peach); }
+.buffdes{ margin:0; color:var(--ink2); font-size:14px; }
+.buffowners-label{ margin:2px 0 0; font-size:12px; font-weight:900; letter-spacing:.04em; text-transform:uppercase; color:var(--ink2); }
+.buffowners{ display:flex; flex-wrap:wrap; gap:7px; }
+.buff-owner{
+  display:inline-flex; align-items:center; gap:7px; text-decoration:none; color:inherit;
+  border:1.5px solid var(--line); background:var(--card2); border-radius:999px;
+  padding:3px 12px 3px 4px; min-height:2.25rem;
+}
+.buff-owner:hover{ border-color:var(--forest); }
+.buff-owner img{ width:28px; height:28px; object-fit:contain; border-radius:50%; }
+.buff-owner b{ font-size:13px; display:block; line-height:1.15; }
+.buff-owner span span{ font-size:11.5px; color:var(--ink2); font-weight:700; display:block; line-height:1.15; }
+.buffmore{ align-self:flex-start; border:0; background:none; color:var(--forest); font-weight:900; cursor:pointer; padding:4px 2px; text-decoration:underline; }
+@media (max-width:560px){
+  .buffgrid{ grid-template-columns:minmax(0,1fr); }
+}
+.cmp-cell > *{ min-width:0; max-width:100%; }
+.cmp-skill > *{ min-width:0; }
+.cmp-skill p{ overflow-wrap:anywhere; }
+.cmp-skill .skcell b{ overflow-wrap:anywhere; }
+.cmp-skillmeta{ overflow-wrap:anywhere; }

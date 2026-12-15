@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import data from './data/lumi.json'
 
 const BASE = import.meta.env.BASE_URL
@@ -43,21 +43,16 @@ function tintStyle(l, pct) {
   }
 }
 
-const MISSING_SKILL_ICONS = new Set([
-  'Bright_1002901',
-  'Dark_1002501',
-  'Fairy_1002602',
-  'Fairy_1003001',
-  'Fight_1002801',
-  'Ice_1002701',
-  'Netral_1002301',
-  'Neutral_1002401',
-])
+/* Every referenced skill icon exists in the res 96 atlas (the 8 that were
+   missing in 2.0.0 are present now); SkillIcon still falls back on load error */
+const MISSING_SKILL_ICONS = new Set()
 
 const byId = new Map(LUMI.map((l) => [l.id, l]))
 const byName = new Map(LUMI.map((l) => [l.name_en, l]))
 /* Ko-fi page for donations — confirmed by sensei 2026-12-02 */
 const KOFI_URL = 'https://ko-fi.com/rizkychi'
+/* Buff/debuff index — approved by sensei 2026-12-15 */
+const SHOW_BUFFS = true
 /* Level + cost of an evolution live on the source Lumi's evolves_to entry */
 const EVOLVE_INTO = new Map()
 LUMI.forEach((l) => {
@@ -183,10 +178,13 @@ function TrainerIcon({ trainer }) {
 }
 
 /* The old design's Lumi card (cardHTML), used for Featured and the LumiDex grid */
-function LumiCard({ lumi, onOpen }) {
+/* Lumi detail pages open in a new tab */
+const lumiHref = (id) => `#/lumi/${id}`
+
+function LumiCard({ lumi }) {
   const sig = lumi.active_skill
   return (
-    <button type="button" className="lcard" onClick={() => onOpen(lumi.id)}>
+    <a className="lcard" href={lumiHref(lumi.id)} target="_blank" rel="noopener noreferrer">
       <span className="art" style={tintStyle(lumi, 42)}>
         <span className="init">{initials(lumi.name_en)}</span>
         <img
@@ -246,12 +244,12 @@ function LumiCard({ lumi, onOpen }) {
           <b>{lumi.bst_max}</b>
         </div>
       </span>
-    </button>
+    </a>
   )
 }
 
 /* The old design's official team card */
-function TeamCard({ lumi, team, index, onOpen }) {
+function TeamCard({ lumi, team, index }) {
   return (
     <div className="teamcard">
       <div className="thead">
@@ -269,7 +267,7 @@ function TeamCard({ lumi, team, index, onOpen }) {
           const ml = byId.get(m.id)
           if (!ml) return null
           return (
-            <button key={m.id} type="button" className="member" onClick={() => onOpen(ml.id)}>
+            <a key={m.id} className="member" href={lumiHref(ml.id)} target="_blank" rel="noopener noreferrer">
               <Athumb lumi={ml} />
               <span>
                 <b>{ml.name_en}</b>
@@ -277,7 +275,7 @@ function TeamCard({ lumi, team, index, onOpen }) {
                   {ml.types.map(displayEl).join(' / ')} · Skill: {m.skill_name_en}
                 </span>
               </span>
-            </button>
+            </a>
           )
         })}
       </div>
@@ -313,7 +311,7 @@ function costText(s) {
   return parts.length ? parts.join(' + ') : '—'
 }
 
-function DetailView({ lumi, onOpen, onBack }) {
+function DetailView({ lumi, onBack, onCompare }) {
   const rows = skillRows(lumi)
   const r = lumi.rarity || {}
   const bands = (data.meta?.quality_bands || []).map((b) => ({
@@ -421,6 +419,9 @@ function DetailView({ lumi, onOpen, onBack }) {
             <div className="stat-box"><b>{lumi.def?.join('–') || '—'}</b><span>Defense</span></div>
             <div className="stat-box"><b>{lumi.bst_max}</b><span>Max BST</span></div>
           </div>
+          <button type="button" className="btn ghost compare-cta" onClick={() => onCompare(lumi.id)}>
+            Compare {lumi.name_en} with another Lumi
+          </button>
         </div>
       </div>
 
@@ -470,10 +471,10 @@ function DetailView({ lumi, onOpen, onBack }) {
                 return (
                   <p key={f.id} className="evo-row">
                     Evolves from{' '}
-                    <button type="button" onClick={() => onOpen(f.id)}>
+                    <a href={lumiHref(f.id)} target="_blank" rel="noopener noreferrer">
                       <img src={asset(`avatar/${f.id}.webp`)} alt="" loading="lazy" />
                       {f.name_en}
-                    </button>
+                    </a>
                     {info?.level ? ` at Lv ${info.level}` : ''}
                     {info?.cost?.length
                       ? ` · Cost: ${info.cost.map((c) => `${c.count}× ${c.name_en}`).join(', ')}`
@@ -484,10 +485,10 @@ function DetailView({ lumi, onOpen, onBack }) {
               {evoTargets.map(({ kind, entry, target }) => (
                 <p key={`${kind}-${target.id}`} className="evo-row">
                   {kind === 'gender' ? 'Gender evolution to ' : 'Evolves to '}
-                  <button type="button" onClick={() => onOpen(target.id)}>
+                  <a href={lumiHref(target.id)} target="_blank" rel="noopener noreferrer">
                     <img src={asset(`avatar/${target.id}.webp`)} alt="" loading="lazy" />
                     {target.name_en}
-                  </button>
+                  </a>
                   {entry.evo_level ? ` at Lv ${entry.evo_level}` : ''}
                   {costTextFor(entry) ? ` · Cost: ${costTextFor(entry)}` : ''}
                 </p>
@@ -522,7 +523,7 @@ function DetailView({ lumi, onOpen, onBack }) {
               </h2>
               <div className="teamgrid" style={{ gridTemplateColumns: '1fr' }}>
                 {officialTeams.map((team, i) => (
-                  <TeamCard key={team.team_id} lumi={lumi} team={team} index={i} onOpen={onOpen} />
+                  <TeamCard key={team.team_id} lumi={lumi} team={team} index={i} />
                 ))}
               </div>
               <p className="note">
@@ -548,7 +549,7 @@ function DetailView({ lumi, onOpen, onBack }) {
                     c.types.some((t) => (CHART[t] || {})[w] > 1)
                   )
                   return (
-                    <button key={c.id} type="button" className="member" onClick={() => onOpen(c.id)}>
+                    <a key={c.id} className="member" href={lumiHref(c.id)} target="_blank" rel="noopener noreferrer">
                       <Athumb lumi={c} />
                       <span>
                         <b>{c.name_en}</b>
@@ -557,7 +558,7 @@ function DetailView({ lumi, onOpen, onBack }) {
                           {hits.map(displayEl).join(', ')}
                         </span>
                       </span>
-                    </button>
+                    </a>
                   )
                 })}
               </div>
@@ -650,7 +651,7 @@ function TypeChart() {
   )
 }
 
-function TeamsSection({ onOpen }) {
+function TeamsSection() {
   const [q, setQ] = useState('')
   const pool = TEAM_LUMI.filter(
     (l) => !q.trim() || l.name_en.toLowerCase().includes(q.trim().toLowerCase())
@@ -709,7 +710,7 @@ function TeamsSection({ onOpen }) {
               </h3>
               <div className="teamgrid teams-grid">
                 {l.teams.map((t, i) => (
-                  <TeamCard key={t.team_id} lumi={l} team={t} index={i} onOpen={onOpen} />
+                  <TeamCard key={t.team_id} lumi={l} team={t} index={i} />
                 ))}
               </div>
             </div>
@@ -725,6 +726,496 @@ function TeamsSection({ onOpen }) {
   )
 }
 
+/* ---------- compare two Lumi ---------- */
+/* Dual-type defenders multiply both chart values (same rule the dataset's
+   weak_vs/resist_vs were computed with: 1.6×0.625 = 1.0 neutral) */
+function matchupMult(atkType, defender) {
+  return defender.types.reduce((acc, t) => acc * ((CHART[atkType] || {})[t] ?? 1), 1)
+}
+function fmtMult(v) {
+  return `${v.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')}×`
+}
+
+function LumiPicker({ label, value, onPick }) {
+  const [q, setQ] = useState('')
+  const [open, setOpen] = useState(false)
+  const sel = byId.get(value)
+  const results =
+    open && q.trim()
+      ? LUMI.filter((l) => l.name_en.toLowerCase().includes(q.trim().toLowerCase()))
+          .sort((a, b) => a.pokedex_id - b.pokedex_id || a.id - b.id)
+          .slice(0, 8)
+      : []
+  return (
+    <div className="cmp-picker">
+      <span className="lbl">{label}</span>
+      <div className="cmp-pickwrap">
+        <label className="searchbox">
+          <MagnifierIcon />
+          <input
+            type="search"
+            value={open ? q : sel?.name_en || ''}
+            placeholder="Search a Lumi…"
+            onFocus={() => {
+              setQ('')
+              setOpen(true)
+            }}
+            onChange={(e) => setQ(e.target.value)}
+            onBlur={() => setTimeout(() => setOpen(false), 150)}
+            aria-label={label}
+          />
+        </label>
+        {results.length > 0 && (
+          <div className="cmp-results" role="listbox" aria-label={`${label} results`}>
+            {results.map((l) => (
+              <button
+                key={l.id}
+                type="button"
+                className="cmp-result"
+                onMouseDown={(e) => {
+                  e.preventDefault()
+                  onPick(l.id)
+                  setOpen(false)
+                }}
+              >
+                <Athumb lumi={l} />
+                <span>
+                  <b>{l.name_en}</b>
+                  <span>
+                    Dex #{l.pokedex_id} · {l.types.map(displayEl).join(' / ')}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function cmpSkill(s) {
+  if (!s || (!s.name_en && !s.des_en)) return '—'
+  return (
+    <div className="cmp-skill">
+      <span className="skcell">
+        <SkillIcon icon={s.icon} name={s.name_en} />
+        <b>{s.name_en || '—'}</b>
+      </span>
+      <span className="cmp-skillmeta">
+        Power {powerText(s)} · Cost {costText(s)}
+      </span>
+      {s.des_en ? <p>{s.des_en}</p> : null}
+    </div>
+  )
+}
+
+function evoText(l) {
+  const from = (l.evolution?.evolves_from || [])
+    .map((id) => byId.get(id)?.name_en)
+    .filter(Boolean)
+  const to = []
+  ;(l.evolution?.evolves_to || []).forEach((e) => {
+    if (e.to_lumi_id && byId.get(e.to_lumi_id)) to.push(byId.get(e.to_lumi_id).name_en)
+    else if (e.gender_evo) to.push(...Object.values(e.gender_evo))
+  })
+  if (!from.length && !to.length) return 'Does not evolve'
+  return [
+    from.length ? `From ${from.join(', ')}` : null,
+    to.length ? `To ${to.join(', ')}` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}
+
+function matchupCell(atk, def) {
+  return (
+    <span className="cmp-match">
+      {atk.types.map((t) => {
+        const v = matchupMult(t, def)
+        const cls = v > 1 ? 'se' : v < 1 ? 'res' : 'norm'
+        return (
+          <span key={t} className={`cmp-mult ${cls}`}>
+            {displayEl(t)} {fmtMult(v)}
+          </span>
+        )
+      })}
+    </span>
+  )
+}
+
+function CompareSection({ ids, onChange }) {
+  const [a, b] = ids.map((id) => byId.get(id))
+  if (!a || !b) return null
+  const stat = (l, key) => (l[key] ? l[key][1] : 0)
+  const rows = [
+    {
+      label: 'Element',
+      ca: a.types.map((t) => <TypeBadge key={t} name={t} />),
+      cb: b.types.map((t) => <TypeBadge key={t} name={t} />),
+    },
+    { label: 'Genius', ca: a.genius || '—', cb: b.genius || '—' },
+    {
+      label: 'Rarity',
+      ca: (
+        <>
+          <span className="qchips">
+            {(a.rarity?.qualities || []).map((q) => (
+              <span key={q.quality_id} className={`qchip q-${qlabel(q.quality)}`}>
+                {qlabel(q.quality)}
+              </span>
+            ))}
+          </span>
+          <span className="cmp-sub">
+            Score {a.rarity?.score_min}–{a.rarity?.score_max}
+            {a.rarity?.tag ? ` · ${a.rarity.tag}` : ''}
+            {a.rarity?.limited_edition ? ' · Limited Edition' : ''}
+          </span>
+        </>
+      ),
+      cb: (
+        <>
+          <span className="qchips">
+            {(b.rarity?.qualities || []).map((q) => (
+              <span key={q.quality_id} className={`qchip q-${qlabel(q.quality)}`}>
+                {qlabel(q.quality)}
+              </span>
+            ))}
+          </span>
+          <span className="cmp-sub">
+            Score {b.rarity?.score_min}–{b.rarity?.score_max}
+            {b.rarity?.tag ? ` · ${b.rarity.tag}` : ''}
+            {b.rarity?.limited_edition ? ' · Limited Edition' : ''}
+          </span>
+        </>
+      ),
+    },
+    { label: 'HP', ca: a.hp?.join('–') || '—', cb: b.hp?.join('–') || '—', win: stat(a, 'hp') - stat(b, 'hp') },
+    { label: 'Attack', ca: a.atk?.join('–') || '—', cb: b.atk?.join('–') || '—', win: stat(a, 'atk') - stat(b, 'atk') },
+    { label: 'Defense', ca: a.def?.join('–') || '—', cb: b.def?.join('–') || '—', win: stat(a, 'def') - stat(b, 'def') },
+    { label: 'Max BST', ca: a.bst_max, cb: b.bst_max, win: a.bst_max - b.bst_max },
+    {
+      label: 'Weak vs',
+      ca: (a.weak_vs || []).map(displayEl).join(', ') || '—',
+      cb: (b.weak_vs || []).map(displayEl).join(', ') || '—',
+    },
+    {
+      label: 'Resists',
+      ca: (a.resist_vs || []).map(displayEl).join(', ') || '—',
+      cb: (b.resist_vs || []).map(displayEl).join(', ') || '—',
+    },
+    {
+      label: 'Type matchup',
+      ca: (
+        <>
+          <span className="cmp-sub">
+            {a.name_en} → {b.name_en}
+          </span>
+          {matchupCell(a, b)}
+        </>
+      ),
+      cb: (
+        <>
+          <span className="cmp-sub">
+            {b.name_en} → {a.name_en}
+          </span>
+          {matchupCell(b, a)}
+        </>
+      ),
+    },
+    { label: 'Active skill', ca: cmpSkill(a.active_skill), cb: cmpSkill(b.active_skill) },
+    { label: 'Battle passive', ca: cmpSkill(a.battle_passive), cb: cmpSkill(b.battle_passive) },
+    { label: 'Home passive', ca: cmpSkill(a.home_passive), cb: cmpSkill(b.home_passive) },
+    { label: 'Evolution', ca: evoText(a), cb: evoText(b) },
+    {
+      label: 'How to obtain',
+      ca:
+        ACQ_ORDER.filter((s) => (a.acquisition_v3 || []).some((e) => e.source === s))
+          .map((s) => ACQ_LABELS[s])
+          .join(' · ') || '—',
+      cb:
+        ACQ_ORDER.filter((s) => (b.acquisition_v3 || []).some((e) => e.source === s))
+          .map((s) => ACQ_LABELS[s])
+          .join(' · ') || '—',
+    },
+    {
+      label: 'Official teams',
+      ca: a.teams?.length ? `${a.teams.length} official teams` : 'None — cover partners computed',
+      cb: b.teams?.length ? `${b.teams.length} official teams` : 'None — cover partners computed',
+    },
+  ]
+  const head = (l) => (
+    <div className="cmp-head">
+      <span className="cmp-art" style={tintStyle(l, 42)}>
+        <img
+          src={asset(`ca/${l.id}.webp`)}
+          alt={`${l.name_en} full-body art`}
+          loading="lazy"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none'
+          }}
+        />
+      </span>
+      <b>{l.name_en}</b>
+      <span className="cmp-sub">
+        Dex #{l.pokedex_id} · ID {l.id}
+      </span>
+      <a href={lumiHref(l.id)} target="_blank" rel="noopener noreferrer">
+        Open full page ↗
+      </a>
+    </div>
+  )
+  return (
+    <section className="block" id="compare" aria-label="Compare two Lumi">
+      <div className="sec-head">
+        <h2>Compare Lumi</h2>
+        <p className="sub">
+          Pick any two Lumi and compare them side by side — stats, elements, type matchup, skills
+          and how to obtain them, all from the game data. The link updates as you pick, so a
+          comparison can be shared.
+        </p>
+      </div>
+      <div className="toolbar cmp-toolbar">
+        <LumiPicker label="Lumi A" value={ids[0]} onPick={(id) => onChange([id, ids[1]])} />
+        <button
+          type="button"
+          className="btn ghost cmp-swap"
+          onClick={() => onChange([ids[1], ids[0]])}
+          aria-label="Swap the two Lumi"
+        >
+          ⇄ Swap
+        </button>
+        <LumiPicker label="Lumi B" value={ids[1]} onPick={(id) => onChange([ids[0], id])} />
+      </div>
+      <div className="cmp-table" role="table" aria-label={`Comparison of ${a.name_en} and ${b.name_en}`}>
+        <div className="cmp-row cmp-headrow" role="row">
+          <div className="cmp-label" role="columnheader" />
+          <div className="cmp-cell" role="columnheader">{head(a)}</div>
+          <div className="cmp-cell" role="columnheader">{head(b)}</div>
+        </div>
+        {rows.map((r) => (
+          <div key={r.label} className="cmp-row" role="row">
+            <div className="cmp-label" role="rowheader">
+              {r.label}
+            </div>
+            <div className={`cmp-cell${r.win > 0 ? ' win' : ''}`} role="cell">{r.ca}</div>
+            <div className={`cmp-cell${r.win < 0 ? ' win' : ''}`} role="cell">{r.cb}</div>
+          </div>
+        ))}
+      </div>
+      <p className="note">
+        Stats are min–max ranges from the game data; a highlighted cell has the higher max value.
+        Type matchup multiplies the chart values of both defending elements (1.6×, 1.0×, 0.625× —
+        so a dual-type defender can take 2.56× or 0.39×, and 1.6×0.625 cancels to neutral).
+      </p>
+    </section>
+  )
+}
+
+/* ---------- buff / debuff index (preview, behind SHOW_BUFFS) ---------- */
+/* Data is lazy-loaded so visitors never download it while the flag is off.
+   Only named entries are shown: the table also holds ~880 unnamed internal
+   effects. kind comes from the table's BuffType; most named status effects
+   are BuffType 0 there, shown honestly as "status" rather than guessed. */
+function BuffSection() {
+  const [buffs, setBuffs] = useState(null)
+  const [q, setQ] = useState('')
+  const [kind, setKind] = useState('')
+  const [expanded, setExpanded] = useState({})
+  const sectionRef = useRef(null)
+  useEffect(() => {
+    let live = true
+    const load = () =>
+      import('./data/buffs.json').then((m) => {
+        if (live) setBuffs(m.default.buffs || [])
+      })
+    const el = sectionRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      load()
+      return () => {
+        live = false
+      }
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect()
+          load()
+        }
+      },
+      { rootMargin: '600px' }
+    )
+    io.observe(el)
+    return () => {
+      live = false
+      io.disconnect()
+    }
+  }, [])
+  /* Merge entries with identical name + effect text (the table keeps separate
+     ids per Lumi family, e.g. three "Fated Fire" rows) into one card */
+  const all = (() => {
+    const byKey = new Map()
+    ;(buffs || [])
+      .filter((x) => x.name_en)
+      .forEach((x) => {
+        const k = `${x.name_en}|${x.des_en || ''}|${x.kind}`
+        const prev = byKey.get(k)
+        if (prev) prev.owners = [...(prev.owners || []), ...(x.owners || [])]
+        else byKey.set(k, { ...x, owners: [...(x.owners || [])] })
+      })
+    return [...byKey.values()]
+  })()
+  const applies = (x) => (x.owners || []).filter((o) => o.relation === 'applies')
+  const reduces = (x) => (x.owners || []).filter((o) => o.relation === 'reduces')
+  const distinctLumi = (owners) => new Set(owners.map((o) => o.lumi_id)).size
+  const list = all
+    .filter((x) => !kind || x.kind === kind)
+    .filter(
+      (x) =>
+        !q.trim() ||
+        x.name_en.toLowerCase().includes(q.trim().toLowerCase()) ||
+        (x.des_en || '').toLowerCase().includes(q.trim().toLowerCase())
+    )
+    .sort(
+      (x, y) =>
+        distinctLumi(applies(y)) - distinctLumi(applies(x)) ||
+        x.name_en.localeCompare(y.name_en)
+    )
+  const count = (k) => all.filter((x) => x.kind === k).length
+  const ownerChips = (owners, open, key) => {
+    const seen = new Set()
+    const dedup = owners.filter((o) => {
+      const k = `${o.lumi_id}:${o.skill_name_en}`
+      if (seen.has(k)) return false
+      seen.add(k)
+      return true
+    })
+    const shown = open ? dedup : dedup.slice(0, 10)
+    return (
+      <>
+        <div className="buffowners">
+          {shown.map((o, i) => (
+            <a
+              key={`${o.lumi_id}-${i}`}
+              className="buff-owner"
+              href={lumiHref(o.lumi_id)}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`${o.lumi_name} — ${o.skill_name_en}`}
+            >
+              <img src={asset(`avatar/${o.lumi_id}.webp`)} alt="" loading="lazy" />
+              <span>
+                <b>{o.lumi_name}</b>
+                <span>{o.skill_name_en}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+        {dedup.length > 10 && (
+          <button
+            type="button"
+            className="buffmore"
+            onClick={() => setExpanded((p) => ({ ...p, [key]: !open }))}
+          >
+            {open ? 'Show fewer' : `Show all ${dedup.length}`}
+          </button>
+        )}
+      </>
+    )
+  }
+  return (
+    <section className="block" id="buffs" aria-label="Buffs and debuffs" ref={sectionRef}>
+      <div className="sec-head">
+        <h2>Buffs &amp; Debuffs</h2>
+        <p className="sub">
+          Every named buff, debuff and status effect in the game data — what it does, and which
+          Lumi apply it through their skills, taken from the game's own effect tables.
+        </p>
+      </div>
+      <div className="toolbar">
+        <div className="searchrow">
+          <label className="searchbox">
+            <MagnifierIcon />
+            <input
+              type="search"
+              placeholder="Search a buff or debuff… (e.g. Burn, Frostbite, ATK UP)"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              aria-label="Search buffs and debuffs"
+            />
+          </label>
+        </div>
+        <div className="chips" role="group" aria-label="Filter by kind" style={{ marginTop: 12 }}>
+          <button type="button" className="chip" aria-pressed={kind === ''} onClick={() => setKind('')}>
+            All ({all.length})
+          </button>
+          <button type="button" className="chip" aria-pressed={kind === 'buff'} onClick={() => setKind('buff')}>
+            Buffs ({count('buff')})
+          </button>
+          <button type="button" className="chip" aria-pressed={kind === 'debuff'} onClick={() => setKind('debuff')}>
+            Debuffs ({count('debuff')})
+          </button>
+          <button type="button" className="chip" aria-pressed={kind === 'mark'} onClick={() => setKind('mark')}>
+            Marks ({count('mark')})
+          </button>
+          <button type="button" className="chip" aria-pressed={kind === 'unknown'} onClick={() => setKind('unknown')}>
+            Status effects ({count('unknown')})
+          </button>
+        </div>
+        <p className="resultline">
+          <span>
+            {buffs === null ? 'Loading…' : `${list.length} shown, most owners first`}
+          </span>
+        </p>
+      </div>
+      {buffs !== null && list.length === 0 ? (
+        <div className="empty">No buffs or debuffs match your search.</div>
+      ) : (
+        <div className="buffgrid">
+          {list.map((x) => {
+            const app = applies(x)
+            const red = reduces(x)
+            return (
+              <article key={x.id + x.name_en} className="buffcard">
+                <div className="buffhead">
+                  {x.icon ? (
+                    <img
+                      className="buff-icon"
+                      src={asset(`buff_icon/${x.icon}.webp`)}
+                      alt=""
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none'
+                      }}
+                    />
+                  ) : null}
+                  <b>{x.name_en}</b>
+                  <span className={`badge buffkind ${x.kind}`}>
+                    {x.kind === 'unknown' ? 'status' : x.kind}
+                  </span>
+                </div>
+                {x.des_en ? <p className="buffdes">{x.des_en}</p> : null}
+                <p className="buffowners-label">
+                  {app.length
+                    ? `Applied by ${distinctLumi(app)} Lumi`
+                    : 'No Lumi skill applies this'}
+                </p>
+                {app.length > 0 && ownerChips(app, !!expanded[`a${x.id}${x.name_en}`], `a${x.id}${x.name_en}`)}
+                {red.length > 0 && (
+                  <>
+                    <p className="buffowners-label">Reduced / removed by {distinctLumi(red)} Lumi</p>
+                    {ownerChips(red, !!expanded[`r${x.id}${x.name_en}`], `r${x.id}${x.name_en}`)}
+                  </>
+                )}
+              </article>
+            )
+          })}
+        </div>
+      )}
+    </section>
+  )
+}
+
 const GUIDES = [
   {
     cat: 'Battle Strategies',
@@ -736,19 +1227,19 @@ const GUIDES = [
     cat: 'Beginner Guides',
     title: 'How to Read a Lumi Page',
     teaser: 'Basic attack, active skill, Pools 1–3, and two kinds of passive.',
-    body: '<p>Every Lumi in the game data carries the same skill structure:</p><ul><li><b>Basic Attack</b> — the normal attack. In the game table it has no name or description, only a Power value.</li><li><b>Active skill</b> — the Lumi\'s signature skill (one).</li><li><b>Pools 1, 2 and 3</b> — groups of skills the Lumi can learn, usually two skills per pool.</li><li><b>Battle passive</b> — a passive that works in battle (287 Lumi have one).</li><li><b>Home passive</b> — a production bonus at Home, such as Blessing, Crafting or Farming speed +30–45% (all 71 Genius: Work Lumi have one).</li></ul><p>In every skill table, <b>Power</b> and <b>Cost</b> are separate columns holding the raw values from the game tables (<i>SkillPowerList</i> and <i>SkillCost</i>): Power shows the first value of the list, and Cost shows the list joined with “ + ” — a dash means the value is 0 or empty. Stats are shown as min–max ranges exactly as in the data, and BST is the max stat total.</p>',
+    body: '<p>Every Lumi in the game data carries the same skill structure:</p><ul><li><b>Basic Attack</b> — the normal attack. In the game table it has no name or description, only a Power value.</li><li><b>Active skill</b> — the Lumi\'s signature skill (one).</li><li><b>Pools 1, 2 and 3</b> — groups of skills the Lumi can learn, usually two skills per pool.</li><li><b>Battle passive</b> — a passive that works in battle (294 Lumi have one).</li><li><b>Home passive</b> — a production bonus at Home, such as Blessing, Crafting or Farming speed +30–45% (all 71 Genius: Work Lumi have one).</li></ul><p>In every skill table, <b>Power</b> and <b>Cost</b> are separate columns holding the raw values from the game tables (<i>SkillPowerList</i> and <i>SkillCost</i>): Power shows the first value of the list, and Cost shows the list joined with “ + ” — a dash means the value is 0 or empty. Stats are shown as min–max ranges exactly as in the data, and BST is the max stat total.</p>',
   },
   {
     cat: 'Battle Strategies',
     title: 'Official Teams vs Computed Suggestions',
     teaser: 'Which recommendations come from the game, and which the wiki computes.',
-    body: '<p>This wiki keeps two things strictly separate:</p><ul><li><b>Official recommended teams</b> — from the game\'s own <i>LumiRecommendedTeam</i> table. 197 Lumi each have exactly 3 teams: the Lumi itself + 2 partners, a chosen skill for each member, and 1 trainer skill (Shield, Healing, Inspire, Purify or Exert).</li><li><b>Weakness cover partners</b> — for the 167 Lumi with no official team, the wiki computes partners whose element is super effective (1.6×) against the elements that threaten that Lumi, so they can threaten its counters back. These are <b>computed suggestions</b>, always labelled as such, and are not official game data.</li></ul><p>When in doubt, prefer the official team — it is the lineup the game itself provides.</p>',
+    body: '<p>This wiki keeps two things strictly separate:</p><ul><li><b>Official recommended teams</b> — from the game\'s own <i>LumiRecommendedTeam</i> table. 197 Lumi each have exactly 3 teams: the Lumi itself + 2 partners, a chosen skill for each member, and 1 trainer skill (Shield, Healing, Inspire, Purify or Exert).</li><li><b>Weakness cover partners</b> — for the 169 Lumi with no official team, the wiki computes partners whose element is super effective (1.6×) against the elements that threaten that Lumi, so they can threaten its counters back. These are <b>computed suggestions</b>, always labelled as such, and are not official game data.</li></ul><p>When in doubt, prefer the official team — it is the lineup the game itself provides.</p>',
   },
   {
     cat: 'Home & Management',
     title: 'Genius: Battle and Work',
     teaser: 'Two innate talents that split Lumi between the arena and Home.',
-    body: '<p>The <b>Genius</b> field in the game data splits all 364 Lumi into two clean groups:</p><ul><li><b>Genius: Battle</b> — 293 Lumi. Almost all of them (287) have a battle passive, and none of them has a home passive.</li><li><b>Genius: Work</b> — 71 Lumi. All of them have a home passive (bonuses to blessing, crafting, farming, mining and similar production speeds) and none has a battle passive.</li></ul><p>So when assigning Lumi to work at Home, filter the LumiDex by <b>Genius: Work</b> and read each home passive — that is where its production bonus is written, exactly as in the game data.</p>',
+    body: '<p>The <b>Genius</b> field in the game data splits all 366 Lumi into two clean groups:</p><ul><li><b>Genius: Battle</b> — 295 Lumi. Almost all of them (294) have a battle passive, and none of them has a home passive.</li><li><b>Genius: Work</b> — 71 Lumi. All of them have a home passive (bonuses to blessing, crafting, farming, mining and similar production speeds) and none has a battle passive.</li></ul><p>So when assigning Lumi to work at Home, filter the LumiDex by <b>Genius: Work</b> and read each home passive — that is where its production bonus is written, exactly as in the game data.</p>',
   },
 ]
 
@@ -870,6 +1361,16 @@ function parseHash() {
   const m = window.location.hash.match(/#\/lumi\/(\d+)/)
   return m ? Number(m[1]) : null
 }
+function parseCompareHash() {
+  const m = window.location.hash.match(/#\/compare\/(\d+)\/(\d+)/)
+  if (!m) return null
+  const ids = [Number(m[1]), Number(m[2])]
+  return ids.every((id) => byId.has(id)) ? ids : null
+}
+const DEFAULT_COMPARE = [...LUMI]
+  .sort((a, b) => b.bst_max - a.bst_max || a.pokedex_id - b.pokedex_id || a.id - b.id)
+  .slice(0, 2)
+  .map((l) => l.id)
 
 function MagnifierIcon() {
   return (
@@ -902,6 +1403,7 @@ function LogoMark() {
 export default function App() {
   const [dusk, setDusk] = useState(false)
   const [detailId, setDetailId] = useState(parseHash)
+  const [compareIds, setCompareIds] = useState(() => parseCompareHash() || DEFAULT_COMPARE)
   const [search, setSearch] = useState('')
   const [welcomeQ, setWelcomeQ] = useState('')
   const [elementFilter, setElementFilter] = useState('')
@@ -912,9 +1414,29 @@ export default function App() {
   const [shown, setShown] = useState(PAGE)
 
   useEffect(() => {
-    const onHash = () => setDetailId(parseHash())
+    const onHash = () => {
+      const cmp = parseCompareHash()
+      if (cmp) {
+        setCompareIds(cmp)
+        setDetailId(null)
+        setTimeout(() => {
+          document.getElementById('compare')?.scrollIntoView({ behavior: 'smooth' })
+        }, 60)
+        return
+      }
+      setDetailId(parseHash())
+    }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  /* Deep link straight to a comparison: scroll to the section on first load */
+  useEffect(() => {
+    if (parseCompareHash()) {
+      setTimeout(() => {
+        document.getElementById('compare')?.scrollIntoView()
+      }, 60)
+    }
   }, [])
 
   /* Analytics (GA4): send a page_view with a virtual path whenever a Lumi
@@ -931,14 +1453,18 @@ export default function App() {
     }
   }, [detailId])
 
-  const openDetail = (id) => {
-    window.location.hash = `#/lumi/${id}`
-    setDetailId(id)
-    window.scrollTo(0, 0)
-  }
   const goList = () => {
     window.location.hash = ''
     setDetailId(null)
+  }
+  const changeCompare = (ids) => {
+    setCompareIds(ids)
+    /* Shareable link without a hashchange/scroll jump */
+    window.history.replaceState(null, '', `#/compare/${ids[0]}/${ids[1]}`)
+  }
+  const compareFromDetail = (id) => {
+    const other = compareIds[1] === id ? compareIds[0] : compareIds[1]
+    window.location.hash = `#/compare/${id}/${other}`
   }
   const navTo = (id) => {
     goList()
@@ -1065,6 +1591,26 @@ export default function App() {
               Teams
             </a>
             <a
+              href="#compare"
+              onClick={(e) => {
+                e.preventDefault()
+                navTo('compare')
+              }}
+            >
+              Compare
+            </a>
+            {SHOW_BUFFS && (
+              <a
+                href="#buffs"
+                onClick={(e) => {
+                  e.preventDefault()
+                  navTo('buffs')
+                }}
+              >
+                Buffs
+              </a>
+            )}
+            <a
               href="#guides"
               onClick={(e) => {
                 e.preventDefault()
@@ -1096,7 +1642,7 @@ export default function App() {
       </header>
 
       {detailLumi ? (
-        <DetailView lumi={detailLumi} onOpen={openDetail} onBack={goList} />
+        <DetailView lumi={detailLumi} onBack={goList} onCompare={compareFromDetail} />
       ) : (
         <main className="page">
           <header className="welcome" id="home">
@@ -1175,12 +1721,13 @@ export default function App() {
               </div>
             </div>
             {CAPY && (
-              <button
-                type="button"
+              <a
                 className="welcome-art"
                 style={tintStyle(CAPY, 42)}
-                onClick={() => openDetail(CAPY.id)}
-                aria-label="Open the encyclopedia page for Capy"
+                href={lumiHref(CAPY.id)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open the encyclopedia page for Capy in a new tab"
               >
                 <span className="init">{initials(CAPY.name_en)}</span>
                 <img
@@ -1194,7 +1741,7 @@ export default function App() {
                 <span className="cap">
                   {CAPY.name_en} · Dex #{CAPY.pokedex_id}
                 </span>
-              </button>
+              </a>
             )}
           </header>
 
@@ -1203,12 +1750,13 @@ export default function App() {
               <h2>Featured Lumi</h2>
               <p className="sub">
                 The eight Lumi with the highest max stat total (BST) in the game data — collectible
-                cards to start your exploration. Click any card to open its encyclopedia page.
+                cards to start your exploration. Click any card to open its encyclopedia page in a
+                new tab.
               </p>
             </div>
             <div className="grid">
               {featured.map((l) => (
-                <LumiCard key={l.id} lumi={l} onOpen={openDetail} />
+                <LumiCard key={l.id} lumi={l} />
               ))}
             </div>
           </section>
@@ -1217,7 +1765,7 @@ export default function App() {
             <div className="sec-head">
               <h2>LumiDex — All Lumi</h2>
               <p className="sub">
-                The complete collection: all 364 Lumi from Lumi Master 2.0.0 with their real in-game
+                The complete collection: all 366 Lumi from Lumi Master 2.0.0 with their real in-game
                 artwork. Filter by element or by rarity quality — White, Green, Blue, Purple, Gold
                 and Rainbow — and open any Lumi for its score range, evolution and how to obtain it.
               </p>
@@ -1384,7 +1932,7 @@ export default function App() {
                     </div>
                   ) : (
                     shownList.map((l) => (
-                      <LumiCard key={l.id} lumi={l} onOpen={openDetail} />
+                      <LumiCard key={l.id} lumi={l} />
                     ))
                   )}
                 </div>
@@ -1400,7 +1948,9 @@ export default function App() {
           </section>
 
           <TypeChart />
-          <TeamsSection onOpen={openDetail} />
+          <TeamsSection />
+          <CompareSection ids={compareIds} onChange={changeCompare} />
+          {SHOW_BUFFS && <BuffSection />}
           <GuidesSection />
           <SupportSection />
         </main>
