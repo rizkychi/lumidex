@@ -29,8 +29,25 @@ const DISPLAY = {
 const displayEl = (n) => DISPLAY[n] || n
 /* Game tags Act 1 / Act 2 are the Halloween / Christmas event sets;
    show the event name people recognize instead of the internal tag. */
+/* Collaboration names from the game's own event text (MultilingualEN
+   i_14474-i_14480), matched to each tag by its member Lumi */
+const COLLAB_NAMES = {
+  'Collaboration 1': 'Tomato',
+  'Collaboration 2': 'Peach Cat',
+  'Collaboration 3': 'Animo',
+  'Collaboration 4': 'DASIMA',
+  'Collaboration 5': 'LiPU FRiENDS',
+  'Collaboration 6': 'Sharkitty',
+  'Collaboration 7': 'Super Idol Tian Yiming',
+}
 const displayTag = (tag) =>
-  tag === 'Act 1' ? 'Halloween Event' : tag === 'Act 2' ? 'Christmas Event' : tag
+  tag === 'Act 1'
+    ? 'Halloween Event'
+    : tag === 'Act 2'
+      ? 'Christmas Event'
+      : COLLAB_NAMES[tag]
+        ? `${tag.replace('Collaboration', 'Collab')} — ${COLLAB_NAMES[tag]}`
+        : tag
 const elFile = (n) => n.toLowerCase()
 /* Rarity quality "Color" is displayed as "Rainbow" */
 const qlabel = (q) => (q === 'Color' ? 'Rainbow' : q)
@@ -1511,7 +1528,7 @@ function LogoMark() {
 function ViewMore({ href, children }) {
   return (
     <p className="viewmore">
-      <a className="btn ghost" href={href} target="_blank" rel="noopener noreferrer">
+      <a className="btn ghost" href={href}>
         {children} →
       </a>
     </p>
@@ -1683,7 +1700,7 @@ function BuffsTeaser() {
           [...byName.values()]
             .map((x) => ({ ...x, n: distinct(x) }))
             .sort((x, y) => y.n - x.n)
-            .slice(0, 6)
+            .slice(0, 4)
         )
       })
     const el = ref.current
@@ -1977,16 +1994,16 @@ function DexSection({ initialQ = '', initialElement = '' }) {
               <option value="Season 2">Season 2</option>
               <option value="Act 1">Halloween Event</option>
               <option value="Act 2">Christmas Event</option>
-              <option value="Collaboration 1">Collaboration 1</option>
-              <option value="Collaboration 2">Collaboration 2</option>
-              <option value="Collaboration 3">Collaboration 3</option>
-              <option value="Collaboration 4">Collaboration 4</option>
-              <option value="Collaboration 5">Collaboration 5</option>
-              <option value="Collaboration 6">Collaboration 6</option>
-              <option value="Collaboration 7">Collaboration 7</option>
+              <option value="Collaboration 1">{displayTag('Collaboration 1')}</option>
+              <option value="Collaboration 2">{displayTag('Collaboration 2')}</option>
+              <option value="Collaboration 3">{displayTag('Collaboration 3')}</option>
+              <option value="Collaboration 4">{displayTag('Collaboration 4')}</option>
+              <option value="Collaboration 5">{displayTag('Collaboration 5')}</option>
+              <option value="Collaboration 6">{displayTag('Collaboration 6')}</option>
+              <option value="Collaboration 7">{displayTag('Collaboration 7')}</option>
             </select>
           </div>
-          <div className="chips" role="group" aria-label="More filters">
+          <div className="chips chips-stack" role="group" aria-label="More filters">
             <span className="lbl">More</span>
             <button type="button" className="chip" aria-pressed={!!flags.team} onClick={() => toggleFlag('team')}>
               Has official team
