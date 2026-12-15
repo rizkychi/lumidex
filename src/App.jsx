@@ -335,11 +335,19 @@ const TARGET_TEXT = {
   Battle_Target_SelfOnGround: "both your and ally's Lumi (field)",
   Battle_Target_SelfTeam: 'all your Lumi',
 }
+/* Table params can carry raw floats like 0.10000000149011612 or
+   99.9000015258789%; show the intended value (0.1, 99.9, 99.995) */
+const trimRawFloats = (t) =>
+  t.replace(/\d+\.\d{4,}/g, (m) =>
+    String(Number(Number(m).toFixed(4)))
+  )
 const cleanTargetText = (t) =>
-  (t || '')
-    .replace(/\[(Battle_Target_[A-Za-z]+)\]/g, (m, k) => TARGET_TEXT[k] || m)
-    .replace(/\[LumiName_(\d+)\]/g, (m, id) => byId.get(Number(id))?.name_en || m)
-    .replace('[BuffName_100400103]', 'Vertigo')
+  trimRawFloats(
+    (t || '')
+      .replace(/\[(Battle_Target_[A-Za-z]+)\]/g, (m, k) => TARGET_TEXT[k] || m)
+      .replace(/\[LumiName_(\d+)\]/g, (m, id) => byId.get(Number(id))?.name_en || m)
+      .replace('[BuffName_100400103]', 'Vertigo')
+  )
 
 function DetailView({ lumi, onBack, onCompare }) {
   const rows = skillRows(lumi)
@@ -1104,9 +1112,7 @@ function BuffSection() {
       })
     return [...byName.values()]
   })()
-  /* Table params can carry raw floats like 99.9000015258789% */
-  const cleanDes = (t) =>
-    t.replace(/\d+\.\d{4,}/g, (m) => String(Number(Number(m).toFixed(2))))
+  const cleanDes = trimRawFloats
   const PARAM_TEXT = {
     Bauble: (t) => t.replace('{0}', '1').replace('{1}', '1').replace('{2}', '20'),
     'Candy Cane': (t) => t.replace('{0}', '1').replace('{1}', '1').replace('{2}', '5'),
