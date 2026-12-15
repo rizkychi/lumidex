@@ -478,26 +478,31 @@
   {
    "id": 1,
    "name_en": "Shield",
+   "icon": "TrainerSkill_04",
    "des_en": "Applies a shield to your own Lumi on the field, making them immune to the enemy's next skill damage and debuff. Expires upon leaving."
   },
   {
    "id": 2,
    "name_en": "Healing",
+   "icon": "TrainerSkill_02",
    "des_en": "Restores 30% of Max HP to your own Lumi on the field."
   },
   {
    "id": 3,
    "name_en": "Inspire",
+   "icon": "TrainerSkill_03",
    "des_en": "Inspires your own Lumi on the field, increasing their next skill damage by 80%. Expires upon leaving."
   },
   {
    "id": 4,
    "name_en": "Purify",
+   "icon": "TrainerSkill_05",
    "des_en": "Removes all debuffs and stat degrades from your own Lumi on the field."
   },
   {
    "id": 5,
    "name_en": "Exert",
+   "icon": "TrainerSkill_06",
    "des_en": "Converts the current Lumi's Exclusive Skill into an Exertion Skill. For each SP the Exclusive Skill originally costs, the converted Exertion Skill costs 8% of Max HP. Using this skill or leaving reverts it to the original skill. Has no effect on Exertion Skills."
   }
  ],

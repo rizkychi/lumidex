@@ -7,6 +7,12 @@ const LUMI = data.lumi
 const ELEMENTS = data.elements
 const CHART = data.type_chart
 const TRAINERS = data.trainer_skills || []
+/* Icon names come from the TrainerSkill table (Shield=TrainerSkill_04 etc.);
+   team entries embed only id/name, so resolve through TRAINERS */
+const trainerIcon = (t) =>
+  (TRAINERS.find((x) => x.id === t.id) || {}).icon ||
+  t.icon ||
+  `TrainerSkill_${String(t.id).padStart(2, '0')}`
 const PAGE = 48
 const QUALITIES = ['White', 'Green', 'Blue', 'Purple', 'Gold', 'Color']
 
@@ -167,7 +173,7 @@ function TrainerIcon({ trainer }) {
   if (!trainer) return null
   return (
     <img
-      src={asset(`trainer_skill/TrainerSkill_${String(trainer.id).padStart(2, '0')}.webp`)}
+      src={asset(`trainer_skill/${trainerIcon(trainer)}.webp`)}
       alt=""
       loading="lazy"
       onError={(e) => {
@@ -305,11 +311,35 @@ function powerText(s) {
   if (!s.power || !s.power.length || !s.power[0]) return '—'
   return String(s.power[0])
 }
+/* SkillCost config is [type, value, chargeNeed?]: type 1 = energy, shown
+   in game as value/10 (BattleUtil.EnergyCostShowRadix); type 2 = HP
+   (Exertion skill), shown as a percent of Max HP */
 function costText(s) {
   if (!s.cost || !s.cost.length) return '—'
-  const parts = s.cost.filter((c) => c)
-  return parts.length ? parts.join(' + ') : '—'
+  if (s.cost.length === 1) return s.cost[0] ? String(s.cost[0] / 10) : '—'
+  const [type, value] = s.cost
+  if (type === 2) return `${value}% HP`
+  return String(value / 10)
 }
+/* Skill descriptions carry raw localization keys for their target; these are
+   the game's own EN strings for those keys (MultilingualEN Battle_Target_*) */
+const TARGET_TEXT = {
+  Battle_Target_Enemy: 'target enemy Lumi',
+  Battle_Target_EnemyAll: 'all enemy Lumi (field + bench)',
+  Battle_Target_EnemyFriend: "enemy ally's Lumi on the field",
+  Battle_Target_EnemyOnGround: 'all enemy Lumi (field)',
+  Battle_Target_EnemyTeam: 'all Lumi of target enemy',
+  Battle_Target_Friend: "your ally's Lumi (field)",
+  Battle_Target_Self: 'User',
+  Battle_Target_SelfAll: 'all allied Lumi (field + bench)',
+  Battle_Target_SelfOnGround: "both your and ally's Lumi (field)",
+  Battle_Target_SelfTeam: 'all your Lumi',
+}
+const cleanTargetText = (t) =>
+  (t || '')
+    .replace(/\[(Battle_Target_[A-Za-z]+)\]/g, (m, k) => TARGET_TEXT[k] || m)
+    .replace(/\[LumiName_(\d+)\]/g, (m, id) => byId.get(Number(id))?.name_en || m)
+    .replace('[BuffName_100400103]', 'Vertigo')
 
 function DetailView({ lumi, onBack, onCompare }) {
   const rows = skillRows(lumi)
@@ -450,7 +480,7 @@ function DetailView({ lumi, onBack, onCompare }) {
                         </span>
                       </span>
                     </td>
-                    <td>{s.des_en || '—'}</td>
+                    <td>{s.des_en ? cleanTargetText(s.des_en) : '—'}</td>
                     <td className="num">{powerText(s)}</td>
                     <td className="num">{costText(s)}</td>
                   </tr>
@@ -637,7 +667,7 @@ function TypeChart() {
           <div key={t.id} className="tcard">
             <span className="ic">
               <img
-                src={asset(`trainer_skill/TrainerSkill_${String(t.id).padStart(2, '0')}.webp`)}
+                src={asset(`trainer_skill/${trainerIcon(t)}.webp`)}
                 alt=""
                 loading="lazy"
               />
@@ -805,7 +835,7 @@ function cmpSkill(s) {
       <span className="cmp-skillmeta">
         Power {powerText(s)} · Cost {costText(s)}
       </span>
-      {s.des_en ? <p>{s.des_en}</p> : null}
+      {s.des_en ? <p>{cleanTargetText(s.des_en)}</p> : null}
     </div>
   )
 }
@@ -1051,20 +1081,36 @@ function BuffSection() {
       io.disconnect()
     }
   }, [])
-  /* Merge entries with identical name + effect text (the table keeps separate
-     ids per Lumi family, e.g. three "Fated Fire" rows) into one card */
+  /* Merge same-name entries into one card (the table keeps separate ids per
+     Lumi family and per effect tier, e.g. three "Capricorn Gleam I" rows);
+     every distinct effect text is kept as its own line on the card */
   const all = (() => {
-    const byKey = new Map()
+    const byName = new Map()
     ;(buffs || [])
       .filter((x) => x.name_en)
       .forEach((x) => {
-        const k = `${x.name_en}|${x.des_en || ''}|${x.kind}`
-        const prev = byKey.get(k)
-        if (prev) prev.owners = [...(prev.owners || []), ...(x.owners || [])]
-        else byKey.set(k, { ...x, owners: [...(x.owners || [])] })
+        const prev = byName.get(x.name_en)
+        if (!prev) {
+          byName.set(x.name_en, {
+            ...x,
+            owners: [...(x.owners || [])],
+            desList: x.des_en ? [x.des_en] : [],
+          })
+          return
+        }
+        prev.owners = [...prev.owners, ...(x.owners || [])]
+        if (x.des_en && !prev.desList.includes(x.des_en)) prev.desList.push(x.des_en)
+        if (prev.kind === 'unknown' && x.kind !== 'unknown') prev.kind = x.kind
       })
-    return [...byKey.values()]
+    return [...byName.values()]
   })()
+  /* Table params can carry raw floats like 99.9000015258789% */
+  const cleanDes = (t) =>
+    t.replace(/\d+\.\d{4,}/g, (m) => String(Number(Number(m).toFixed(2))))
+  const PARAM_TEXT = {
+    Bauble: (t) => t.replace('{0}', '1').replace('{1}', '1').replace('{2}', '20'),
+    'Candy Cane': (t) => t.replace('{0}', '1').replace('{1}', '1').replace('{2}', '5'),
+  }
   const applies = (x) => (x.owners || []).filter((o) => o.relation === 'applies')
   const reduces = (x) => (x.owners || []).filter((o) => o.relation === 'reduces')
   const distinctLumi = (owners) => new Set(owners.map((o) => o.lumi_id)).size
@@ -1074,7 +1120,7 @@ function BuffSection() {
       (x) =>
         !q.trim() ||
         x.name_en.toLowerCase().includes(q.trim().toLowerCase()) ||
-        (x.des_en || '').toLowerCase().includes(q.trim().toLowerCase())
+        x.desList.some((d) => d.toLowerCase().includes(q.trim().toLowerCase()))
     )
     .sort(
       (x, y) =>
@@ -1194,7 +1240,11 @@ function BuffSection() {
                     {x.kind === 'unknown' ? 'status' : x.kind}
                   </span>
                 </div>
-                {x.des_en ? <p className="buffdes">{x.des_en}</p> : null}
+                {x.desList.map((d, i) => (
+                  <p key={i} className="buffdes">
+                    {cleanDes(cleanTargetText(PARAM_TEXT[x.name_en] ? PARAM_TEXT[x.name_en](d) : d))}
+                  </p>
+                ))}
                 <p className="buffowners-label">
                   {app.length
                     ? `Applied by ${distinctLumi(app)} Lumi`
@@ -1227,7 +1277,7 @@ const GUIDES = [
     cat: 'Beginner Guides',
     title: 'How to Read a Lumi Page',
     teaser: 'Basic attack, active skill, Pools 1–3, and two kinds of passive.',
-    body: '<p>Every Lumi in the game data carries the same skill structure:</p><ul><li><b>Basic Attack</b> — the normal attack. In the game table it has no name or description, only a Power value.</li><li><b>Active skill</b> — the Lumi\'s signature skill (one).</li><li><b>Pools 1, 2 and 3</b> — groups of skills the Lumi can learn, usually two skills per pool.</li><li><b>Battle passive</b> — a passive that works in battle (294 Lumi have one).</li><li><b>Home passive</b> — a production bonus at Home, such as Blessing, Crafting or Farming speed +30–45% (all 71 Genius: Work Lumi have one).</li></ul><p>In every skill table, <b>Power</b> and <b>Cost</b> are separate columns holding the raw values from the game tables (<i>SkillPowerList</i> and <i>SkillCost</i>): Power shows the first value of the list, and Cost shows the list joined with “ + ” — a dash means the value is 0 or empty. Stats are shown as min–max ranges exactly as in the data, and BST is the max stat total.</p>',
+    body: '<p>Every Lumi in the game data carries the same skill structure:</p><ul><li><b>Basic Attack</b> — the normal attack. In the game table it has no name or description, only a Power value.</li><li><b>Active skill</b> — the Lumi\'s signature skill (one).</li><li><b>Pools 1, 2 and 3</b> — groups of skills the Lumi can learn, usually two skills per pool.</li><li><b>Battle passive</b> — a passive that works in battle (294 Lumi have one).</li><li><b>Home passive</b> — a production bonus at Home, such as Blessing, Crafting or Farming speed +30–45% (all 71 Genius: Work Lumi have one).</li></ul><p>In every skill table, <b>Power</b> and <b>Cost</b> are separate columns. Power is the first value of the game table\'s <i>SkillPowerList</i>. Cost is decoded from <i>SkillCost</i> the way the game shows it: energy skills cost SP (the table stores ten times the shown value, so 50 in the table is 5 SP), while Exertion skills cost a percent of Max HP instead. A dash means the skill has no Power or Cost. Stats are shown as min–max ranges exactly as in the data, and BST is the max stat total.</p>',
   },
   {
     cat: 'Battle Strategies',
