@@ -733,6 +733,16 @@
      "detail_en": "Wild catch in Rainforest (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    64,
+    120
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -953,6 +963,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Icepeak (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    70,
+    126
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -1189,6 +1209,16 @@
      "detail_en": "Seasonal wild spawn in Shadowlurk Desert (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    67,
+    123
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
+    }
    ]
   },
   {
@@ -1423,6 +1453,16 @@
      "detail_en": "Wild catch in Wonder Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    64,
+    120
+   ],
+   "work_ability": [
+    {
+     "type": "Feeding",
+     "level": 1
+    }
    ]
   },
   {
@@ -1655,6 +1695,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Volcano (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    64,
+    120
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
     }
    ]
   },
@@ -1998,7 +2048,12 @@
      "detail_en": "Wild catch in Desert (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": []
   },
   {
    "id": 100901,
@@ -2224,6 +2279,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Desert (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    70,
+    126
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -2465,6 +2530,16 @@
      "detail_en": "Wild catch in Greenwood (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    67,
+    123
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 2
+    }
    ]
   },
   {
@@ -2701,6 +2776,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Shadowlurk Desert (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 2
     }
    ]
   },
@@ -3018,7 +3103,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -3054,6 +3147,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Flameow at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -3302,6 +3405,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Greenwood (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 2
     }
    ]
   },
@@ -3626,7 +3739,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -3663,6 +3784,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Charlet at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -3992,6 +4123,16 @@
      "detail_en": "Evolves from Charwyn at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 2
+    }
    ]
   },
   {
@@ -4311,7 +4452,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -4361,6 +4510,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Zorrat at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -4689,7 +4848,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -4745,6 +4912,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Icepeak (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -5113,6 +5290,16 @@
      "detail_en": "Evolves from Tinkdeer at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
+    }
    ]
   },
   {
@@ -5427,6 +5614,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -5749,6 +5946,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Hexdeer at Lv 35",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 2
     }
    ]
   },
@@ -6073,6 +6280,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 2
     }
    ]
   },
@@ -6411,6 +6628,16 @@
      "detail_en": "Season-limited (Season 1, 2026/9/17 0:00:00 - 2036/9/17 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    37,
+    69
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 2
+    }
    ]
   },
   {
@@ -6737,7 +6964,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -6807,6 +7042,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Starsnow (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 2
     }
    ]
   },
@@ -7175,6 +7420,16 @@
      "detail_en": "Evolves from Merridoo at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 2
+    }
    ]
   },
   {
@@ -7377,6 +7632,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -7765,6 +8030,16 @@
      "detail_en": "Evolves from Lycub at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 2
+    }
    ]
   },
   {
@@ -8084,6 +8359,16 @@
      "detail_en": "Season-limited (Season 201201, 2026/10/9 0:00:00 - 2026/10/16 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 2
+    }
    ]
   },
   {
@@ -8346,6 +8631,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Wonder Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    67,
+    123
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -8699,6 +8994,16 @@
      "detail_en": "Wild catch in Lightguard Rainforest (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 2
+    }
    ]
   },
   {
@@ -9029,6 +9334,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/10/23 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 2
     }
    ]
   },
@@ -9405,6 +9720,16 @@
      "detail_en": "Wild catch in Starsnow (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
+    }
    ]
   },
   {
@@ -9769,6 +10094,16 @@
      "detail_en": "Evolves from Tadpuff at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 2
+    }
    ]
   },
   {
@@ -9994,6 +10329,16 @@
      "detail_en": "Wild catch in Desert (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -10205,7 +10550,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -10234,6 +10587,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Foxcano (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -10551,7 +10914,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -10587,6 +10958,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Jellibae at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -10961,6 +11342,16 @@
      "detail_en": "Wild catch in Echovale (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -11161,6 +11552,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2026/12/4 0:00:00 - 2026/12/11 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -11399,6 +11800,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Echovale (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    67,
+    123
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -11725,7 +12136,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -11795,6 +12214,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Wonder Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -12058,6 +12487,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Wonder Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Feeding 2",
+     "level": 1
     }
    ]
   },
@@ -12428,6 +12867,16 @@
      "detail_en": "Wild catch in Icepeak (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -12742,6 +13191,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/9/25 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
     }
    ]
   },
@@ -13122,6 +13581,16 @@
      "detail_en": "Wild catch in Blazberg (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -13434,6 +13903,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/9/25 0:00:00 - 2026/10/2 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
     }
    ]
   },
@@ -13814,6 +14293,16 @@
      "detail_en": "Wild catch in Lampleigh (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -14010,6 +14499,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2027/1/15 0:00:00 - 2027/1/22 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -14344,7 +14843,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -14413,6 +14920,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Icepeak (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
     }
    ]
   },
@@ -14741,7 +15258,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -14810,6 +15335,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Blazberg (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
     }
    ]
   },
@@ -15136,7 +15671,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -15205,6 +15748,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Blazberg (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -15438,6 +15991,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Desert (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    67,
+    123
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
     }
    ]
   },
@@ -15763,7 +16326,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -15799,6 +16370,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Volcano (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    49,
+    81
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -16122,7 +16703,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -16158,6 +16747,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    49,
+    81
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -16484,7 +17083,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -16534,6 +17141,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Starsnow (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    49,
+    81
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -16865,7 +17482,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -16901,6 +17526,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Rainforest (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    49,
+    81
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -17227,7 +17862,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -17255,6 +17898,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Canyon (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    49,
+    81
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
     }
    ]
   },
@@ -17583,7 +18236,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -17619,6 +18280,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Desert (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    49,
+    81
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
     }
    ]
   },
@@ -17941,7 +18612,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -17991,6 +18670,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Pumpkin Grove (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    52,
+    84
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -18313,7 +19002,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -18363,6 +19060,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Sweet Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    50,
+    82
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -18668,7 +19375,12 @@
      "detail_en": "Main gacha draw (LumiDrop pool 99; GachaParameter points all draw odds at pool 99)",
      "evidence": "LumiDropData.bin + GachaParameter.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 105401,
@@ -19074,6 +19786,16 @@
      "detail_en": "Wild catch in Blazberg (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -19280,6 +20002,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -19630,6 +20362,16 @@
      "detail_en": "Evolves from Zappup at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
+    }
    ]
   },
   {
@@ -19939,6 +20681,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/10/23 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
     }
    ]
   },
@@ -20263,7 +21015,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -20319,7 +21079,12 @@
      "detail_en": "Wild catch in Sweet Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": []
   },
   {
    "id": 105701,
@@ -20695,6 +21460,16 @@
      "detail_en": "Wild catch in Lampleigh (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -21026,6 +21801,16 @@
      "detail_en": "Evolves from Shriewyn at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 2
+    }
    ]
   },
   {
@@ -21354,6 +22139,16 @@
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 2
+    }
    ]
   },
   {
@@ -21589,6 +22384,16 @@
      "detail_en": "Wild catch in Frostridge Plains (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -21778,6 +22583,16 @@
      "source": "spin",
      "detail_en": "Main gacha draw (LumiDrop pool 99; GachaParameter points all draw odds at pool 99)",
      "evidence": "LumiDropData.bin + GachaParameter.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -22093,7 +22908,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -22178,6 +23001,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Muskit at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 2
     }
    ]
   },
@@ -22488,6 +23321,16 @@
      "source": "pokedex",
      "detail_en": "Complete Main Pokedex (Main, quality 6) to 112 entries",
      "evidence": "PokedexAll.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 2
     }
    ]
   },
@@ -22814,7 +23657,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -22883,6 +23734,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Fairytale Forest (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -23201,7 +24062,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -23264,6 +24133,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Gryling at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -23577,6 +24456,16 @@
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
+    }
    ]
   },
   {
@@ -23782,6 +24671,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    38,
+    70
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -24004,6 +24903,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    70,
+    126
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -24232,6 +25141,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Crabay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    67,
+    123
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -24566,6 +25485,16 @@
      "detail_en": "Evolves from Sharkitten at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 2
+    }
    ]
   },
   {
@@ -24898,6 +25827,16 @@
      "detail_en": "Evolves from Sharkitten at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 2
+    }
    ]
   },
   {
@@ -25123,6 +26062,16 @@
      "detail_en": "Seasonal wild spawn in Foxcano (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    53,
+    85
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
+    }
    ]
   },
   {
@@ -25345,6 +26294,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Lampleigh (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    53,
+    85
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
     }
    ]
   },
@@ -25573,6 +26532,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Crabay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    53,
+    85
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -25959,6 +26928,16 @@
      "detail_en": "Wild catch in Blazberg (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -26282,7 +27261,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -26311,6 +27298,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Ember Valley (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -26644,7 +27641,12 @@
      "detail_en": "Season-limited (Season 201201, 2026/10/23 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    37,
+    69
+   ],
+   "work_ability": []
   },
   {
    "id": 108201,
@@ -26853,7 +27855,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/12/29 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    38,
+    70
+   ],
+   "work_ability": []
   },
   {
    "id": 108301,
@@ -27179,7 +28186,12 @@
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    37,
+    69
+   ],
+   "work_ability": []
   },
   {
    "id": 108401,
@@ -27503,7 +28515,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -27545,6 +28565,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Fairytale Forest (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -27873,7 +28903,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -27929,6 +28967,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Starsnow (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -28254,7 +29302,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -28296,6 +29352,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Fairytale Forest (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -28641,6 +29707,16 @@
      "detail_en": "Seasonal wild spawn in Greenwood (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -28951,6 +30027,16 @@
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -29188,6 +30274,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Shadowlurk Desert (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
     }
    ]
   },
@@ -29515,7 +30611,15 @@
       "gender_evo": {
        "1": "Gambir",
        "2": "Pincock"
-      }
+      },
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -29551,6 +30655,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Ember Valley (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -29884,6 +30998,16 @@
      "detail_en": "Evolves from Flaricat at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
+    }
    ]
   },
   {
@@ -30216,6 +31340,16 @@
      "detail_en": "Evolves from Zoricate at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
+    }
    ]
   },
   {
@@ -30544,6 +31678,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Jellibow at Lv 35",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -30898,6 +32042,16 @@
      "detail_en": "Evolves from Pyrolime at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    51,
+    83
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
+    }
    ]
   },
   {
@@ -31248,6 +32402,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Aqualime at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    49,
+    81
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -31601,6 +32765,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Cryolime at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    49,
+    81
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -31961,6 +33135,16 @@
      "detail_en": "Evolves from Graslime at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    49,
+    81
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
+    }
    ]
   },
   {
@@ -32314,6 +33498,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Electlime at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    49,
+    81
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
     }
    ]
   },
@@ -32671,6 +33865,16 @@
      "detail_en": "Evolves from Terralime at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    49,
+    81
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -32997,6 +34201,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Noclime at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    53,
+    85
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -33325,6 +34539,16 @@
      "detail_en": "Evolves from Luxlime at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    53,
+    85
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -33651,6 +34875,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Gryrion at Lv 35",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -33981,7 +35215,12 @@
      "detail_en": "Evolves from Sharkitten at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": []
   },
   {
    "id": 110601,
@@ -34320,6 +35559,16 @@
      "detail_en": "Evolves from Sharkitten at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
+    }
    ]
   },
   {
@@ -34575,7 +35824,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      },
      {
       "to_lumi_id": 107001,
@@ -34590,7 +35847,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      },
      {
       "to_lumi_id": 110601,
@@ -34605,7 +35870,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      },
      {
       "to_lumi_id": 111501,
@@ -34620,7 +35893,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      },
      {
       "to_lumi_id": 111601,
@@ -34635,7 +35916,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      },
      {
       "to_lumi_id": 111701,
@@ -34650,7 +35939,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      },
      {
       "to_lumi_id": 123201,
@@ -34665,7 +35962,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      },
      {
       "to_lumi_id": 110501,
@@ -34680,7 +35985,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      },
      {
       "to_lumi_id": 106901,
@@ -34873,7 +36186,12 @@
      "detail_en": "Main gacha draw (LumiDrop pool 99; GachaParameter points all draw odds at pool 99)",
      "evidence": "LumiDropData.bin + GachaParameter.bin"
     }
-   ]
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": []
   },
   {
    "id": 110901,
@@ -35103,6 +36421,16 @@
      "detail_en": "Seasonal wild spawn in Icepeak (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -35306,6 +36634,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
     }
    ]
   },
@@ -35626,6 +36964,16 @@
      "detail_en": "Main gacha draw (LumiDrop pool 99; GachaParameter points all draw odds at pool 99)",
      "evidence": "LumiDropData.bin + GachaParameter.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
+    }
    ]
   },
   {
@@ -35936,6 +37284,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/10/2 0:00:00 - 2026/10/9 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -36269,6 +37627,16 @@
      "detail_en": "Evolves from Florwyn at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
+    }
    ]
   },
   {
@@ -36596,6 +37964,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/10/23 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -36929,6 +38307,16 @@
      "detail_en": "Evolves from Sharkitten at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
+    }
    ]
   },
   {
@@ -37260,6 +38648,16 @@
      "detail_en": "Evolves from Sharkitten at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
+    }
    ]
   },
   {
@@ -37587,6 +38985,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Sharkitten at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -37925,6 +39333,16 @@
      "detail_en": "Seasonal wild spawn in Frostridge Plains (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -38251,7 +39669,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -38280,6 +39706,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Dragon Bay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -38603,7 +40039,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -38694,6 +40138,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Fairytale Forest (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -39014,6 +40468,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Mustinja at Lv 35",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -39385,6 +40849,16 @@
      "detail_en": "Wild catch in Pumpkin Grove (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -39608,6 +41082,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Volcano (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -39934,7 +41418,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -39989,6 +41481,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Foxcano (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -40205,7 +41707,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -40242,6 +41752,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Blundird at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -40445,6 +41965,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -40659,7 +42189,12 @@
      "detail_en": "Evolves from Dumbird at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 112801,
@@ -40988,7 +42523,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -41017,6 +42560,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Greenwood (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -41340,7 +42893,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -41396,6 +42957,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Sweet Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
     }
    ]
   },
@@ -41762,6 +43333,16 @@
      "detail_en": "Evolves from Inferny at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
+    }
    ]
   },
   {
@@ -41977,7 +43558,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    38,
+    70
+   ],
+   "work_ability": []
   },
   {
    "id": 113301,
@@ -42301,7 +43887,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -42370,6 +43964,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Wonder Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -42693,7 +44297,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -42729,6 +44341,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Snow Mountain (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -43052,7 +44674,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -43083,6 +44713,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Flufferpillar at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -43411,7 +45051,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 15,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -43442,6 +45090,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Fluffocoon at Lv 35",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -43752,6 +45410,16 @@
      "source": "pokedex",
      "detail_en": "Complete Main Pokedex (Main, quality 5) to 102 entries",
      "evidence": "PokedexAll.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -44078,6 +45746,16 @@
      "detail_en": "Evolves from Flufferfly at Lv 50",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -44387,6 +46065,16 @@
      "source": "spin",
      "detail_en": "Main gacha draw (LumiDrop pool 99; GachaParameter points all draw odds at pool 99)",
      "evidence": "LumiDropData.bin + GachaParameter.bin"
+    }
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -44712,7 +46400,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -44741,6 +46437,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Frostridge Plains (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -45066,7 +46772,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -45103,6 +46817,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Cryspaw at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -45426,6 +47150,16 @@
      "detail_en": "Evolves from Cryswolf at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
+    }
    ]
   },
   {
@@ -45741,6 +47475,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -46075,7 +47819,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -46104,6 +47856,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Dragon Bay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Fish Farming",
+     "level": 1
     }
    ]
   },
@@ -46433,7 +48195,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -46510,6 +48280,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Fairytale Forest (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -46839,7 +48619,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -46910,6 +48698,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Sundoll at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -47245,6 +49043,16 @@
      "detail_en": "Evolves from Sunymph at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -47566,7 +49374,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -47595,6 +49411,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Lightguard Rainforest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -47917,7 +49743,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -47954,6 +49788,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Luminey at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -48274,6 +50118,16 @@
      "detail_en": "Evolves from Shinibun at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -48582,6 +50436,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -48905,7 +50769,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -48934,6 +50806,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Shadowlurk Desert (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -49256,7 +51138,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -49293,6 +51183,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Dimmey at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -49613,6 +51513,16 @@
      "detail_en": "Evolves from Nyxbun at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -49921,6 +51831,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -50294,6 +52214,16 @@
      "detail_en": "Wild catch in Cherrywilds (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
+    }
    ]
   },
   {
@@ -50646,6 +52576,16 @@
      "detail_en": "Seasonal wild spawn in Greenwood (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -50995,6 +52935,16 @@
      "detail_en": "Seasonal wild spawn in Frostridge Plains (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -51343,6 +53293,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Lightguard Rainforest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
     }
    ]
   },
@@ -51695,6 +53655,16 @@
      "detail_en": "Seasonal wild spawn in Shadowlurk Desert (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -52045,6 +54015,16 @@
      "detail_en": "Seasonal wild spawn in Ember Valley (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -52359,7 +54339,12 @@
      "detail_en": "Main gacha draw (LumiDrop pool 99; GachaParameter points all draw odds at pool 99)",
      "evidence": "LumiDropData.bin + GachaParameter.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 116501,
@@ -52580,6 +54565,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Canyon (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    70,
+    126
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
     }
    ]
   },
@@ -52946,6 +54941,16 @@
      "detail_en": "Wild catch in Icepeak (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -53181,6 +55186,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Lampleigh (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -53525,6 +55540,16 @@
      "detail_en": "Seasonal wild spawn in Frostridge Plains (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -53762,6 +55787,16 @@
      "detail_en": "Wild catch in Cherrywilds (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -53988,7 +56023,12 @@
      "detail_en": "Seasonal wild spawn in Lampleigh (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    53,
+    85
+   ],
+   "work_ability": []
   },
   {
    "id": 117301,
@@ -54212,6 +56252,16 @@
      "detail_en": "Seasonal wild spawn in Crabay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    53,
+    85
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
+    }
    ]
   },
   {
@@ -54417,7 +56467,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": []
   },
   {
    "id": 117501,
@@ -54640,6 +56695,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Frostridge Plains (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -54864,6 +56929,16 @@
      "detail_en": "Seasonal wild spawn in Foxcano (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -55065,6 +57140,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -55390,7 +57475,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -55419,6 +57512,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Shadowlurk Desert (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -55766,6 +57869,16 @@
      "detail_en": "Evolves from Boxeroo at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -56078,6 +58191,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/10/16 0:00:00 - 2026/10/23 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -56405,7 +58528,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -56442,6 +58573,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Shrielet at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -56643,7 +58784,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": []
   },
   {
    "id": 118601,
@@ -56857,7 +59003,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -56887,7 +59041,12 @@
      "detail_en": "Seasonal wild spawn in Cherrywilds (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": []
   },
   {
    "id": 118701,
@@ -57107,6 +59266,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Lampleigh (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    70,
+    126
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -57437,7 +59606,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -57474,6 +59651,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Florlet at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -57824,7 +60011,12 @@
      "detail_en": "Evolves from Chubee at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 119201,
@@ -58157,7 +60349,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -58194,6 +60394,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Seabud at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Fish Farming",
+     "level": 1
     }
    ]
   },
@@ -58515,6 +60725,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/10/23 0:00:00 - 2026/10/30 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Fish Farming",
+     "level": 1
     }
    ]
   },
@@ -58847,6 +61067,16 @@
      "detail_en": "Evolves from Aequor at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Fish Farming",
+     "level": 1
+    }
    ]
   },
   {
@@ -59061,7 +61291,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -59090,6 +61328,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Cherrywilds (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -59327,6 +61575,16 @@
      "detail_en": "Evolves from Garlet at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    82,
+    138
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
+    }
    ]
   },
   {
@@ -59528,6 +61786,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2027/1/22 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    82,
+    138
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -59854,7 +62122,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -59904,6 +62180,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Dragon Bay (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -60273,6 +62559,16 @@
      "detail_en": "Evolves from Buffalf at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
+    }
    ]
   },
   {
@@ -60610,6 +62906,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Lightguard Rainforest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -60949,6 +63255,16 @@
      "detail_en": "Seasonal wild spawn in Dragon Bay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
+    }
    ]
   },
   {
@@ -61176,6 +63492,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Lightguard Rainforest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -61528,6 +63854,16 @@
      "detail_en": "Seasonal wild spawn in Dragon Bay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -61758,6 +64094,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Dragon Bay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -62070,6 +64416,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -62399,7 +64755,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -62428,6 +64792,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Greenwood (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -62779,6 +65153,16 @@
      "detail_en": "Evolves from Bloomveil at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
+    }
    ]
   },
   {
@@ -63090,6 +65474,16 @@
      "source": "spin",
      "detail_en": "Main gacha draw (LumiDrop pool 99; GachaParameter points all draw odds at pool 99)",
      "evidence": "LumiDropData.bin + GachaParameter.bin"
+    }
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -63406,6 +65800,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/10/23 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -63770,6 +66174,16 @@
      "detail_en": "Evolves from Hatchmantis at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
+    }
    ]
   },
   {
@@ -64091,6 +66505,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/11/13 0:00:00 - 2026/11/20 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -64426,7 +66850,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -64462,6 +66894,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Lightguard Rainforest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -64790,7 +67232,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -64820,7 +67270,12 @@
      "detail_en": "Seasonal wild spawn in Ember Valley (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": []
   },
   {
    "id": 121301,
@@ -65147,7 +67602,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -65169,7 +67632,12 @@
      "detail_en": "Evolves from Fruflare at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": []
   },
   {
    "id": 121304,
@@ -65486,7 +67954,12 @@
      "detail_en": "Season-limited (Season 201201, 2026/10/30 0:00:00 - 2026/11/6 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": []
   },
   {
    "id": 121401,
@@ -65808,7 +68281,12 @@
      "detail_en": "Evolves from Frutafyre at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 121801,
@@ -66018,7 +68496,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -66048,7 +68534,12 @@
      "detail_en": "Seasonal wild spawn in Icepeak (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": []
   },
   {
    "id": 121901,
@@ -66278,6 +68769,16 @@
      "detail_en": "Seasonal wild spawn in Crabay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -66496,6 +68997,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Desert (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -66722,6 +69233,16 @@
      "detail_en": "Seasonal wild spawn in Foxcano (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
+    }
    ]
   },
   {
@@ -66946,6 +69467,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Starsnow (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    82,
+    138
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -67185,6 +69716,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Starsnow (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -67520,6 +70061,16 @@
      "detail_en": "Evolves from Sharkitten at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -67750,6 +70301,16 @@
      "detail_en": "Seasonal wild spawn in Ember Valley (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -67953,6 +70514,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/11/20 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
     }
    ]
   },
@@ -68301,6 +70872,16 @@
      "detail_en": "Seasonal wild spawn in Dragon Bay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -68625,7 +71206,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -68681,6 +71270,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Sweet Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -68998,7 +71597,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -69048,6 +71655,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Trideer at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -69272,6 +71889,16 @@
      "detail_en": "Seasonal wild spawn in Lampleigh (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
+    }
    ]
   },
   {
@@ -69470,6 +72097,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
     }
    ]
   },
@@ -69818,6 +72455,16 @@
      "detail_en": "Seasonal wild spawn in Ember Valley (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -70067,6 +72714,16 @@
      "detail_en": "Wild catch in Wonder Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    70,
+    126
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -70293,6 +72950,16 @@
      "detail_en": "Seasonal wild spawn in Echovale (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -70492,6 +73159,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2027/1/1 0:00:00 - 2027/1/8 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -70716,6 +73393,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Fairytale Forest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -71037,7 +73724,12 @@
      "detail_en": "Season-limited (Season 201202, 2026/10/30 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 125101,
@@ -71262,6 +73954,16 @@
      "detail_en": "Seasonal wild spawn in Fairytale Forest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -71482,6 +74184,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Fairytale Forest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -71705,6 +74417,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Fairytale Forest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
     }
    ]
   },
@@ -72042,6 +74764,16 @@
      "detail_en": "Seasonal wild spawn in Fairytale Forest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -72264,6 +74996,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Fairytale Forest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -72494,7 +75236,12 @@
      "detail_en": "Seasonal wild spawn in Cherrywilds (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 125604,
@@ -72697,7 +75444,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2026/12/4 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 125801,
@@ -73035,6 +75787,16 @@
      "detail_en": "Seasonal wild spawn in Frostridge Plains (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -73361,6 +76123,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -73727,6 +76499,16 @@
      "detail_en": "Evolves from Rocktle at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
+    }
    ]
   },
   {
@@ -74055,6 +76837,16 @@
      "detail_en": "Main gacha draw (LumiDrop pool 99; GachaParameter points all draw odds at pool 99)",
      "evidence": "LumiDropData.bin + GachaParameter.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -74373,6 +77165,16 @@
      "detail_en": "Season-limited (Season 201201, 2026/11/6 0:00:00 - 2026/11/13 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -74597,6 +77399,16 @@
      "detail_en": "Seasonal wild spawn in Starsnow (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Fish Farming",
+     "level": 1
+    }
    ]
   },
   {
@@ -74820,6 +77632,16 @@
      "detail_en": "Seasonal wild spawn in Echovale (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
+    }
    ]
   },
   {
@@ -75042,6 +77864,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Foxcano (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -75275,6 +78107,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Desert (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    70,
+    126
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
     }
    ]
   },
@@ -75645,6 +78487,20 @@
      "source": "evolution",
      "detail_en": "Evolves from Shlump at Lv 35",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
+    },
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -76027,6 +78883,16 @@
      "detail_en": "Evolves from Mudhorn at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -76238,7 +79104,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -76268,7 +79142,12 @@
      "detail_en": "Seasonal wild spawn in Crabay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": []
   },
   {
    "id": 127501,
@@ -76483,7 +79362,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -76513,7 +79400,12 @@
      "detail_en": "Seasonal wild spawn in Cherrywilds (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": []
   },
   {
    "id": 127601,
@@ -76720,7 +79612,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -76758,7 +79658,12 @@
      "detail_en": "Evolves from Cherubud at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 127604,
@@ -76961,7 +79866,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 127701,
@@ -77174,7 +80084,12 @@
      "detail_en": "Evolves from Cheruryn at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": []
   },
   {
    "id": 128801,
@@ -77376,7 +80291,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -77414,7 +80337,12 @@
      "detail_en": "Evolves from Coldrake at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 128901,
@@ -77627,7 +80555,12 @@
      "detail_en": "Evolves from Frostdrake at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": []
   },
   {
    "id": 128904,
@@ -77835,7 +80768,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": []
   },
   {
    "id": 129101,
@@ -78052,7 +80990,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -78090,7 +81036,12 @@
      "detail_en": "Evolves from Clawtower at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 130001,
@@ -78316,6 +81267,16 @@
      "detail_en": "Seasonal wild spawn in Lightguard Rainforest (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Mining",
+     "level": 1
+    }
    ]
   },
   {
@@ -78531,7 +81492,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -78560,6 +81529,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Icepeak (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -78799,6 +81778,16 @@
      "detail_en": "Evolves from Lynxling at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -79002,6 +81991,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2026/12/11 0:00:00 - 2026/12/18 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -79239,7 +82238,12 @@
      "detail_en": "Evolves from Babyshell at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 130804,
@@ -79441,7 +82445,12 @@
      "detail_en": "Season-limited (Season 202201, 2027/1/8 0:00:00 - 2027/1/15 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 131301,
@@ -79651,7 +82660,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -79681,7 +82698,12 @@
      "detail_en": "Seasonal wild spawn in Foxcano (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": []
   },
   {
    "id": 131401,
@@ -79888,7 +82910,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -79926,7 +82956,12 @@
      "detail_en": "Evolves from Trifox at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 131501,
@@ -80139,7 +83174,12 @@
      "detail_en": "Evolves from Hexfox at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": []
   },
   {
    "id": 131502,
@@ -80345,7 +83385,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/12/29 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": []
   },
   {
    "id": 132301,
@@ -80676,7 +83721,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -80705,7 +83758,12 @@
      "detail_en": "Seasonal wild spawn in Greenwood (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": []
   },
   {
    "id": 132401,
@@ -81036,7 +84094,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -81073,7 +84139,12 @@
      "detail_en": "Evolves from Libret at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": []
   },
   {
    "id": 132501,
@@ -81402,7 +84473,12 @@
      "detail_en": "Evolves from Librowl at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 133501,
@@ -81614,7 +84690,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -81644,7 +84728,12 @@
      "detail_en": "Seasonal wild spawn in Echovale (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": []
   },
   {
    "id": 133601,
@@ -81856,7 +84945,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -81894,7 +84991,12 @@
      "detail_en": "Evolves from Sagittot at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 133604,
@@ -82094,7 +85196,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 133701,
@@ -82312,7 +85419,12 @@
      "detail_en": "Evolves from Stellarion at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 133801,
@@ -82644,7 +85756,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -82672,6 +85792,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Shadowlurk Desert (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -83005,7 +86135,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -83041,6 +86179,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Hooksting at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -83372,6 +86520,16 @@
      "detail_en": "Evolves from Shadosting at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
+    }
    ]
   },
   {
@@ -83586,7 +86744,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -83615,6 +86781,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Crabay (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -83830,7 +87006,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -83867,6 +87051,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Tailwhipper at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -84069,6 +87263,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -84289,6 +87493,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Stellacorn at Lv 35",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -84526,6 +87740,16 @@
      "detail_en": "Evolves from Clumberry at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
+    }
    ]
   },
   {
@@ -84755,6 +87979,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Ember Valley (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    70,
+    126
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -85086,7 +88320,12 @@
      "detail_en": "Season-limited (Season 201201, 2026/9/17 0:00:00 - 2026/11/27 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    37,
+    69
+   ],
+   "work_ability": []
   },
   {
    "id": 136701,
@@ -85300,7 +88539,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -85329,6 +88576,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Lampleigh (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -85566,6 +88823,16 @@
      "detail_en": "Evolves from Squitails at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -85767,6 +89034,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 202201, 2026/12/18 0:00:00 - 2026/12/25 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -86087,6 +89364,16 @@
      "detail_en": "Main gacha draw (LumiDrop pool 99; GachaParameter points all draw odds at pool 99)",
      "evidence": "LumiDropData.bin + GachaParameter.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -86302,7 +89589,12 @@
      "detail_en": "Evolves from Clawtinel at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 138304,
@@ -86512,7 +89804,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/12/29 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 139001,
@@ -86858,6 +90155,16 @@
      "detail_en": "Seasonal wild spawn in Pumpkin Grove (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
+    }
    ]
   },
   {
@@ -87191,7 +90498,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -87220,6 +90535,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Pumpkin Grove (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -87554,7 +90879,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -87591,6 +90924,16 @@
      "source": "evolution",
      "detail_en": "Evolves from Levipup at Lv 15",
      "evidence": "LumiEvolution.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
     }
    ]
   },
@@ -87931,6 +91274,16 @@
      "detail_en": "Evolves from Hoverhound at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
+    }
    ]
   },
   {
@@ -88251,6 +91604,16 @@
      "detail_en": "Season-limited (Season 201202, 2026/10/30 0:00:00 - 2026/11/13 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
+    }
    ]
   },
   {
@@ -88475,6 +91838,16 @@
      "detail_en": "Seasonal wild spawn in Starsnow (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -88688,7 +92061,12 @@
      "detail_en": "Evolves from Gingerbread Men at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 139704,
@@ -88878,7 +92256,12 @@
      "detail_en": "Season-limited (Season 201202, 2026/12/25 0:00:00 - 2027/1/8 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 139801,
@@ -89100,6 +92483,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Frostridge Plains (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    70,
+    126
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -89324,6 +92717,16 @@
      "detail_en": "Seasonal wild spawn in Starsnow (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Logging",
+     "level": 1
+    }
    ]
   },
   {
@@ -89542,7 +92945,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -89571,6 +92982,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Starsnow (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -89791,7 +93212,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -89829,7 +93258,12 @@
      "detail_en": "Evolves from Berrihorn at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 140201,
@@ -90049,6 +93483,16 @@
      "detail_en": "Evolves from Pinehorn at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
+    }
    ]
   },
   {
@@ -90250,6 +93694,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201202, 2026/12/25 0:00:00 - 2027/1/15 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -90479,6 +93933,16 @@
      "detail_en": "Wild catch in Beach (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    67,
+    123
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
+    }
    ]
   },
   {
@@ -90686,7 +94150,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -90722,6 +94194,16 @@
      "source": "wild",
      "detail_en": "Wild catch in Rainforest (normal spawn)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    64,
+    120
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -90930,7 +94412,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -90960,7 +94450,12 @@
      "detail_en": "Seasonal wild spawn in Starsnow (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": []
   },
   {
    "id": 142104,
@@ -91148,7 +94643,12 @@
      "detail_en": "No acquisition recorded in the extracted res 96 data",
      "evidence": "-"
     }
-   ]
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": []
   },
   {
    "id": 142201,
@@ -91355,7 +94855,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -91393,7 +94901,12 @@
      "detail_en": "Evolves from Gingerbread Man at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 142204,
@@ -91581,7 +95094,12 @@
      "detail_en": "No acquisition recorded in the extracted res 96 data",
      "evidence": "-"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 142301,
@@ -91798,7 +95316,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -91828,7 +95354,12 @@
      "detail_en": "Seasonal wild spawn in Echovale (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": []
   },
   {
    "id": 142401,
@@ -92045,7 +95576,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -92083,7 +95622,12 @@
      "detail_en": "Evolves from Nibbat at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 142501,
@@ -92298,7 +95842,12 @@
      "detail_en": "Evolves from Batrix at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 142504,
@@ -92503,7 +96052,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/12/29 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 142601,
@@ -92717,7 +96271,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -92747,7 +96309,12 @@
      "detail_en": "Seasonal wild spawn in Lampleigh (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    29,
+    61
+   ],
+   "work_ability": []
   },
   {
    "id": 142701,
@@ -92961,7 +96528,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 10,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": [
@@ -92999,7 +96574,12 @@
      "detail_en": "Evolves from Glowfly at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 142801,
@@ -93211,7 +96791,12 @@
      "detail_en": "Evolves from Glimmerfly at Lv 35",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 142804,
@@ -93413,7 +96998,12 @@
      "detail_en": "Season-limited (Season 202201, 2026/11/27 0:00:00 - 2026/12/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 147101,
@@ -93727,7 +97317,12 @@
      "detail_en": "Season-limited (Season 201202, 2026/10/30 0:00:00 - 2026/11/13 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 147301,
@@ -94048,7 +97643,15 @@
         "name_en": "Evolution Fruit"
        }
       ],
-      "gender_evo": {}
+      "gender_evo": {},
+      "rainbow_cost": [
+       {
+        "resource_type": "Item",
+        "id": 10024,
+        "count": 5,
+        "name_en": "Evolution Fruit"
+       }
+      ]
      }
     ],
     "evolves_from": []
@@ -94078,7 +97681,12 @@
      "detail_en": "Seasonal wild spawn in Pumpkin Grove (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    50,
+    82
+   ],
+   "work_ability": []
   },
   {
    "id": 147401,
@@ -94426,6 +98034,16 @@
      "detail_en": "Seasonal wild spawn in Pumpkin Grove (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -94648,6 +98266,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Pumpkin Grove (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    70,
+    126
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -94872,6 +98500,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Pumpkin Grove (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    70,
+    126
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -95221,6 +98859,16 @@
      "detail_en": "Seasonal wild spawn in Pumpkin Grove (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -95548,7 +99196,12 @@
      "detail_en": "Evolves from Melolime at Lv 15",
      "evidence": "LumiEvolution.bin"
     }
-   ]
+   ],
+   "work": [
+    53,
+    85
+   ],
+   "work_ability": []
   },
   {
    "id": 148101,
@@ -95771,6 +99424,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Icepeak (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Freezing",
+     "level": 1
     }
    ]
   },
@@ -95997,6 +99660,16 @@
      "detail_en": "Seasonal wild spawn in Echovale (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Firing",
+     "level": 1
+    }
    ]
   },
   {
@@ -96220,6 +99893,16 @@
      "detail_en": "Seasonal wild spawn in Cherrywilds (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
+    }
    ]
   },
   {
@@ -96442,6 +100125,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Echovale (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
     }
    ]
   },
@@ -96669,6 +100362,16 @@
      "detail_en": "Seasonal wild spawn in Icepeak (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -96873,7 +100576,12 @@
      "detail_en": "Season-limited (Season 201202, 2026/12/25 0:00:00 - 2027/1/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": []
   },
   {
    "id": 153101,
@@ -97058,7 +100766,12 @@
      "detail_en": "Main gacha draw (LumiDrop pool 99; GachaParameter points all draw odds at pool 99)",
      "evidence": "LumiDropData.bin + GachaParameter.bin"
     }
-   ]
+   ],
+   "work": [
+    34,
+    66
+   ],
+   "work_ability": []
   },
   {
    "id": 1000101,
@@ -97275,6 +100988,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Sweet Beach (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -97493,6 +101216,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Sweet Beach (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -97855,6 +101588,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201202, 2026/9/17 0:00:00 - 2026/10/16 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
     }
    ]
   },
@@ -98226,6 +101969,16 @@
      "detail_en": "Season-limited (Season 201202, 2026/9/17 0:00:00 - 2026/10/16 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
+    }
    ]
   },
   {
@@ -98580,6 +102333,16 @@
      "detail_en": "Season-limited (Season 201202, 2026/9/17 0:00:00 - 2026/10/16 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
+    }
    ]
   },
   {
@@ -98904,6 +102667,16 @@
      "detail_en": "Season-limited (Season 201202, 2026/9/17 0:00:00 - 2026/10/16 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -99227,7 +103000,12 @@
      "detail_en": "No acquisition recorded in the extracted res 96 data",
      "evidence": "-"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 1000701,
@@ -99553,7 +103331,12 @@
      "detail_en": "No acquisition recorded in the extracted res 96 data",
      "evidence": "-"
     }
-   ]
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": []
   },
   {
    "id": 1000801,
@@ -99756,6 +103539,16 @@
      "source": "unknown",
      "detail_en": "No acquisition recorded in the extracted res 96 data",
      "evidence": "-"
+    }
+   ],
+   "work": [
+    79,
+    135
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -100071,6 +103864,16 @@
      "detail_en": "Season-limited (Season 201202, 2026/9/25 0:00:00 - 2026/10/29 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -100291,6 +104094,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Blazberg (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Fish Farming",
+     "level": 1
     }
    ]
   },
@@ -100518,6 +104331,16 @@
      "detail_en": "Seasonal wild spawn in Blazberg (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -100723,7 +104546,12 @@
      "detail_en": "Season-limited (Season 201202, 2026/11/27 0:00:00 - 2026/12/25 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": []
   },
   {
    "id": 1001201,
@@ -100947,6 +104775,16 @@
      "detail_en": "Seasonal wild spawn in Blazberg (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -101169,6 +105007,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Blazberg (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   },
@@ -101398,6 +105246,16 @@
      "detail_en": "Seasonal wild spawn in Blazberg (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Planting",
+     "level": 1
+    }
    ]
   },
   {
@@ -101614,6 +105472,16 @@
      "detail_en": "Seasonal wild spawn in Wonder Beach (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -101829,6 +105697,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Wonder Beach (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -102049,6 +105927,16 @@
      "detail_en": "Seasonal wild spawn in Wonder Beach (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -102246,6 +106134,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201202, 2026/12/25 0:00:00 - 2027/1/22 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    33,
+    65
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
     }
    ]
   },
@@ -102465,6 +106363,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Wonder Beach (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -102688,6 +106596,16 @@
      "detail_en": "Seasonal wild spawn in Wonder Beach (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -102906,6 +106824,16 @@
      "detail_en": "Seasonal wild spawn in Wonder Beach (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -103112,6 +107040,16 @@
      "source": "unknown",
      "detail_en": "No acquisition recorded in the extracted res 96 data",
      "evidence": "-"
+    }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -103328,6 +107266,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Sweet Beach (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
     }
    ]
   },
@@ -103552,6 +107500,16 @@
      "detail_en": "Seasonal wild spawn in Sweet Beach (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Fish Farming",
+     "level": 1
+    }
    ]
   },
   {
@@ -103769,6 +107727,16 @@
      "source": "wild",
      "detail_en": "Seasonal wild spawn in Sweet Beach (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
+    }
+   ],
+   "work": [
+    73,
+    129
+   ],
+   "work_ability": [
+    {
+     "type": "Powering",
+     "level": 1
     }
    ]
   },
@@ -104088,6 +108056,16 @@
      "detail_en": "No acquisition recorded in the extracted res 96 data",
      "evidence": "-"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -104406,6 +108384,16 @@
      "detail_en": "No acquisition recorded in the extracted res 96 data",
      "evidence": "-"
     }
+   ],
+   "work": [
+    31,
+    63
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -104636,7 +108624,12 @@
      "detail_en": "Seasonal wild spawn in Blazberg (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 1003801,
@@ -104867,7 +108860,12 @@
      "detail_en": "Seasonal wild spawn in Blazberg (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 1003901,
@@ -105094,7 +109092,12 @@
      "detail_en": "Seasonal wild spawn in Blazberg (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 1004001,
@@ -105323,7 +109326,12 @@
      "detail_en": "Seasonal wild spawn in Blazberg (season pool)",
      "evidence": "AdventureMap.bin + LumiCatch.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 1004101,
@@ -105669,7 +109677,12 @@
      "detail_en": "Season-limited (Season 201202, 2026/10/16 0:00:00 - 2026/11/13 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    28,
+    60
+   ],
+   "work_ability": []
   },
   {
    "id": 1004201,
@@ -106023,6 +110036,16 @@
      "detail_en": "Season-limited (Season 201202, 2026/10/16 0:00:00 - 2026/11/13 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    30,
+    62
+   ],
+   "work_ability": [
+    {
+     "type": "Handworking",
+     "level": 1
+    }
    ]
   },
   {
@@ -106361,7 +110384,12 @@
      "detail_en": "Season-limited (Season 201202, 2026/10/16 0:00:00 - 2026/11/13 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 1004302,
@@ -106674,6 +110702,16 @@
      "detail_en": "Season-limited (Season 201202, 2026/10/16 0:00:00 - 2026/11/13 0:00:00)",
      "evidence": "RareLumiDuration.bin"
     }
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": [
+    {
+     "type": "Wishing",
+     "level": 1
+    }
    ]
   },
   {
@@ -106880,7 +110918,12 @@
      "detail_en": "Main gacha draw (LumiDrop pool 99; GachaParameter points all draw odds at pool 99)",
      "evidence": "LumiDropData.bin + GachaParameter.bin"
     }
-   ]
+   ],
+   "work": [
+    32,
+    64
+   ],
+   "work_ability": []
   },
   {
    "id": 1004501,
@@ -107093,6 +111136,16 @@
      "source": "season_limited",
      "detail_en": "Season-limited (Season 201202, 2026/12/18 0:00:00 - 2027/1/15 0:00:00)",
      "evidence": "RareLumiDuration.bin"
+    }
+   ],
+   "work": [
+    76,
+    132
+   ],
+   "work_ability": [
+    {
+     "type": "Exploring",
+     "level": 1
     }
    ]
   }

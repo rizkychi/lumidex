@@ -27,6 +27,10 @@ const DISPLAY = {
   God: 'Divine',
 }
 const displayEl = (n) => DISPLAY[n] || n
+/* Game tags Act 1 / Act 2 are the Halloween / Christmas event sets;
+   show the event name people recognize instead of the internal tag. */
+const displayTag = (tag) =>
+  tag === 'Act 1' ? 'Halloween Event' : tag === 'Act 2' ? 'Christmas Event' : tag
 const elFile = (n) => n.toLowerCase()
 /* Rarity quality "Color" is displayed as "Rainbow" */
 const qlabel = (q) => (q === 'Color' ? 'Rainbow' : q)
@@ -64,7 +68,11 @@ const EVOLVE_INTO = new Map()
 LUMI.forEach((l) => {
   ;(l.evolution?.evolves_to || []).forEach((e) => {
     if (e.to_lumi_id && byId.get(e.to_lumi_id)) {
-      EVOLVE_INTO.set(`${l.id}:${e.to_lumi_id}`, { level: e.evo_level, cost: e.cost || [] })
+      EVOLVE_INTO.set(`${l.id}:${e.to_lumi_id}`, {
+        level: e.evo_level,
+        cost: e.cost || [],
+        rainbowCost: e.rainbow_cost || [],
+      })
     }
   })
 })
@@ -246,6 +254,10 @@ function LumiCard({ lumi }) {
           <b>{lumi.def ? lumi.def[1] : '—'}</b>
         </div>
         <div>
+          <span>WORK</span>
+          <b>{lumi.work ? lumi.work[1] : '—'}</b>
+        </div>
+        <div>
           <span>BST</span>
           <b>{lumi.bst_max}</b>
         </div>
@@ -381,8 +393,15 @@ function DetailView({ lumi, onBack, onCompare }) {
   const evoFrom = (lumi.evolution?.evolves_from || [])
     .map((id) => byId.get(id))
     .filter(Boolean)
-  const costTextFor = (e) =>
-    (e.cost || []).map((c) => `${c.count}× ${c.name_en}`).join(', ')
+  /* Rainbow (Color) Lumi pay the max-fruit EvolutionProb cost instead of the
+     base cost (LumiEvolutionUtils.GetEffectiveCost); dataset carries both */
+  const costTextFor = (e) => {
+    const base = (e.cost || []).map((c) => `${c.count}× ${c.name_en}`).join(', ')
+    const rainbow = (e.rainbow_cost || e.rainbowCost || [])
+      .map((c) => `${c.count}×`)
+      .join(', ')
+    return rainbow ? `${base} (Rainbow: ${rainbow})` : base
+  }
 
   const officialTeams = lumi.teams || []
   const computed = (lumi.cover_partners || [])
@@ -424,7 +443,7 @@ function DetailView({ lumi, onBack, onCompare }) {
             <b>Score range:</b> {r.score_min}–{r.score_max}
             {r.tag ? (
               <>
-                {' · '}<b>Tag:</b> {r.tag}
+                {' · '}<b>Tag:</b> {displayTag(r.tag)}
               </>
             ) : null}
             {r.limited_edition ? (
@@ -455,8 +474,15 @@ function DetailView({ lumi, onBack, onCompare }) {
             <div className="stat-box"><b>{lumi.hp?.join('–') || '—'}</b><span>HP</span></div>
             <div className="stat-box"><b>{lumi.atk?.join('–') || '—'}</b><span>Attack</span></div>
             <div className="stat-box"><b>{lumi.def?.join('–') || '—'}</b><span>Defense</span></div>
+            <div className="stat-box"><b>{lumi.work?.join('–') || '—'}</b><span>Work</span></div>
             <div className="stat-box"><b>{lumi.bst_max}</b><span>Max BST</span></div>
           </div>
+          {lumi.work_ability?.length ? (
+            <p className="meta-line" style={{ marginTop: 10 }}>
+              Work ability:{' '}
+              <b>{lumi.work_ability.map((w) => `${w.type} Lv ${w.level}`).join(', ')}</b>
+            </p>
+          ) : null}
           <button type="button" className="btn ghost compare-cta" onClick={() => onCompare(lumi.id)}>
             Compare {lumi.name_en} with another Lumi
           </button>
@@ -514,9 +540,7 @@ function DetailView({ lumi, onBack, onCompare }) {
                       {f.name_en}
                     </a>
                     {info?.level ? ` at Lv ${info.level}` : ''}
-                    {info?.cost?.length
-                      ? ` · Cost: ${info.cost.map((c) => `${c.count}× ${c.name_en}`).join(', ')}`
-                      : ''}
+                    {info?.cost?.length ? ` · Cost: ${costTextFor(info)}` : ''}
                   </p>
                 )
               })}
@@ -906,7 +930,7 @@ function CompareSection({ ids, onChange }) {
           </span>
           <span className="cmp-sub">
             Score {a.rarity?.score_min}–{a.rarity?.score_max}
-            {a.rarity?.tag ? ` · ${a.rarity.tag}` : ''}
+            {a.rarity?.tag ? ` · ${displayTag(a.rarity.tag)}` : ''}
             {a.rarity?.limited_edition ? ' · Limited Edition' : ''}
           </span>
         </>
@@ -922,7 +946,7 @@ function CompareSection({ ids, onChange }) {
           </span>
           <span className="cmp-sub">
             Score {b.rarity?.score_min}–{b.rarity?.score_max}
-            {b.rarity?.tag ? ` · ${b.rarity.tag}` : ''}
+            {b.rarity?.tag ? ` · ${displayTag(b.rarity.tag)}` : ''}
             {b.rarity?.limited_edition ? ' · Limited Edition' : ''}
           </span>
         </>
@@ -932,6 +956,12 @@ function CompareSection({ ids, onChange }) {
     { label: 'Attack', ca: a.atk?.join('–') || '—', cb: b.atk?.join('–') || '—', win: stat(a, 'atk') - stat(b, 'atk') },
     { label: 'Defense', ca: a.def?.join('–') || '—', cb: b.def?.join('–') || '—', win: stat(a, 'def') - stat(b, 'def') },
     { label: 'Max BST', ca: a.bst_max, cb: b.bst_max, win: a.bst_max - b.bst_max },
+    { label: 'Work', ca: a.work?.join('–') || '—', cb: b.work?.join('–') || '—', win: stat(a, 'work') - stat(b, 'work') },
+    {
+      label: 'Work ability',
+      ca: (a.work_ability || []).map((w) => `${w.type} Lv ${w.level}`).join(', ') || '—',
+      cb: (b.work_ability || []).map((w) => `${w.type} Lv ${w.level}`).join(', ') || '—',
+    },
     {
       label: 'Weak vs',
       ca: (a.weak_vs || []).map(displayEl).join(', ') || '—',
@@ -1283,7 +1313,7 @@ const GUIDES = [
     cat: 'Beginner Guides',
     title: 'How to Read a Lumi Page',
     teaser: 'Basic attack, active skill, Pools 1–3, and two kinds of passive.',
-    body: '<p>Every Lumi in the game data carries the same skill structure:</p><ul><li><b>Basic Attack</b> — the normal attack. In the game table it has no name or description, only a Power value.</li><li><b>Active skill</b> — the Lumi\'s signature skill (one).</li><li><b>Pools 1, 2 and 3</b> — groups of skills the Lumi can learn, usually two skills per pool.</li><li><b>Battle passive</b> — a passive that works in battle (294 Lumi have one).</li><li><b>Home passive</b> — a production bonus at Home, such as Blessing, Crafting or Farming speed +30–45% (all 71 Genius: Work Lumi have one).</li></ul><p>In every skill table, <b>Power</b> and <b>Cost</b> are separate columns. Power is the first value of the game table\'s <i>SkillPowerList</i>. Cost is decoded from <i>SkillCost</i> the way the game shows it: energy skills cost SP (the table stores ten times the shown value, so 50 in the table is 5 SP), while Exertion skills cost a percent of Max HP instead. A dash means the skill has no Power or Cost. Stats are shown as min–max ranges exactly as in the data, and BST is the max stat total.</p>',
+    body: '<p>Every Lumi in the game data carries the same skill structure:</p><ul><li><b>Basic Attack</b> — the normal attack. In the game table it has no name or description, only a Power value.</li><li><b>Active skill</b> — the Lumi\'s signature skill (one).</li><li><b>Pools 1, 2 and 3</b> — groups of skills the Lumi can learn, usually two skills per pool.</li><li><b>Battle passive</b> — a passive that works in battle (294 Lumi have one).</li><li><b>Home passive</b> — a production bonus at Home, such as Blessing, Crafting or Farming speed +30–45% (all 71 Genius: Work Lumi have one).</li></ul><p>In every skill table, <b>Power</b> and <b>Cost</b> are separate columns. Power is the first value of the game table\'s <i>SkillPowerList</i>. Cost is decoded from <i>SkillCost</i> the way the game shows it: energy skills cost SP (the table stores ten times the shown value, so 50 in the table is 5 SP), while Exertion skills cost a percent of Max HP instead. A dash means the skill has no Power or Cost. Stats are shown as min–max ranges exactly as in the data, and BST is the max stat total. The <b>Work</b> stat is the Lumi\'s home production stat (not part of BST), shown with its work ability and level where it has one.</p>',
   },
   {
     cat: 'Battle Strategies',
@@ -1299,7 +1329,7 @@ const GUIDES = [
   },
 ]
 
-function GuidesSection() {
+function GuidesSection({ teaser = false }) {
   const [open, setOpen] = useState(null)
   useEffect(() => {
     if (open === null) return
@@ -1325,14 +1355,23 @@ function GuidesSection() {
           </p>
         </div>
         <div className="guides">
-          {GUIDES.map((gd, i) => (
-            <button key={gd.title} type="button" className="gcard" onClick={() => setOpen(i)}>
-              <span className="cat">{gd.cat}</span>
-              <b>{gd.title}</b>
-              <p>{gd.teaser}</p>
-            </button>
-          ))}
+          {GUIDES.map((gd, i) =>
+            teaser ? (
+              <a key={gd.title} className="gcard" href="#/guides" target="_blank" rel="noopener noreferrer">
+                <span className="cat">{gd.cat}</span>
+                <b>{gd.title}</b>
+                <p>{gd.teaser}</p>
+              </a>
+            ) : (
+              <button key={gd.title} type="button" className="gcard" onClick={() => setOpen(i)}>
+                <span className="cat">{gd.cat}</span>
+                <b>{gd.title}</b>
+                <p>{gd.teaser}</p>
+              </button>
+            )
+          )}
         </div>
+        {teaser && <ViewMore href="#/guides">View all guides</ViewMore>}
       </section>
       {g && (
         <div
@@ -1355,9 +1394,8 @@ function GuidesSection() {
               <article className="guide-body" dangerouslySetInnerHTML={{ __html: g.body }} />
               <p className="note">
                 Last updated: follows the extracted game data, version 2.0.0. Related: see the{' '}
-                <a href="#types" onClick={() => setOpen(null)}>Type Chart</a> and{' '}
-                <a href="#teams" onClick={() => setOpen(null)}>Official Teams</a> sections on the
-                main page.
+                <a href="#/types" onClick={() => setOpen(null)}>Type Chart</a> page and
+                the <a href="#/teams" onClick={() => setOpen(null)}>Official Teams</a> page.
               </p>
             </div>
           </div>
@@ -1417,6 +1455,17 @@ function parseHash() {
   const m = window.location.hash.match(/#\/lumi\/(\d+)/)
   return m ? Number(m[1]) : null
 }
+/* Standalone pages opened in a new tab from the nav, so the front page
+   stays short: #/lumidex, #/types, #/teams, #/compare, #/buffs, #/guides */
+function parsePage() {
+  const m = window.location.hash.match(/#\/(lumidex|types|teams|compare|buffs|guides)(?:\/|\?|$)/)
+  return m ? m[1] : null
+}
+function parseDexParams() {
+  const q = window.location.hash.split('?')[1] || ''
+  const params = new URLSearchParams(q)
+  return { initialQ: params.get('q') || '', initialElement: params.get('element') || '' }
+}
 function parseCompareHash() {
   const m = window.location.hash.match(/#\/compare\/(\d+)\/(\d+)/)
   if (!m) return null
@@ -1456,86 +1505,248 @@ function LogoMark() {
   )
 }
 
-export default function App() {
-  const [dusk, setDusk] = useState(false)
-  const [detailId, setDetailId] = useState(parseHash)
-  const [compareIds, setCompareIds] = useState(() => parseCompareHash() || DEFAULT_COMPARE)
-  const [search, setSearch] = useState('')
-  const [welcomeQ, setWelcomeQ] = useState('')
-  const [elementFilter, setElementFilter] = useState('')
+
+
+/* ---------- front-page teasers: explanation + examples + View more ---------- */
+function ViewMore({ href, children }) {
+  return (
+    <p className="viewmore">
+      <a className="btn ghost" href={href} target="_blank" rel="noopener noreferrer">
+        {children} →
+      </a>
+    </p>
+  )
+}
+
+function DexTeaser() {
+  /* A varied taste: the mascot, a Christmas limited, a Halloween Lumi,
+     a collaboration Lumi, the top Work Lumi and a top battler */
+  const pick = (name) => LUMI.find((l) => l.name_en === name)
+  const examples = ['Capy', 'Gifrrel', 'Headless Knight', 'Koi Sharkitty', 'Garwing', 'Glacirin', 'Lupilfer', 'Super Idol']
+    .map(pick)
+    .filter(Boolean)
+  return (
+    <section className="block" id="lumidex" aria-label="LumiDex">
+      <div className="sec-head">
+        <h2>LumiDex — All Lumi</h2>
+        <p className="sub">
+          The complete collection: all {LUMI.length} Lumi from Lumi Master 2.0.0 with their real
+          in-game artwork, stats, skills, evolution and how to obtain each one. Filter by element,
+          rarity, series — Main, Season 1, Season 2, events and collaborations — or sort by BST,
+          Attack or Work.
+        </p>
+      </div>
+      <div className="grid">
+        {examples.map((l) => (
+          <LumiCard key={l.id} lumi={l} />
+        ))}
+      </div>
+      <ViewMore href="#/lumidex">View all {LUMI.length} Lumi</ViewMore>
+    </section>
+  )
+}
+
+function TypesTeaser() {
+  const names = ['Fire', 'Water', 'Grass', 'Lighting', 'Ice', 'Dragon']
+  return (
+    <section className="block" id="types" aria-label="Type chart">
+      <div className="sec-head">
+        <h2>Type Chart — 17 Elements</h2>
+        <p className="sub">
+          From the game's own <i>LumiTypeCounter</i> table, an attack has only three possible
+          results: super effective <b>1.6×</b>, normal <b>1.0×</b>, or resisted <b>0.625×</b>.
+          There is no immunity (0×) in this chart. A corner of it:
+        </p>
+      </div>
+      <div className="chart-wrap minichart">
+        <table className="chart" aria-label="Type chart preview">
+          <thead>
+            <tr>
+              <th>Attack ↓ / Defend →</th>
+              {names.map((n) => (
+                <th key={n}>
+                  <span className="chart-el">
+                    <ElIcon name={n} />
+                    {displayEl(n)}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {names.map((atk) => (
+              <tr key={atk}>
+                <th>
+                  <span className="chart-el">
+                    <ElIcon name={atk} />
+                    {displayEl(atk)}
+                  </span>
+                </th>
+                {names.map((def) => {
+                  const v = CHART[atk][def]
+                  const cls = v === 1.6 ? 'se' : v === 0.625 ? 'res' : 'norm'
+                  return (
+                    <td key={def} className={cls} title={`${displayEl(atk)} vs ${displayEl(def)}: ${v}×`}>
+                      {v === 1 ? '–' : v}
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ViewMore href="#/types">View the full type chart</ViewMore>
+    </section>
+  )
+}
+
+function TeamsTeaser() {
+  const example = TEAM_LUMI[0]
+  return (
+    <section className="block" id="teams" aria-label="Official recommended teams">
+      <div className="sec-head">
+        <h2>Official Recommended Teams</h2>
+        <p className="sub">
+          The game's own <i>LumiRecommendedTeam</i> data: <b>{TEAM_LUMI.length} Lumi</b> each
+          have <b>3 official teams</b> ({data.meta?.official_teams_total || 591} teams in total)
+          — the Lumi itself, two partners, a chosen skill for each member, and one trainer skill.
+        </p>
+      </div>
+      {example && (
+        <>
+          <h3 style={{ fontSize: 19, margin: '4px 0 4px' }}>
+            {example.name_en}'s three official teams
+          </h3>
+          <div className="teamgrid teams-grid">
+            {example.teams.map((t, i) => (
+              <TeamCard key={t.team_id} lumi={example} team={t} index={i} />
+            ))}
+          </div>
+        </>
+      )}
+      <ViewMore href="#/teams">View all official teams</ViewMore>
+    </section>
+  )
+}
+
+function CompareTeaser() {
+  const [a, b] = DEFAULT_COMPARE.map((id) => byId.get(id))
+  return (
+    <section className="block" id="compare" aria-label="Compare two Lumi">
+      <div className="sec-head">
+        <h2>Compare Lumi</h2>
+        <p className="sub">
+          Put any two Lumi side by side — stats, Work, elements, weaknesses, skills, evolution and
+          official teams — and share the comparison with a link. For example,{' '}
+          <b>{a.name_en}</b> (BST {a.bst_max}) against <b>{b.name_en}</b> (BST {b.bst_max}):
+        </p>
+      </div>
+      <div className="vs-wrap">
+        <LumiCard lumi={a} />
+        <span className="vs-badge" aria-hidden="true">VS</span>
+        <LumiCard lumi={b} />
+      </div>
+      <p className="note" style={{ marginTop: 12, textAlign: 'center' }}>
+        {a.name_en}'s {a.types.map(displayEl).join('/')} attacks hit {b.name_en} for{' '}
+        <b>{fmtMult(Math.max(...a.types.map((t) => matchupMult(t, b))))}</b>; {b.name_en}'s{' '}
+        {b.types.map(displayEl).join('/')} attacks hit back for{' '}
+        <b>{fmtMult(Math.max(...b.types.map((t) => matchupMult(t, a))))}</b>.
+      </p>
+      <ViewMore href={`#/compare/${a.id}/${b.id}`}>Compare Lumi</ViewMore>
+    </section>
+  )
+}
+
+function BuffsTeaser() {
+  const [top, setTop] = useState(null)
+  const ref = useRef(null)
+  useEffect(() => {
+    let live = true
+    const load = () =>
+      import('./data/buffs.json').then((m) => {
+        if (!live) return
+        const byName = new Map()
+        ;(m.default.buffs || [])
+          .filter((x) => x.name_en)
+          .forEach((x) => {
+            const prev = byName.get(x.name_en)
+            if (!prev) byName.set(x.name_en, { ...x, owners: [...(x.owners || [])] })
+            else {
+              prev.owners = [...prev.owners, ...(x.owners || [])]
+              if (!prev.des_en && x.des_en) prev.des_en = x.des_en
+            }
+          })
+        const distinct = (x) =>
+          new Set(x.owners.filter((o) => o.relation === 'applies').map((o) => o.lumi_id)).size
+        setTop(
+          [...byName.values()]
+            .map((x) => ({ ...x, n: distinct(x) }))
+            .sort((x, y) => y.n - x.n)
+            .slice(0, 6)
+        )
+      })
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      load()
+      return () => {
+        live = false
+      }
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect()
+          load()
+        }
+      },
+      { rootMargin: '600px' }
+    )
+    io.observe(el)
+    return () => {
+      live = false
+      io.disconnect()
+    }
+  }, [])
+  return (
+    <section className="block" id="buffs" aria-label="Buffs and debuffs" ref={ref}>
+      <div className="sec-head">
+        <h2>Buffs &amp; Debuffs</h2>
+        <p className="sub">
+          Every named buff, debuff and status effect in the game data — what it does, and which
+          Lumi apply it through their skills, taken from the game's own effect tables. The most
+          common ones:
+        </p>
+      </div>
+      {top && (
+        <div className="buffteaser">
+          {top.map((x) => (
+            <a key={x.name_en} className="buffmini" href="#/buffs" target="_blank" rel="noopener noreferrer">
+              {x.icon && <img src={asset(`buff_icon/${x.icon}.webp`)} alt="" loading="lazy" />}
+              <span>
+                <b>{x.name_en}</b>
+                <small>{x.n} Lumi apply it</small>
+                {x.des_en && <p>{trimRawFloats(x.des_en)}</p>}
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+      <ViewMore href="#/buffs">View all buffs &amp; debuffs</ViewMore>
+    </section>
+  )
+}
+
+/* ---------- full LumiDex page (#/lumidex, opened in a new tab) ---------- */
+function DexSection({ initialQ = '', initialElement = '' }) {
+  const [search, setSearch] = useState(initialQ)
+  const [elementFilter, setElementFilter] = useState(initialElement)
   const [rarityFilter, setRarityFilter] = useState('')
+  const [seriesFilter, setSeriesFilter] = useState('')
   const [flags, setFlags] = useState({})
   const [sort, setSort] = useState('dex')
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [shown, setShown] = useState(PAGE)
-
-  useEffect(() => {
-    const onHash = () => {
-      const cmp = parseCompareHash()
-      if (cmp) {
-        setCompareIds(cmp)
-        setDetailId(null)
-        setTimeout(() => {
-          document.getElementById('compare')?.scrollIntoView({ behavior: 'smooth' })
-        }, 60)
-        return
-      }
-      setDetailId(parseHash())
-    }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
-  }, [])
-
-  /* Deep link straight to a comparison: scroll to the section on first load */
-  useEffect(() => {
-    if (parseCompareHash()) {
-      setTimeout(() => {
-        document.getElementById('compare')?.scrollIntoView()
-      }, 60)
-    }
-  }, [])
-
-  /* Analytics (GA4): send a page_view with a virtual path whenever a Lumi
-     detail page is opened, so GA4 can report per-Lumi popularity. The list
-     pageview is already covered by the gtag config's initial page_view. */
-  useEffect(() => {
-    if (!detailId) return
-    const lumi = byId.get(detailId)
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'page_view', {
-        page_path: `/lumidex/lumi/${detailId}`,
-        page_title: lumi ? `${lumi.name_en} — LumiDex` : 'LumiDex',
-      })
-    }
-  }, [detailId])
-
-  const goList = () => {
-    window.location.hash = ''
-    setDetailId(null)
-  }
-  const changeCompare = (ids) => {
-    setCompareIds(ids)
-    /* Shareable link without a hashchange/scroll jump */
-    window.history.replaceState(null, '', `#/compare/${ids[0]}/${ids[1]}`)
-  }
-  const compareFromDetail = (id) => {
-    const other = compareIds[1] === id ? compareIds[0] : compareIds[1]
-    window.location.hash = `#/compare/${id}/${other}`
-  }
-  const navTo = (id) => {
-    goList()
-    setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    }, 60)
-  }
-
-  const featured = useMemo(
-    () =>
-      [...LUMI]
-        .sort((a, b) => b.bst_max - a.bst_max || a.pokedex_id - b.pokedex_id || a.id - b.id)
-        .slice(0, 8),
-    []
-  )
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
@@ -1547,6 +1758,17 @@ export default function App() {
       if (flags.Battle && l.genius !== 'Battle') return false
       if (flags.Work && l.genius !== 'Work') return false
       if (flags.dual && l.types.length < 2) return false
+      if (flags.limited && !l.rarity?.limited_edition) return false
+      if (seriesFilter) {
+        const tag = l.rarity?.tag || ''
+        const match =
+          seriesFilter === 'Main'
+            ? tag === 'Standard'
+            : seriesFilter === 'Collaboration'
+              ? tag.startsWith('Collaboration')
+              : tag === seriesFilter
+        if (!match) return false
+      }
       if (q) {
         const hay = [
           l.name_en,
@@ -1567,23 +1789,24 @@ export default function App() {
     else if (sort === 'atk') sorted.sort((a, b) => (b.atk?.[1] || 0) - (a.atk?.[1] || 0))
     else if (sort === 'hp') sorted.sort((a, b) => (b.hp?.[1] || 0) - (a.hp?.[1] || 0))
     else if (sort === 'def') sorted.sort((a, b) => (b.def?.[1] || 0) - (a.def?.[1] || 0))
+    else if (sort === 'work') sorted.sort((a, b) => (b.work?.[1] || 0) - (a.work?.[1] || 0))
     else if (sort === 'id') sorted.sort((a, b) => a.id - b.id)
     else sorted.sort((a, b) => a.pokedex_id - b.pokedex_id || a.id - b.id)
     return sorted
-  }, [search, elementFilter, rarityFilter, flags, sort])
+  }, [search, elementFilter, rarityFilter, seriesFilter, flags, sort])
 
   const shownList = filtered.slice(0, shown)
   const resultText =
     `Showing ${Math.min(shown, filtered.length)} of ${filtered.length} matching Lumi (${LUMI.length} total)` +
     (elementFilter ? ` · element ${displayEl(elementFilter)}` : '') +
     (rarityFilter ? ` · rarity ${qlabel(rarityFilter)}` : '') +
+    (seriesFilter ? ` · series ${displayTag(seriesFilter)}` : '') +
     (search.trim() ? ` · search "${search.trim()}"` : '')
 
-  const pickElement = (name, scroll) => {
+  const pickElement = (name) => {
     setElementFilter(name)
     setShown(PAGE)
     setFiltersOpen(false)
-    if (scroll) document.getElementById('lumidex')?.scrollIntoView({ behavior: 'smooth' })
   }
   const toggleFlag = (f) => {
     setFlags((prev) => ({ ...prev, [f]: !prev[f] }))
@@ -1591,13 +1814,299 @@ export default function App() {
   }
   const clearFilters = () => {
     setSearch('')
-    setWelcomeQ('')
     setElementFilter('')
     setRarityFilter('')
+    setSeriesFilter('')
     setFlags({})
     setSort('dex')
     setShown(PAGE)
   }
+
+  return (
+    <section className="block" id="lumidex" aria-label="LumiDex">
+      <div className="sec-head">
+        <h2>LumiDex — All Lumi</h2>
+        <p className="sub">
+          The complete collection: all 366 Lumi from Lumi Master 2.0.0 with their real in-game
+          artwork. Filter by element or by rarity quality — White, Green, Blue, Purple, Gold
+          and Rainbow — and open any Lumi for its score range, evolution and how to obtain it.
+        </p>
+      </div>
+      <button
+        className="filtertoggle"
+        type="button"
+        onClick={() => setFiltersOpen((o) => !o)}
+        aria-expanded={filtersOpen}
+        aria-controls="sidepanel"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8L4 5Z" />
+        </svg>
+        <span>Filters &amp; search</span>
+        <span className="fcount">{filtered.length} Lumi</span>
+        <svg className="fchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <div className="dexlayout">
+        <aside
+          className={`sidepanel${filtersOpen ? ' open' : ''}`}
+          id="sidepanel"
+          aria-label="LumiDex search and filters"
+        >
+          <div className="panelhead">
+            <span>Search &amp; filters</span>
+            <button
+              className="panelclose"
+              type="button"
+              onClick={() => setFiltersOpen(false)}
+              aria-label="Close filters"
+            >
+              ✕
+            </button>
+          </div>
+          <div className="searchwrap">
+            <label className="searchbox">
+              <MagnifierIcon />
+              <input
+                type="search"
+                placeholder="Search name or skill… (e.g. Capy, Leech Seed)"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value)
+                  setShown(PAGE)
+                }}
+                aria-label="Search Lumi by name or skill"
+              />
+            </label>
+          </div>
+          <select
+            className="sortsel"
+            value={sort}
+            onChange={(e) => {
+              setSort(e.target.value)
+              setShown(PAGE)
+            }}
+            aria-label="Sort"
+          >
+            <option value="dex">Sort: Pokedex No.</option>
+            <option value="id">Sort: Lumi ID</option>
+            <option value="name">Sort: Name A–Z</option>
+            <option value="bst">Sort: Highest BST</option>
+            <option value="atk">Sort: Highest ATK</option>
+            <option value="hp">Sort: Highest HP</option>
+            <option value="def">Sort: Highest DEF</option>
+            <option value="work">Sort: Highest Work</option>
+          </select>
+          <div className="typewrap">
+            <span className="lbl" id="typelbl">Type</span>
+            <div className="typegrid" role="group" aria-label="Filter by element" aria-labelledby="typelbl">
+              <button
+                type="button"
+                className="epill"
+                aria-pressed={elementFilter === ''}
+                onClick={() => pickElement('')}
+              >
+                <AllIcon />
+                <span>All</span>
+              </button>
+              {ELEMENTS.map((e) => (
+                <button
+                  key={e.id}
+                  type="button"
+                  className="epill"
+                  aria-pressed={elementFilter === e.name}
+                  onClick={() => pickElement(e.name)}
+                  aria-label={`Filter by ${displayEl(e.name)}`}
+                >
+                  <ElIcon name={e.name} />
+                  <span>{displayEl(e.name)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="typewrap">
+            <span className="lbl" id="rarlbl">Rarity</span>
+            <div className="typegrid" role="group" aria-label="Filter by rarity quality" aria-labelledby="rarlbl">
+              <button
+                type="button"
+                className="epill"
+                aria-pressed={rarityFilter === ''}
+                onClick={() => {
+                  setRarityFilter('')
+                  setShown(PAGE)
+                  setFiltersOpen(false)
+                }}
+              >
+                <AllIcon />
+                <span>All</span>
+              </button>
+              {QUALITIES.map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  className="epill"
+                  aria-pressed={rarityFilter === q}
+                  onClick={() => {
+                    setRarityFilter(q)
+                    setShown(PAGE)
+                    setFiltersOpen(false)
+                  }}
+                  aria-label={`Filter by ${qlabel(q)} quality`}
+                >
+                  <span className="qdot" data-q={q} aria-hidden="true" />
+                  <span>{qlabel(q)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="chips" role="group" aria-label="Filter by series">
+            <span className="lbl">Series</span>
+            <select
+              className="sortsel"
+              value={seriesFilter}
+              onChange={(e) => {
+                setSeriesFilter(e.target.value)
+                setShown(PAGE)
+              }}
+              aria-label="Filter by series"
+            >
+              <option value="">All series</option>
+              <option value="Main">Main</option>
+              <option value="Season 1">Season 1</option>
+              <option value="Season 2">Season 2</option>
+              <option value="Act 1">Halloween Event</option>
+              <option value="Act 2">Christmas Event</option>
+              <option value="Collaboration 1">Collaboration 1</option>
+              <option value="Collaboration 2">Collaboration 2</option>
+              <option value="Collaboration 3">Collaboration 3</option>
+              <option value="Collaboration 4">Collaboration 4</option>
+              <option value="Collaboration 5">Collaboration 5</option>
+              <option value="Collaboration 6">Collaboration 6</option>
+              <option value="Collaboration 7">Collaboration 7</option>
+            </select>
+          </div>
+          <div className="chips" role="group" aria-label="More filters">
+            <span className="lbl">More</span>
+            <button type="button" className="chip" aria-pressed={!!flags.team} onClick={() => toggleFlag('team')}>
+              Has official team
+            </button>
+            <button type="button" className="chip" aria-pressed={!!flags.Battle} onClick={() => toggleFlag('Battle')}>
+              Genius: Battle
+            </button>
+            <button type="button" className="chip" aria-pressed={!!flags.Work} onClick={() => toggleFlag('Work')}>
+              Genius: Work
+            </button>
+            <button type="button" className="chip" aria-pressed={!!flags.dual} onClick={() => toggleFlag('dual')}>
+              Dual-type
+            </button>
+            <button type="button" className="chip" aria-pressed={!!flags.limited} onClick={() => toggleFlag('limited')}>
+              Limited Edition
+            </button>
+          </div>
+          <p className="resultline">
+            <span>{resultText}</span>
+            <button type="button" onClick={clearFilters}>
+              Clear all filters
+            </button>
+          </p>
+          <button className="btn paneldone" type="button" onClick={() => setFiltersOpen(false)}>
+            Show results
+          </button>
+        </aside>
+        <div className="dexmain">
+          <div className="grid">
+            {shownList.length === 0 ? (
+              <div className="empty">
+                No Lumi match these filters.
+                <br />
+                Try loosening the element filter or keyword — or press “Clear all filters”.
+              </div>
+            ) : (
+              shownList.map((l) => (
+                <LumiCard key={l.id} lumi={l} />
+              ))
+            )}
+          </div>
+          {filtered.length > shown && (
+            <div className="loadmore">
+              <button className="btn ghost" type="button" onClick={() => setShown((s) => s + PAGE)}>
+                Load more Lumi
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default function App() {
+  const [dusk, setDusk] = useState(false)
+  const [detailId, setDetailId] = useState(parseHash)
+  const [page, setPage] = useState(parsePage)
+  const [compareIds, setCompareIds] = useState(() => parseCompareHash() || DEFAULT_COMPARE)
+  const [welcomeQ, setWelcomeQ] = useState('')
+
+  useEffect(() => {
+    const onHash = () => {
+      const cmp = parseCompareHash()
+      if (cmp) setCompareIds(cmp)
+      setPage(parsePage())
+      setDetailId(parseHash())
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  /* Analytics (GA4): send a page_view with a virtual path whenever a Lumi
+     detail page is opened, so GA4 can report per-Lumi popularity. The list
+     pageview is already covered by the gtag config's initial page_view. */
+  useEffect(() => {
+    if (typeof window.gtag !== 'function') return
+    if (detailId) {
+      const lumi = byId.get(detailId)
+      window.gtag('event', 'page_view', {
+        page_path: `/lumidex/lumi/${detailId}`,
+        page_title: lumi ? `${lumi.name_en} — LumiDex` : 'LumiDex',
+      })
+    } else if (page) {
+      window.gtag('event', 'page_view', {
+        page_path: `/lumidex/${page}`,
+        page_title: `${page[0].toUpperCase()}${page.slice(1)} — LumiDex`,
+      })
+    }
+  }, [detailId, page])
+
+  const goList = () => {
+    window.location.hash = ''
+    setDetailId(null)
+    setPage(null)
+  }
+  const changeCompare = (ids) => {
+    setCompareIds(ids)
+    /* Shareable link without a hashchange/scroll jump */
+    window.history.replaceState(null, '', `#/compare/${ids[0]}/${ids[1]}`)
+  }
+  const compareFromDetail = (id) => {
+    const other = compareIds[1] === id ? compareIds[0] : compareIds[1]
+    window.open(`#/compare/${id}/${other}`, '_blank', 'noopener')
+  }
+  const navTo = (id) => {
+    goList()
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    }, 60)
+  }
+
+  const featured = useMemo(
+    () =>
+      [...LUMI]
+        .sort((a, b) => b.bst_max - a.bst_max || a.pokedex_id - b.pokedex_id || a.id - b.id)
+        .slice(0, 8),
+    []
+  )
 
   const detailLumi = detailId ? byId.get(detailId) : null
 
@@ -1619,60 +2128,24 @@ export default function App() {
             >
               Featured
             </a>
-            <a
-              href="#lumidex"
-              onClick={(e) => {
-                e.preventDefault()
-                navTo('lumidex')
-              }}
-            >
+            <a href="#/lumidex" target="_blank" rel="noopener noreferrer">
               LumiDex
             </a>
-            <a
-              href="#types"
-              onClick={(e) => {
-                e.preventDefault()
-                navTo('types')
-              }}
-            >
+            <a href="#/types" target="_blank" rel="noopener noreferrer">
               Type Chart
             </a>
-            <a
-              href="#teams"
-              onClick={(e) => {
-                e.preventDefault()
-                navTo('teams')
-              }}
-            >
+            <a href="#/teams" target="_blank" rel="noopener noreferrer">
               Teams
             </a>
-            <a
-              href="#compare"
-              onClick={(e) => {
-                e.preventDefault()
-                navTo('compare')
-              }}
-            >
+            <a href="#/compare" target="_blank" rel="noopener noreferrer">
               Compare
             </a>
             {SHOW_BUFFS && (
-              <a
-                href="#buffs"
-                onClick={(e) => {
-                  e.preventDefault()
-                  navTo('buffs')
-                }}
-              >
+              <a href="#/buffs" target="_blank" rel="noopener noreferrer">
                 Buffs
               </a>
             )}
-            <a
-              href="#guides"
-              onClick={(e) => {
-                e.preventDefault()
-                navTo('guides')
-              }}
-            >
+            <a href="#/guides" target="_blank" rel="noopener noreferrer">
               Guides
             </a>
             <a
@@ -1699,6 +2172,20 @@ export default function App() {
 
       {detailLumi ? (
         <DetailView lumi={detailLumi} onBack={goList} onCompare={compareFromDetail} />
+      ) : page ? (
+        <main className="page">
+          <button type="button" className="back-btn" onClick={goList}>
+            ← Back to LumiDex
+          </button>
+          {page === 'lumidex' && (
+            <DexSection key={window.location.hash} {...parseDexParams()} />
+          )}
+          {page === 'types' && <TypeChart />}
+          {page === 'teams' && <TeamsSection />}
+          {page === 'compare' && <CompareSection ids={compareIds} onChange={changeCompare} />}
+          {page === 'buffs' && SHOW_BUFFS && <BuffSection />}
+          {page === 'guides' && <GuidesSection />}
+        </main>
       ) : (
         <main className="page">
           <header className="welcome" id="home">
@@ -1715,9 +2202,8 @@ export default function App() {
                 role="search"
                 onSubmit={(e) => {
                   e.preventDefault()
-                  setSearch(welcomeQ.trim())
-                  setShown(PAGE)
-                  document.getElementById('lumidex')?.scrollIntoView({ behavior: 'smooth' })
+                  const q = welcomeQ.trim()
+                  window.open(q ? `#/lumidex?q=${encodeURIComponent(q)}` : '#/lumidex', '_blank', 'noopener')
                 }}
               >
                 <label className="searchbox">
@@ -1767,7 +2253,7 @@ export default function App() {
                     key={e.id}
                     type="button"
                     className="elbtn"
-                    onClick={() => pickElement(e.name, true)}
+                    onClick={() => window.open(`#/lumidex?element=${e.name}`, '_blank', 'noopener')}
                     title={`Filter the LumiDex by ${displayEl(e.name)}`}
                     aria-label={`Filter the LumiDex by ${displayEl(e.name)}`}
                   >
@@ -1817,197 +2303,12 @@ export default function App() {
             </div>
           </section>
 
-          <section className="block" id="lumidex" aria-label="LumiDex">
-            <div className="sec-head">
-              <h2>LumiDex — All Lumi</h2>
-              <p className="sub">
-                The complete collection: all 366 Lumi from Lumi Master 2.0.0 with their real in-game
-                artwork. Filter by element or by rarity quality — White, Green, Blue, Purple, Gold
-                and Rainbow — and open any Lumi for its score range, evolution and how to obtain it.
-              </p>
-            </div>
-            <button
-              className="filtertoggle"
-              type="button"
-              onClick={() => setFiltersOpen((o) => !o)}
-              aria-expanded={filtersOpen}
-              aria-controls="sidepanel"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8L4 5Z" />
-              </svg>
-              <span>Filters &amp; search</span>
-              <span className="fcount">{filtered.length} Lumi</span>
-              <svg className="fchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            <div className="dexlayout">
-              <aside
-                className={`sidepanel${filtersOpen ? ' open' : ''}`}
-                id="sidepanel"
-                aria-label="LumiDex search and filters"
-              >
-                <div className="panelhead">
-                  <span>Search &amp; filters</span>
-                  <button
-                    className="panelclose"
-                    type="button"
-                    onClick={() => setFiltersOpen(false)}
-                    aria-label="Close filters"
-                  >
-                    ✕
-                  </button>
-                </div>
-                <div className="searchwrap">
-                  <label className="searchbox">
-                    <MagnifierIcon />
-                    <input
-                      type="search"
-                      placeholder="Search name or skill… (e.g. Capy, Leech Seed)"
-                      value={search}
-                      onChange={(e) => {
-                        setSearch(e.target.value)
-                        setShown(PAGE)
-                      }}
-                      aria-label="Search Lumi by name or skill"
-                    />
-                  </label>
-                </div>
-                <select
-                  className="sortsel"
-                  value={sort}
-                  onChange={(e) => {
-                    setSort(e.target.value)
-                    setShown(PAGE)
-                  }}
-                  aria-label="Sort"
-                >
-                  <option value="dex">Sort: Pokedex No.</option>
-                  <option value="id">Sort: Lumi ID</option>
-                  <option value="name">Sort: Name A–Z</option>
-                  <option value="bst">Sort: Highest BST</option>
-                  <option value="atk">Sort: Highest ATK</option>
-                  <option value="hp">Sort: Highest HP</option>
-                  <option value="def">Sort: Highest DEF</option>
-                </select>
-                <div className="typewrap">
-                  <span className="lbl" id="typelbl">Type</span>
-                  <div className="typegrid" role="group" aria-label="Filter by element" aria-labelledby="typelbl">
-                    <button
-                      type="button"
-                      className="epill"
-                      aria-pressed={elementFilter === ''}
-                      onClick={() => pickElement('')}
-                    >
-                      <AllIcon />
-                      <span>All</span>
-                    </button>
-                    {ELEMENTS.map((e) => (
-                      <button
-                        key={e.id}
-                        type="button"
-                        className="epill"
-                        aria-pressed={elementFilter === e.name}
-                        onClick={() => pickElement(e.name)}
-                        aria-label={`Filter by ${displayEl(e.name)}`}
-                      >
-                        <ElIcon name={e.name} />
-                        <span>{displayEl(e.name)}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div className="typewrap">
-                  <span className="lbl" id="rarlbl">Rarity</span>
-                  <div className="typegrid" role="group" aria-label="Filter by rarity quality" aria-labelledby="rarlbl">
-                    <button
-                      type="button"
-                      className="epill"
-                      aria-pressed={rarityFilter === ''}
-                      onClick={() => {
-                        setRarityFilter('')
-                        setShown(PAGE)
-                        setFiltersOpen(false)
-                      }}
-                    >
-                      <AllIcon />
-                      <span>All</span>
-                    </button>
-                    {QUALITIES.map((q) => (
-                      <button
-                        key={q}
-                        type="button"
-                        className="epill"
-                        aria-pressed={rarityFilter === q}
-                        onClick={() => {
-                          setRarityFilter(q)
-                          setShown(PAGE)
-                          setFiltersOpen(false)
-                        }}
-                        aria-label={`Filter by ${qlabel(q)} quality`}
-                      >
-                        <span className="qdot" data-q={q} aria-hidden="true" />
-                        <span>{qlabel(q)}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div className="chips" role="group" aria-label="More filters">
-                  <span className="lbl">More</span>
-                  <button type="button" className="chip" aria-pressed={!!flags.team} onClick={() => toggleFlag('team')}>
-                    Has official team
-                  </button>
-                  <button type="button" className="chip" aria-pressed={!!flags.Battle} onClick={() => toggleFlag('Battle')}>
-                    Genius: Battle
-                  </button>
-                  <button type="button" className="chip" aria-pressed={!!flags.Work} onClick={() => toggleFlag('Work')}>
-                    Genius: Work
-                  </button>
-                  <button type="button" className="chip" aria-pressed={!!flags.dual} onClick={() => toggleFlag('dual')}>
-                    Dual-type
-                  </button>
-                </div>
-                <p className="resultline">
-                  <span>{resultText}</span>
-                  <button type="button" onClick={clearFilters}>
-                    Clear all filters
-                  </button>
-                </p>
-                <button className="btn paneldone" type="button" onClick={() => setFiltersOpen(false)}>
-                  Show results
-                </button>
-              </aside>
-              <div className="dexmain">
-                <div className="grid">
-                  {shownList.length === 0 ? (
-                    <div className="empty">
-                      No Lumi match these filters.
-                      <br />
-                      Try loosening the element filter or keyword — or press “Clear all filters”.
-                    </div>
-                  ) : (
-                    shownList.map((l) => (
-                      <LumiCard key={l.id} lumi={l} />
-                    ))
-                  )}
-                </div>
-                {filtered.length > shown && (
-                  <div className="loadmore">
-                    <button className="btn ghost" type="button" onClick={() => setShown((s) => s + PAGE)}>
-                      Load more Lumi
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-
-          <TypeChart />
-          <TeamsSection />
-          <CompareSection ids={compareIds} onChange={changeCompare} />
-          {SHOW_BUFFS && <BuffSection />}
-          <GuidesSection />
+          <DexTeaser />
+          <TypesTeaser />
+          <TeamsTeaser />
+          <CompareTeaser />
+          {SHOW_BUFFS && <BuffsTeaser />}
+          <GuidesSection teaser />
           <SupportSection />
         </main>
       )}
