@@ -221,7 +221,7 @@ const lumiHref = (id) => `#/lumi/${id}`
 function LumiCard({ lumi }) {
   const sig = lumi.active_skill
   return (
-    <a className="lcard" href={lumiHref(lumi.id)} target="_blank" rel="noopener noreferrer">
+    <a className="lcard" href={lumiHref(lumi.id)}>
       <span className="art" style={tintStyle(lumi, 42)}>
         <span className="init">{initials(lumi.name_en)}</span>
         <img
@@ -308,7 +308,7 @@ function TeamCard({ lumi, team, index }) {
           const ml = byId.get(m.id)
           if (!ml) return null
           return (
-            <a key={m.id} className="member" href={lumiHref(ml.id)} target="_blank" rel="noopener noreferrer">
+            <a key={m.id} className="member" href={lumiHref(ml.id)}>
               <Athumb lumi={ml} />
               <span>
                 <b>{ml.name_en}</b>
@@ -455,7 +455,7 @@ function DetailView({ lumi, onBack, onCompare }) {
             <a
               className="btn view3d-btn"
               href={`${VIEWER_3D_BASE}#/lumi/${lumi.id}`}
-              target="_blank"
+             
               rel="noopener noreferrer"
             >
               View {lumi.name_en} in 3D
@@ -579,7 +579,7 @@ function DetailView({ lumi, onBack, onCompare }) {
                 return (
                   <p key={f.id} className="evo-row">
                     Evolves from{' '}
-                    <a href={lumiHref(f.id)} target="_blank" rel="noopener noreferrer">
+                    <a href={lumiHref(f.id)}>
                       <img src={asset(`avatar/${f.id}.webp`)} alt="" loading="lazy" />
                       {f.name_en}
                     </a>
@@ -591,7 +591,7 @@ function DetailView({ lumi, onBack, onCompare }) {
               {evoTargets.map(({ kind, entry, target }) => (
                 <p key={`${kind}-${target.id}`} className="evo-row">
                   {kind === 'gender' ? 'Gender evolution to ' : 'Evolves to '}
-                  <a href={lumiHref(target.id)} target="_blank" rel="noopener noreferrer">
+                  <a href={lumiHref(target.id)}>
                     <img src={asset(`avatar/${target.id}.webp`)} alt="" loading="lazy" />
                     {target.name_en}
                   </a>
@@ -655,7 +655,7 @@ function DetailView({ lumi, onBack, onCompare }) {
                     c.types.some((t) => (CHART[t] || {})[w] > 1)
                   )
                   return (
-                    <a key={c.id} className="member" href={lumiHref(c.id)} target="_blank" rel="noopener noreferrer">
+                    <a key={c.id} className="member" href={lumiHref(c.id)}>
                       <Athumb lumi={c} />
                       <span>
                         <b>{c.name_en}</b>
@@ -1072,7 +1072,7 @@ function CompareSection({ ids, onChange }) {
       <span className="cmp-sub">
         Dex #{l.pokedex_id} · ID {l.id}
       </span>
-      <a href={lumiHref(l.id)} target="_blank" rel="noopener noreferrer">
+      <a href={lumiHref(l.id)}>
         Open full page ↗
       </a>
     </div>
@@ -1225,7 +1225,7 @@ function BuffSection() {
               key={`${o.lumi_id}-${i}`}
               className="buff-owner"
               href={lumiHref(o.lumi_id)}
-              target="_blank"
+             
               rel="noopener noreferrer"
               title={`${o.lumi_name} — ${o.skill_name_en}`}
             >
@@ -1355,7 +1355,7 @@ function BuffSection() {
             <div className="sheetbody buff-popup-body">
               <div className="buffowners">
                 {popup.owners.map((o, i) => (
-                  <a key={`${o.lumi_id}-${i}`} className="buff-owner" href={lumiHref(o.lumi_id)} target="_blank" rel="noopener noreferrer" title={`${o.lumi_name} — ${o.skill_name_en}`}>
+                  <a key={`${o.lumi_id}-${i}`} className="buff-owner" href={lumiHref(o.lumi_id)} title={`${o.lumi_name} — ${o.skill_name_en}`}>
                     <img src={asset(`avatar/${o.lumi_id}.webp`)} alt="" loading="lazy" />
                     <span><b>{o.lumi_name}</b><span>{o.skill_name_en}</span></span>
                   </a>
@@ -1410,18 +1410,20 @@ function GuidesSection({ teaser = false, slug = null }) {
     return (
       <section className="block guide-page" aria-label={g.title}>
         <a className="back-btn" href="#/guides" style={{ display: 'inline-block', textDecoration: 'none' }}>
-          \u2190 All guides
+          ← All guides
         </a>
-        <div className="sec-head" style={{ marginTop: 16 }}>
-          <span className="cat">{g.cat}</span>
-          <h2>{g.title}</h2>
-          <p className="sub">{g.teaser}</p>
-        </div>
-        <article className="guide-body" dangerouslySetInnerHTML={{ __html: g.body }} />
-        <p className="note">
+        <div className="guide-card">
+          <div className="sec-head">
+            <span className="cat">{g.cat}</span>
+            <h2>{g.title}</h2>
+            <p className="sub">{g.teaser}</p>
+          </div>
+          <article className="guide-body" dangerouslySetInnerHTML={{ __html: g.body }} />
+          <p className="note">
           Last updated: follows the extracted game data, version 2.0.0. Related: see the{' '}
           <a href="#/types">Type Chart</a> page and the <a href="#/teams">Official Teams</a> page.
-        </p>
+          </p>
+        </div>
       </section>
     )
   }
@@ -1430,7 +1432,7 @@ function GuidesSection({ teaser = false, slug = null }) {
       <div className="sec-head">
         <h2>Guides &amp; Articles</h2>
         <p className="sub">
-          Battle basics drawn only from the extracted game data \u2014 the type chart, skills, official
+          Battle basics drawn only from the extracted game data — the type chart, skills, official
           teams and passives. No invented mechanics.
         </p>
       </div>
@@ -1466,7 +1468,7 @@ function SupportSection() {
             <li>Every coffee helps — one-time or monthly</li>
           </ul>
           <div className="support-actions">
-            <a className="btn kofi" href={KOFI_URL} target="_blank" rel="noopener noreferrer">
+            <a className="btn kofi" href={KOFI_URL}>
               <CoffeeIcon />
               Support me on Ko-fi
             </a>
@@ -1764,7 +1766,7 @@ function BuffsTeaser() {
       {top && (
         <div className="buffteaser">
           {top.map((x) => (
-            <a key={x.name_en} className="buffmini" href="#/buffs" target="_blank" rel="noopener noreferrer">
+            <a key={x.name_en} className="buffmini" href="#/buffs">
               {x.icon && <img src={asset(`buff_icon/${x.icon}.webp`)} alt="" loading="lazy" />}
               <span>
                 <b>{x.name_en}</b>
@@ -2216,12 +2218,9 @@ export default function App() {
       </header>
 
       {detailLumi ? (
-        <DetailView lumi={detailLumi} onBack={goList} onCompare={compareFromDetail} />
+        <DetailView lumi={detailLumi} onBack={() => { window.location.hash = '#/lumidex' }} onCompare={compareFromDetail} />
       ) : page ? (
         <main className="page">
-          <button type="button" className="back-btn" onClick={goList}>
-            ← Back to LumiDex
-          </button>
           {page === 'lumidex' && (
             <DexSection key={window.location.hash} {...parseDexParams()} />
           )}
@@ -2312,7 +2311,7 @@ export default function App() {
                 className="welcome-art"
                 style={tintStyle(CAPY, 42)}
                 href={lumiHref(CAPY.id)}
-                target="_blank"
+               
                 rel="noopener noreferrer"
                 aria-label="Open the encyclopedia page for Capy in a new tab"
               >
@@ -2359,7 +2358,7 @@ export default function App() {
       )}
 
       <footer>
-        <p>Built from data mined from the Lumi Master app.</p>
+        <p>Unofficial fan wiki for Lumi Master, built from in-game data.</p>
       </footer>
     </div>
   )
