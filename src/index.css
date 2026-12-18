@@ -279,6 +279,10 @@ table.skills td.num{ font-family:"Quicksand"; font-weight:700; white-space:nowra
 @media (min-width:640px){ .covergrid{ grid-template-columns:1fr 1fr; } }
 article.guide-body p{ color:var(--ink); max-width:68ch; }
 article.guide-body li{ margin:5px 0; }
+article.guide-body h3{ margin:18px 0 6px; }
+.guide-table{ border-collapse:collapse; margin:10px 0; width:100%; max-width:68ch; font-size:.95em; }
+.guide-table th,.guide-table td{ border:1.5px solid var(--line); padding:6px 10px; text-align:left; }
+.guide-table th{ background:color-mix(in srgb, var(--sage) 35%, var(--card)); }
 /* ---------- support ---------- */
 .support-card{
   background:linear-gradient(135deg, color-mix(in srgb, var(--sage) 55%, var(--card)) 0%, var(--card) 52%, color-mix(in srgb, var(--peach) 42%, var(--card)) 100%);
@@ -332,9 +336,30 @@ footer p{ margin:4px 0; max-width:95ch; }
   background:var(--card); border:1.5px solid var(--line);
   border-radius:var(--r-lg); padding:24px; box-shadow:var(--shadow);
 }
-.detail-art{ flex:0 0 240px; text-align:center; margin:0 auto; }
-.detail-art img.ca{ width:240px; height:240px; object-fit:contain; }
-.detail-art img.avatar{ width:96px; height:96px; object-fit:contain; margin-top:-8px; }
+.detail-art{ flex:0 0 260px; text-align:center; margin:0 auto; }
+.detail-art .card-template{
+  width:260px; height:325px; border-radius:18px; border:1.5px solid var(--line);
+  box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,.75) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 16%, rgba(255,255,255,.65) 0 2px, transparent 3px),
+    radial-gradient(circle at 68% 38%, rgba(255,255,255,.55) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 28% 58%, rgba(255,255,255,.5) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 88% 72%, rgba(255,255,255,.6) 0 2px, transparent 3px),
+    radial-gradient(circle at 12% 84%, rgba(255,255,255,.55) 0 1.5px, transparent 2.5px),
+    linear-gradient(180deg, #c9f2dd 0%, #bfe3f7 48%, #d9d2f7 100%);
+}
+.detail-art .card-template::after{
+  content:""; position:absolute; left:50%; bottom:34px; width:150px; height:22px;
+  transform:translateX(-50%); border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(90,80,140,.28), transparent 70%);
+}
+.detail-art img.card-art{ width:232px; height:232px; object-fit:contain; position:relative; z-index:1; filter:drop-shadow(0 6px 8px rgba(90,80,140,.18)); }
+.detail-art-row{ display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; }
+.view3d-btn{ display:inline-block; margin-top:12px; text-decoration:none; }
+.detail-art img.ca{ width:128px; height:128px; object-fit:contain; }
+.detail-art img.avatar{ width:88px; height:88px; object-fit:contain; }
 .detail-info{ flex:1 1 320px; min-width:0; }
 .detail-info .story{ font-style:italic; color:var(--ink2); }
 .meta-line{ margin:6px 0; }
@@ -444,7 +469,8 @@ body{ overflow-x:clip; }
   .sheetbody{ padding:2px 16px 0; }
   .detail-hero{ padding:16px; }
   .detail-art{ flex-basis:100%; }
-  .detail-art img.ca{ width:180px; height:180px; }
+  .detail-art .card-template{ width:min(300px,86vw); height:auto; aspect-ratio:4/5; margin:0 auto; }
+  .detail-art img.ca{ width:112px; height:112px; }
   .infobox{ padding:13px 14px; }
   .sheetbody h3{ font-size:18.5px; margin:20px 0 9px; }
   .teamcard{ padding:12px; }
