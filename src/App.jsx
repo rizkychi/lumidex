@@ -717,7 +717,7 @@ function TypeChart() {
                   const cls = v === 1.6 ? 'se' : v === 0.625 ? 'res' : 'norm'
                   return (
                     <td key={def} className={cls} title={`${displayEl(atk)} vs ${displayEl(def)}: ${v}×`}>
-                      {v === 1 ? '–' : v}
+                      {v === 1.6 ? 'SE' : v === 0.625 ? 'R' : 'N'}
                     </td>
                   )
                 })}
@@ -727,9 +727,9 @@ function TypeChart() {
         </table>
       </div>
       <div className="chart-legend">
-        <span><span className="legend-swatch" style={{ background: '#cfe8c6' }} />1.6× Super-effective</span>
-        <span><span className="legend-swatch" style={{ background: '#fffdf7', border: '1px solid #e3d9c3' }} />1.0× Normal</span>
-        <span><span className="legend-swatch" style={{ background: '#f3d3c8' }} />0.625× Resisted</span>
+        <span><span className="legend-swatch" style={{ background: '#cfe8c6' }} />SE Super-effective (1.6×)</span>
+        <span><span className="legend-swatch" style={{ background: '#fffdf7', border: '1px solid #e3d9c3' }} />N Normal (1.0×)</span>
+        <span><span className="legend-swatch" style={{ background: '#f3d3c8' }} />R Resisted (0.625×)</span>
       </div>
       <div className="sec-head" style={{ marginTop: 34 }}>
         <h3 style={{ fontSize: 22 }}>Trainer Skills</h3>
@@ -1133,7 +1133,7 @@ function BuffSection() {
   const [buffs, setBuffs] = useState(null)
   const [q, setQ] = useState('')
   const [kind, setKind] = useState('')
-  const [expanded, setExpanded] = useState({})
+  const [popup, setPopup] = useState(null)
   const sectionRef = useRef(null)
   useEffect(() => {
     let live = true
@@ -1208,7 +1208,7 @@ function BuffSection() {
         x.name_en.localeCompare(y.name_en)
     )
   const count = (k) => all.filter((x) => x.kind === k).length
-  const ownerChips = (owners, open, key) => {
+  const ownerChips = (owners, title) => {
     const seen = new Set()
     const dedup = owners.filter((o) => {
       const k = `${o.lumi_id}:${o.skill_name_en}`
@@ -1216,7 +1216,7 @@ function BuffSection() {
       seen.add(k)
       return true
     })
-    const shown = open ? dedup : dedup.slice(0, 10)
+    const shown = dedup.slice(0, 10)
     return (
       <>
         <div className="buffowners">
@@ -1241,9 +1241,9 @@ function BuffSection() {
           <button
             type="button"
             className="buffmore"
-            onClick={() => setExpanded((p) => ({ ...p, [key]: !open }))}
+            onClick={() => setPopup({ title, owners: dedup })}
           >
-            {open ? 'Show fewer' : `Show all ${dedup.length}`}
+            {`Show all ${dedup.length}`}
           </button>
         )}
       </>
@@ -1330,16 +1330,39 @@ function BuffSection() {
                     ? `Applied by ${distinctLumi(app)} Lumi`
                     : 'No Lumi skill applies this'}
                 </p>
-                {app.length > 0 && ownerChips(app, !!expanded[`a${x.id}${x.name_en}`], `a${x.id}${x.name_en}`)}
+                {app.length > 0 && ownerChips(app, `${x.name_en} — applied by`)}
                 {red.length > 0 && (
                   <>
                     <p className="buffowners-label">Reduced / removed by {distinctLumi(red)} Lumi</p>
-                    {ownerChips(red, !!expanded[`r${x.id}${x.name_en}`], `r${x.id}${x.name_en}`)}
+                    {ownerChips(red, `${x.name_en} — reduced / removed by`)}
                   </>
                 )}
               </article>
             )
           })}
+        </div>
+      )}
+      {popup && (
+        <div className="overlay open" onClick={(e) => { if (e.target === e.currentTarget) setPopup(null) }}>
+          <div className="sheet buff-popup" role="dialog" aria-modal="true" aria-label={popup.title}>
+            <div className="sheethead">
+              <div>
+                <h2 style={{ fontSize: 24 }}>{popup.title}</h2>
+                <p className="sub2">{popup.owners.length} Lumi</p>
+              </div>
+              <button className="closebtn" type="button" onClick={() => setPopup(null)} aria-label="Close">✕</button>
+            </div>
+            <div className="sheetbody buff-popup-body">
+              <div className="buffowners">
+                {popup.owners.map((o, i) => (
+                  <a key={`${o.lumi_id}-${i}`} className="buff-owner" href={lumiHref(o.lumi_id)} target="_blank" rel="noopener noreferrer" title={`${o.lumi_name} — ${o.skill_name_en}`}>
+                    <img src={asset(`avatar/${o.lumi_id}.webp`)} alt="" loading="lazy" />
+                    <span><b>{o.lumi_name}</b><span>{o.skill_name_en}</span></span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </section>
@@ -1379,79 +1402,49 @@ const GUIDES = [
   },
 ]
 
-function GuidesSection({ teaser = false }) {
-  const [open, setOpen] = useState(null)
-  useEffect(() => {
-    if (open === null) return
-    document.body.style.overflow = 'hidden'
-    const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(null)
-    }
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = ''
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
-  const g = open !== null ? GUIDES[open] : null
-  return (
-    <>
-      <section className="block" id="guides" aria-label="Guides and articles">
-        <div className="sec-head">
-          <h2>Guides &amp; Articles</h2>
-          <p className="sub">
-            Battle basics drawn only from the extracted game data — the type chart, skills, official
-            teams and passives. No invented mechanics.
-          </p>
+const guideSlug = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+function GuidesSection({ teaser = false, slug = null }) {
+  const g = slug ? GUIDES.find((gd) => guideSlug(gd.title) === slug) : null
+  if (slug && g) {
+    return (
+      <section className="block guide-page" aria-label={g.title}>
+        <a className="back-btn" href="#/guides" style={{ display: 'inline-block', textDecoration: 'none' }}>
+          \u2190 All guides
+        </a>
+        <div className="sec-head" style={{ marginTop: 16 }}>
+          <span className="cat">{g.cat}</span>
+          <h2>{g.title}</h2>
+          <p className="sub">{g.teaser}</p>
         </div>
-        <div className="guides">
-          {GUIDES.map((gd, i) =>
-            teaser ? (
-              <a key={gd.title} className="gcard" href="#/guides" target="_blank" rel="noopener noreferrer">
-                <span className="cat">{gd.cat}</span>
-                <b>{gd.title}</b>
-                <p>{gd.teaser}</p>
-              </a>
-            ) : (
-              <button key={gd.title} type="button" className="gcard" onClick={() => setOpen(i)}>
-                <span className="cat">{gd.cat}</span>
-                <b>{gd.title}</b>
-                <p>{gd.teaser}</p>
-              </button>
-            )
-          )}
-        </div>
-        {teaser && <ViewMore href="#/guides">View all guides</ViewMore>}
+        <article className="guide-body" dangerouslySetInnerHTML={{ __html: g.body }} />
+        <p className="note">
+          Last updated: follows the extracted game data, version 2.0.0. Related: see the{' '}
+          <a href="#/types">Type Chart</a> page and the <a href="#/teams">Official Teams</a> page.
+        </p>
       </section>
-      {g && (
-        <div
-          className="overlay open"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setOpen(null)
-          }}
-        >
-          <div className="sheet" role="dialog" aria-modal="true">
-            <div className="sheethead">
-              <div>
-                <span className="cat">{g.cat}</span>
-                <h2 style={{ marginTop: 4 }}>{g.title}</h2>
-              </div>
-              <button className="closebtn" type="button" onClick={() => setOpen(null)} aria-label="Close guide">
-                ✕
-              </button>
-            </div>
-            <div className="sheetbody">
-              <article className="guide-body" dangerouslySetInnerHTML={{ __html: g.body }} />
-              <p className="note">
-                Last updated: follows the extracted game data, version 2.0.0. Related: see the{' '}
-                <a href="#/types" onClick={() => setOpen(null)}>Type Chart</a> page and
-                the <a href="#/teams" onClick={() => setOpen(null)}>Official Teams</a> page.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+    )
+  }
+  return (
+    <section className="block" id="guides" aria-label="Guides and articles">
+      <div className="sec-head">
+        <h2>Guides &amp; Articles</h2>
+        <p className="sub">
+          Battle basics drawn only from the extracted game data \u2014 the type chart, skills, official
+          teams and passives. No invented mechanics.
+        </p>
+      </div>
+      <div className="guides">
+        {GUIDES.map((gd) => (
+          <a key={gd.title} className="gcard" href={`#/guides/${guideSlug(gd.title)}`}>
+            <span className="cat">{gd.cat}</span>
+            <b>{gd.title}</b>
+            <p>{gd.teaser}</p>
+          </a>
+        ))}
+      </div>
+      {teaser && <ViewMore href="#/guides">View all guides</ViewMore>}
+    </section>
   )
 }
 
@@ -1637,7 +1630,7 @@ function TypesTeaser() {
                   const cls = v === 1.6 ? 'se' : v === 0.625 ? 'res' : 'norm'
                   return (
                     <td key={def} className={cls} title={`${displayEl(atk)} vs ${displayEl(def)}: ${v}×`}>
-                      {v === 1 ? '–' : v}
+                      {v === 1.6 ? 'SE' : v === 0.625 ? 'R' : 'N'}
                     </td>
                   )
                 })}
@@ -2095,6 +2088,7 @@ export default function App() {
   const [dusk, setDusk] = useState(false)
   const [detailId, setDetailId] = useState(parseHash)
   const [page, setPage] = useState(parsePage)
+  const [, setHashTick] = useState(0)
   const [compareIds, setCompareIds] = useState(() => parseCompareHash() || DEFAULT_COMPARE)
   const [welcomeQ, setWelcomeQ] = useState('')
 
@@ -2104,6 +2098,7 @@ export default function App() {
       if (cmp) setCompareIds(cmp)
       setPage(parsePage())
       setDetailId(parseHash())
+      setHashTick((t) => t + 1)
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', onHash)
@@ -2178,24 +2173,24 @@ export default function App() {
             >
               Featured
             </a>
-            <a href="#/lumidex" target="_blank" rel="noopener noreferrer">
+            <a href="#/lumidex">
               LumiDex
             </a>
-            <a href="#/types" target="_blank" rel="noopener noreferrer">
+            <a href="#/types">
               Type Chart
             </a>
-            <a href="#/teams" target="_blank" rel="noopener noreferrer">
+            <a href="#/teams">
               Teams
             </a>
-            <a href="#/compare" target="_blank" rel="noopener noreferrer">
+            <a href="#/compare">
               Compare
             </a>
             {SHOW_BUFFS && (
-              <a href="#/buffs" target="_blank" rel="noopener noreferrer">
+              <a href="#/buffs">
                 Buffs
               </a>
             )}
-            <a href="#/guides" target="_blank" rel="noopener noreferrer">
+            <a href="#/guides">
               Guides
             </a>
             <a
@@ -2234,7 +2229,7 @@ export default function App() {
           {page === 'teams' && <TeamsSection />}
           {page === 'compare' && <CompareSection ids={compareIds} onChange={changeCompare} />}
           {page === 'buffs' && SHOW_BUFFS && <BuffSection />}
-          {page === 'guides' && <GuidesSection />}
+          {page === 'guides' && <GuidesSection slug={(window.location.hash.match(/#\/guides\/([a-z0-9-]+)/) || [])[1] || null} />}
         </main>
       ) : (
         <main className="page">
