@@ -9,7 +9,18 @@ const asset = (p) => `${BASE}assets/${p}`
    every detail page then deep-links to `${VIEWER_3D_BASE}#/lumi/<id>`.
    While empty, the button stays hidden. */
 const VIEWER_3D_BASE = import.meta.env.VITE_VIEWER_3D_BASE || 'https://rizkychi.github.io/lumi-3d-viewer/'
-const LUMI = data.lumi
+/* Records present in the game tables but not released in game, hidden from
+   the site (sensei, 2026-12-22): Gingerbread Man/Men - Variant exist only
+   as table rows with no acquisition; in game the Variant exists only for
+   Gingerbread Mob. Dataset files keep all 366 records; only display is
+   filtered, so future res updates cannot silently re-show them. */
+const HIDDEN_LUMI_IDS = new Set([142104, 142204])
+const LUMI = data.lumi.filter((l) => !HIDDEN_LUMI_IDS.has(l.id))
+const visibleBuffs = (buffs) =>
+  (buffs || []).map((x) => ({
+    ...x,
+    owners: (x.owners || []).filter((o) => !HIDDEN_LUMI_IDS.has(o.lumi_id)),
+  }))
 const ELEMENTS = data.elements
 const CHART = data.type_chart
 const TRAINERS = data.trainer_skills || []
@@ -1139,7 +1150,7 @@ function BuffSection() {
     let live = true
     const load = () =>
       import('./data/buffs.json').then((m) => {
-        if (live) setBuffs(m.default.buffs || [])
+        if (live) setBuffs(visibleBuffs(m.default.buffs))
       })
     const el = sectionRef.current
     if (!el || typeof IntersectionObserver === 'undefined') {
@@ -1404,7 +1415,7 @@ const GUIDES = [
     cat: 'Home & Management',
     title: 'Genius: Battle and Work',
     teaser: 'Two innate talents that split Lumi between the arena and Home.',
-    body: '<p>The <b>Genius</b> field in the game data splits all 366 Lumi into two clean groups:</p><ul><li><b>Genius: Battle</b> — 295 Lumi. Almost all of them (294) have a battle passive, and none of them has a home passive.</li><li><b>Genius: Work</b> — 71 Lumi. All of them have a home passive (bonuses to blessing, crafting, farming, mining and similar production speeds) and none has a battle passive.</li></ul><p>So when assigning Lumi to work at Home, filter the LumiDex by <b>Genius: Work</b> and read each home passive — that is where its production bonus is written, exactly as in the game data.</p>',
+    body: '<p>The <b>Genius</b> field in the game data splits all 364 Lumi into two clean groups:</p><ul><li><b>Genius: Battle</b> — 293 Lumi. Almost all of them (292) have a battle passive, and none of them has a home passive.</li><li><b>Genius: Work</b> — 71 Lumi. All of them have a home passive (bonuses to blessing, crafting, farming, mining and similar production speeds) and none has a battle passive.</li></ul><p>So when assigning Lumi to work at Home, filter the LumiDex by <b>Genius: Work</b> and read each home passive — that is where its production bonus is written, exactly as in the game data.</p>',
   },
 ]
 
@@ -1718,7 +1729,7 @@ function BuffsTeaser() {
       import('./data/buffs.json').then((m) => {
         if (!live) return
         const byName = new Map()
-        ;(m.default.buffs || [])
+        ;visibleBuffs(m.default.buffs)
           .filter((x) => x.name_en)
           .forEach((x) => {
             const prev = byName.get(x.name_en)
@@ -1878,7 +1889,7 @@ function DexSection({ initialQ = '', initialElement = '' }) {
       <div className="sec-head">
         <h2>LumiDex — All Lumi</h2>
         <p className="sub">
-          The complete collection: all 366 Lumi from Lumi Master 2.0.0 with their real in-game
+          The complete collection: all 364 Lumi from Lumi Master 2.0.0 with their real in-game
           artwork. Filter by element or by rarity quality — White, Green, Blue, Purple, Gold
           and Rainbow — and open any Lumi for its score range, evolution and how to obtain it.
         </p>

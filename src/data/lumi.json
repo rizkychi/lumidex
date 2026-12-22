@@ -1,8 +1,8 @@
 {
  "meta": {
   "game": "Lumi Master",
-  "version": "4.0.0-en",
-  "source": "vibstream res 96 bundle vibstream_assets_all_e50216480e7c20fb511599000235acfa (VIBDatabase 1.0.10039.61997, catalog 2ae738fba6a2ae416d6ab604d83a2081), tables Lumi / ActiveSkill / BattlePassive / HomePassive / LumiTypeCounter / LumiRecommendedTeam / TrainerSkill / MultilingualEN+CN",
+  "version": "4.1.0-en",
+  "source": "vibstream res 96 bundle vibstream_assets_all_e50216480e7c20fb511599000235acfa (VIBDatabase 1.0.10039.61997), tables Lumi / ActiveSkill / BattlePassive / HomePassive / LumiTypeCounter / LumiRecommendedTeam / TrainerSkill / MultilingualEN+CN; skill data (NormalAttack/ActiveSkill/SkillPool1-3) updated to res 100 vibstream 7194c0bb074f395df1f7764789306cf2 (VIBDatabase 1.0.10264.63499) on 2026-12-22",
   "total_lumi": 366,
   "official_teams_lumi": 197,
   "official_teams_total": 591,
@@ -59,7 +59,7 @@
     "quality_icon": "com_goods_s_6"
    }
   ],
-  "enrichment_v2": "Rarity per Lumi: 'qualities' = the LumiQuality values the Lumi can appear as, from LumiRand (244 Lumi can appear as Green/Blue/Purple/Gold/Color, 76 Color-only, the rest partial sets); 'score_min'/'score_max' = the species score range from Lumi.bin (ScoreShow); score bands from LumiRareLevel (0-19 White, 20-59 Green, 60-69 Blue, 70-79 Purple, 80-100 Gold; Color special, no band); 'tag' = LumiTag season/collaboration/act group from Lumi.bin; 'limited_edition' = LimitedEditionNumber 999. WARNING: LumiCatch is a template, not species data — its LumiQuality is 6/Color, catch_rate 50 and tap rates identical for all 361 rows, so they are NOT used as the Lumi's rarity; only catchable (row exists) and battle_level are carried over. Evolution from LumiEvolution (EvoType 0 None, 1 Evo1to1, 2 Evo1toNRand, 3 Evo1toN, 4 GenderEvo; cost items resolved to English names via MultilingualEN Item_<id> keys). Regions from AdventureMap NormalLumi/MapLumiShow/SeasonLumuShow/SeasonPool/SpecialLumi, map names resolved via MultilingualEN MapName_<n> keys. Acquisition is evidence only: wild-catch maps, evolves-from, RareLumiDuration season limits; StarterPack contains items only, no starter Lumi. LumiDrop.bin is excluded: it does not parse to EOF with the decompiled LumiDrop class (extra trailing fields, data revision newer than the rv84 class), so drop-pool regions could not be used. Res 96 Lumi.bin carries two extra ints around VariantID not declared in the decompiled class (before: values 0/2/7; after the extra_after_variant int: 0/1; meanings unknown) — recorded in lumi_scores_res96.json, not used. Fields are empty/null where the tables have no evidence.",
+  "enrichment_v2": "Rarity per Lumi: 'qualities' = the LumiQuality values the Lumi can appear as, from LumiRand (244 Lumi can appear as Green/Blue/Purple/Gold/Color, 76 Color-only, the rest partial sets); 'score_min'/'score_max' = the species score range from Lumi.bin (ScoreShow); score bands from LumiRareLevel (0-19 White, 20-59 Green, 60-69 Blue, 70-79 Purple, 80-100 Gold; Color special, no band); 'tag' = LumiTag season/collaboration/act group from Lumi.bin; 'limited_edition' = LimitedEditionNumber 999. WARNING: LumiCatch is a template, not species data \u2014 its LumiQuality is 6/Color, catch_rate 50 and tap rates identical for all 361 rows, so they are NOT used as the Lumi's rarity; only catchable (row exists) and battle_level are carried over. Evolution from LumiEvolution (EvoType 0 None, 1 Evo1to1, 2 Evo1toNRand, 3 Evo1toN, 4 GenderEvo; cost items resolved to English names via MultilingualEN Item_<id> keys). Regions from AdventureMap NormalLumi/MapLumiShow/SeasonLumuShow/SeasonPool/SpecialLumi, map names resolved via MultilingualEN MapName_<n> keys. Acquisition is evidence only: wild-catch maps, evolves-from, RareLumiDuration season limits; StarterPack contains items only, no starter Lumi. LumiDrop.bin is excluded: it does not parse to EOF with the decompiled LumiDrop class (extra trailing fields, data revision newer than the rv84 class), so drop-pool regions could not be used. Res 96 Lumi.bin carries two extra ints around VariantID not declared in the decompiled class (before: values 0/2/7; after the extra_after_variant int: 0/1; meanings unknown) \u2014 recorded in lumi_scores_res96.json, not used. Fields are empty/null where the tables have no evidence.",
   "acquisition_v3_note": "acquisition_v3 replaces the v2 acquisition model (kept intact as 'acquisition' for comparison). Sources proven from res 96 tables: spin = LumiDrop pool 99 (GachaParameter) and Lucky Cat lottery (LuckyCatDrop); pokedex = PokedexAll / SeasonPokedexData / PokedexConst completion rewards; wild = AdventureMap NormalLumi / SpecialLumi / SeasonPool AND a LumiCatch row (Player._IsLumiInMapActiveSystem); evolution = LumiEvolution; season_limited = RareLumiDuration. LumiCatch alone is NOT wild-catch evidence (template: catch_rate 50 for all 361 rows). Map show lists (MapLumiShow / SeasonLumuShow) are display-only, not catch evidence."
  },
  "elements": [
@@ -3807,7 +3807,7 @@
     "Dragon"
    ],
    "genius": "Battle",
-   "story_en": "Charigon contain scorching, explosive energy within their bodies. Every breath they take awakens the sleeping ley lines. It's not that they dwell in volcanoes—rather, volcanoes exist because of Charigon.",
+   "story_en": "Charigon contain scorching, explosive energy within their bodies. Every breath they take awakens the sleeping ley lines. It's not that they dwell in volcanoes\u2014rather, volcanoes exist because of Charigon.",
    "hp": [
     54,
     86
@@ -7654,7 +7654,7 @@
     "Steel"
    ],
    "genius": "Battle",
-   "story_en": "Lycanite have a pair of terrifying steel claws, but their weapons aren't limited to claws—those gleaming hairs are hard as steel, sharp enough to pierce armor.",
+   "story_en": "Lycanite have a pair of terrifying steel claws, but their weapons aren't limited to claws\u2014those gleaming hairs are hard as steel, sharp enough to pierce armor.",
    "hp": [
     56,
     88
@@ -8051,7 +8051,7 @@
     "Steel"
    ],
    "genius": "Battle",
-   "story_en": "Lycanite have a pair of terrifying steel claws, but their weapons aren't limited to claws—those gleaming hairs are hard as steel, sharp enough to pierce armor.",
+   "story_en": "Lycanite have a pair of terrifying steel claws, but their weapons aren't limited to claws\u2014those gleaming hairs are hard as steel, sharp enough to pierce armor.",
    "hp": [
     56,
     88
@@ -10115,7 +10115,7 @@
     "Earth"
    ],
    "genius": "Work",
-   "story_en": "Shiny things are TaoTao's favorite. They can sniff out coins and are always sitting on the ground, panning away. If you meet one, don't just stand there—treasure is right beneath its feet!",
+   "story_en": "Shiny things are TaoTao's favorite. They can sniff out coins and are always sitting on the ground, panning away. If you meet one, don't just stand there\u2014treasure is right beneath its feet!",
    "hp": [
     46,
     70
@@ -24693,7 +24693,7 @@
     "Fly"
    ],
    "genius": "Work",
-   "story_en": "Have a bamboo-copter on their heads and a family meal set in their mouths. Don't ask if they're tired from flying as all they care about is whether the food is still hot—they hate a late delivery.",
+   "story_en": "Have a bamboo-copter on their heads and a family meal set in their mouths. Don't ask if they're tired from flying as all they care about is whether the food is still hot\u2014they hate a late delivery.",
    "hp": [
     51,
     75
@@ -28989,7 +28989,7 @@
     "Water"
    ],
    "genius": "Battle",
-   "story_en": "Jellibae are natural bubble machines, releasing countless bubbles with every word—not for show, but for surviving outside water.",
+   "story_en": "Jellibae are natural bubble machines, releasing countless bubbles with every word\u2014not for show, but for surviving outside water.",
    "hp": [
     66,
     98
@@ -32424,7 +32424,7 @@
     "Ice"
    ],
    "genius": "Battle",
-   "story_en": "Every Crystalym has its own ice sculpture den—its proudest creation.",
+   "story_en": "Every Crystalym has its own ice sculpture den\u2014its proudest creation.",
    "hp": [
     53,
     85
@@ -33156,7 +33156,7 @@
     "Lighting"
    ],
    "genius": "Battle",
-   "story_en": "Explorers traveling with Buzzlym must stay sharp—charging is all fun and games until overload occurs.",
+   "story_en": "Explorers traveling with Buzzlym must stay sharp\u2014charging is all fun and games until overload occurs.",
    "hp": [
     53,
     85
@@ -39354,7 +39354,7 @@
     "Water"
    ],
    "genius": "Battle",
-   "story_en": "Shrielet always hold their heads high, trying to look dignified, but their round bodies make their presence adorable instead of imposing. Don't point that out though—it'll upset them!",
+   "story_en": "Shrielet always hold their heads high, trying to look dignified, but their round bodies make their presence adorable instead of imposing. Don't point that out though\u2014it'll upset them!",
    "hp": [
     58,
     90
@@ -39728,7 +39728,7 @@
     "Dark"
    ],
    "genius": "Battle",
-   "story_en": "Mustinja leave their pack at a young age to survive alone. Don't be fooled by their cute appearance—they're natural-born fighters.",
+   "story_en": "Mustinja leave their pack at a young age to survive alone. Don't be fooled by their cute appearance\u2014they're natural-born fighters.",
    "hp": [
     52,
     84
@@ -40160,7 +40160,7 @@
     "Dark"
    ],
    "genius": "Battle",
-   "story_en": "Muskyx are solitary by nature. They need no extra emotions—only battle. To complete their missions, they'll use any means necessary. Unlike their ever-changing ninja techniques, their eyes remain watchful at all times.",
+   "story_en": "Muskyx are solitary by nature. They need no extra emotions\u2014only battle. To complete their missions, they'll use any means necessary. Unlike their ever-changing ninja techniques, their eyes remain watchful at all times.",
    "hp": [
     60,
     92
@@ -40870,7 +40870,7 @@
     "Fire"
    ],
    "genius": "Work",
-   "story_en": "Walking sideways, Volcrab don't know what lies ahead, but that doesn't matter—as long as the lava on their backs is intimidating enough, they don't need to worry about bumping into others.",
+   "story_en": "Walking sideways, Volcrab don't know what lies ahead, but that doesn't matter\u2014as long as the lava on their backs is intimidating enough, they don't need to worry about bumping into others.",
    "hp": [
     41,
     65
@@ -45433,7 +45433,7 @@
     "Fly"
    ],
    "genius": "Battle",
-   "story_en": "Meteofly's wings are no longer clouds but brilliant meteors streaking across the night sky. If you're lucky enough to stumble into them, make a wish immediately—they can make good wishes come true.",
+   "story_en": "Meteofly's wings are no longer clouds but brilliant meteors streaking across the night sky. If you're lucky enough to stumble into them, make a wish immediately\u2014they can make good wishes come true.",
    "hp": [
     58,
     90
@@ -45768,7 +45768,7 @@
     "Fly"
    ],
    "genius": "Battle",
-   "story_en": "Meteofly's wings are no longer clouds but brilliant meteors streaking across the night sky. If you're lucky enough to stumble into them, make a wish immediately—they can make good wishes come true.",
+   "story_en": "Meteofly's wings are no longer clouds but brilliant meteors streaking across the night sky. If you're lucky enough to stumble into them, make a wish immediately\u2014they can make good wishes come true.",
    "hp": [
     58,
     90
@@ -46087,7 +46087,7 @@
     "Ice"
    ],
    "genius": "Battle",
-   "story_en": "Cryspaw have extremely low body temperatures, with tiny frost forming between their fur. Crushed ice is their favorite toy—not only do they cool down, but it also makes satisfying crunching sounds when bitten.",
+   "story_en": "Cryspaw have extremely low body temperatures, with tiny frost forming between their fur. Crushed ice is their favorite toy\u2014not only do they cool down, but it also makes satisfying crunching sounds when bitten.",
    "hp": [
     50,
     82
@@ -48303,7 +48303,7 @@
     "Fairy"
    ],
    "genius": "Battle",
-   "story_en": "Sunymph have the magical ability to block rain—even when it's pouring, they can maintain a patch of clear sky above their owner's yard.",
+   "story_en": "Sunymph have the magical ability to block rain\u2014even when it's pouring, they can maintain a patch of clear sky above their owner's yard.",
    "hp": [
     63,
     95
@@ -53315,7 +53315,7 @@
     "Steel"
    ],
    "genius": "Battle",
-   "story_en": "Ottersteel are naturally timid and always hide inside their armor. But when in danger, they drag their heavy armor to the front of the team—even while trembling inside.",
+   "story_en": "Ottersteel are naturally timid and always hide inside their armor. But when in danger, they drag their heavy armor to the front of the team\u2014even while trembling inside.",
    "hp": [
     55,
     87
@@ -55208,7 +55208,7 @@
     "Psychic"
    ],
    "genius": "Battle",
-   "story_en": "Dreamee are always asleep. They wander around following the rhythm of their dreams, and even when they occasionally wake up to find themselves lost, they don't panic—when in doubt, just sleep it off. Who knows where they'll wake up next time?",
+   "story_en": "Dreamee are always asleep. They wander around following the rhythm of their dreams, and even when they occasionally wake up to find themselves lost, they don't panic\u2014when in doubt, just sleep it off. Who knows where they'll wake up next time?",
    "hp": [
     63,
     95
@@ -56483,7 +56483,7 @@
     "Ice"
    ],
    "genius": "Work",
-   "story_en": "Lazferret are born with a unique \"stress reliever\"—stroking the fish on their tails makes them feel relaxed and comfortable, leading them to develop a habit of touching the fish whenever they get the chance.",
+   "story_en": "Lazferret are born with a unique \"stress reliever\"\u2014stroking the fish on their tails makes them feel relaxed and comfortable, leading them to develop a habit of touching the fish whenever they get the chance.",
    "hp": [
     51,
     75
@@ -58634,7 +58634,7 @@
    "active_skill": {
     "id": 11850102,
     "name_en": "Crowstorm",
-    "des_en": "Attacks the enemy. If its HP percentage is below 2.5% × Laceration stacks, deals extra DMG equal to 100% of its Max HP. If this skill defeats it, itself restores 2 SP.",
+    "des_en": "Attacks the enemy. If its HP percentage is below 2.5% \u00d7 Laceration stacks, deals extra DMG equal to 100% of its Max HP. If this skill defeats it, itself restores 2 SP.",
     "power": [
      20
     ],
@@ -61350,7 +61350,7 @@
     "Grass"
    ],
    "genius": "Work",
-   "story_en": "Cool-headed, Garwing take everything in stride—no one seems to have ever seen one lose its cool. Rumor says that if you manage to anger a Garwing, it will blast you with such a pungent, spicy stench that you can't even keep your eyes open!",
+   "story_en": "Cool-headed, Garwing take everything in stride\u2014no one seems to have ever seen one lose its cool. Rumor says that if you manage to anger a Garwing, it will blast you with such a pungent, spicy stench that you can't even keep your eyes open!",
    "hp": [
     46,
     70
@@ -61596,7 +61596,7 @@
     "Grass"
    ],
    "genius": "Work",
-   "story_en": "Cool-headed, Garwing take everything in stride—no one seems to have ever seen one lose its cool. Rumor says that if you manage to anger a Garwing, it will blast you with such a pungent, spicy stench that you can't even keep your eyes open!",
+   "story_en": "Cool-headed, Garwing take everything in stride\u2014no one seems to have ever seen one lose its cool. Rumor says that if you manage to anger a Garwing, it will blast you with such a pungent, spicy stench that you can't even keep your eyes open!",
    "hp": [
     46,
     70
@@ -63514,7 +63514,7 @@
     "Steel"
    ],
    "genius": "Battle",
-   "story_en": "No one can refuse a latte—that's Latteccino's best disguise.",
+   "story_en": "No one can refuse a latte\u2014that's Latteccino's best disguise.",
    "hp": [
     48,
     80
@@ -69019,7 +69019,7 @@
     "Fire"
    ],
    "genius": "Work",
-   "story_en": "Hotdog love to run. Their four little legs blur with speed, and as they run, their bodies steam with greasy heat—like they just came out of the pan.",
+   "story_en": "Hotdog love to run. Their four little legs blur with speed, and as they run, their bodies steam with greasy heat\u2014like they just came out of the pan.",
    "hp": [
     56,
     80
@@ -70082,7 +70082,7 @@
     "Steel"
    ],
    "genius": "Work",
-   "story_en": "Ironhorn always charge recklessly, taking advantage of the thick iron plate on their head. They are the epitome of stubbornness—once they've made up their mind, it's final. Watch out, or you'll get sent flying!",
+   "story_en": "Ironhorn always charge recklessly, taking advantage of the thick iron plate on their head. They are the epitome of stubbornness\u2014once they've made up their mind, it's final. Watch out, or you'll get sent flying!",
    "hp": [
     46,
     70
@@ -70322,7 +70322,7 @@
     "Steel"
    ],
    "genius": "Work",
-   "story_en": "Ironhorn always charge recklessly, taking advantage of the thick iron plate on their head. They are the epitome of stubbornness—once they've made up their mind, it's final. Watch out, or you'll get sent flying!",
+   "story_en": "Ironhorn always charge recklessly, taking advantage of the thick iron plate on their head. They are the epitome of stubbornness\u2014once they've made up their mind, it's final. Watch out, or you'll get sent flying!",
    "hp": [
     46,
     70
@@ -70537,7 +70537,7 @@
     "Water"
    ],
    "genius": "Battle",
-   "story_en": "Clobberprawn are very territorial and always ready to beat up intruders. They punch incredibly fast—enemies are often knocked out before they even realize what hit them.",
+   "story_en": "Clobberprawn are very territorial and always ready to beat up intruders. They punch incredibly fast\u2014enemies are often knocked out before they even realize what hit them.",
    "hp": [
     48,
     80
@@ -72120,7 +72120,7 @@
     "Fly"
    ],
    "genius": "Battle",
-   "story_en": "Inkspire carry a notebook everywhere, recording new knowledge at all times—though only they can understand their own doodles. Legend says troubled people who get pecked on the head by them will suddenly gain wonderful inspiration.",
+   "story_en": "Inkspire carry a notebook everywhere, recording new knowledge at all times\u2014though only they can understand their own doodles. Legend says troubled people who get pecked on the head by them will suddenly gain wonderful inspiration.",
    "hp": [
     63,
     95
@@ -75460,7 +75460,7 @@
     "Psychic"
    ],
    "genius": "Battle",
-   "story_en": "Wizpiggy love gathering together to study magic, though most of their spells don't work out as planned—sometimes they just change the color of their clothes, other times a puff of colorful smoke shoots from their wand tip. But that doesn't matter. As long as Wizpiggy continue to believe in magic, they will one day be able to wield it.",
+   "story_en": "Wizpiggy love gathering together to study magic, though most of their spells don't work out as planned\u2014sometimes they just change the color of their clothes, other times a puff of colorful smoke shoots from their wand tip. But that doesn't matter. As long as Wizpiggy continue to believe in magic, they will one day be able to wield it.",
    "hp": [
     63,
     95
@@ -75808,7 +75808,7 @@
     "Psychic"
    ],
    "genius": "Battle",
-   "story_en": "Wizpiggy love gathering together to study magic, though most of their spells don't work out as planned—sometimes they just change the color of their clothes, other times a puff of colorful smoke shoots from their wand tip. But that doesn't matter. As long as Wizpiggy continue to believe in magic, they will one day be able to wield it.",
+   "story_en": "Wizpiggy love gathering together to study magic, though most of their spells don't work out as planned\u2014sometimes they just change the color of their clothes, other times a puff of colorful smoke shoots from their wand tip. But that doesn't matter. As long as Wizpiggy continue to believe in magic, they will one day be able to wield it.",
    "hp": [
     63,
     95
@@ -77420,7 +77420,7 @@
     "Lighting"
    ],
    "genius": "Work",
-   "story_en": "Stormhog's bodies are usually light gray, but they curl into black balls when angry or frightened, wrapping themselves in electric sparks for protection. Be careful—they accidentally discharge electricity when they sneeze too.",
+   "story_en": "Stormhog's bodies are usually light gray, but they curl into black balls when angry or frightened, wrapping themselves in electric sparks for protection. Be careful\u2014they accidentally discharge electricity when they sneeze too.",
    "hp": [
     21,
     45
@@ -81090,7 +81090,7 @@
    },
    "active_skill": {
     "id": 13000102,
-    "name_en": "Ha—Ha—",
+    "name_en": "Ha\u2014Ha\u2014",
     "des_en": "Attacks the enemy.",
     "power": [
      90
@@ -84489,7 +84489,7 @@
     "Fight"
    ],
    "genius": "Battle",
-   "story_en": "Sagittot are always off on adventures, wooden bow in hand, honing their archery day after day. They share one grand dream—to one day shoot down the sun, the moon, and the stars.",
+   "story_en": "Sagittot are always off on adventures, wooden bow in hand, honing their archery day after day. They share one grand dream\u2014to one day shoot down the sun, the moon, and the stars.",
    "hp": [
     54,
     86
@@ -89430,7 +89430,7 @@
     "name_en": "Water Cannon",
     "des_en": "Every 1 Basic Attack(s) increase this skill's damage by 10%, up to 300%. Resets upon leaving.",
     "power": [
-     70
+     80
     ],
     "cost": [
      1,
@@ -89650,7 +89650,7 @@
     "name_en": "Water Cannon - Variant",
     "des_en": "Every 1 Basic Attack(s) increase this skill's damage by 12%, up to 360%. Resets upon leaving.",
     "power": [
-     70
+     80
     ],
     "cost": [
      1,
@@ -91662,7 +91662,7 @@
    "active_skill": {
     "id": 13960102,
     "name_en": "Sock Swing",
-    "des_en": "Attacks the enemy, then gains a random amount of Flickergy, with a 60% chance to gain 15, a 30% chance to gain 20, and a 10% chance to gain 45.",
+    "des_en": "Attacks the enemy, increasing [Battle_Target_SelfOnGround]'s Attack and Defense Levels by 1 each.",
     "power": [
      20
     ],
@@ -91674,33 +91674,46 @@
    },
    "skill_pool1": [
     {
-     "id": 3005,
-     "name_en": "Absorb Fire",
-     "des_en": "Removes all Burn stacks from itself and the enemy, each stack healing itself for 5% of Max HP. Then, removes Leeched from itself.",
+     "id": 14001,
+     "name_en": "Rainbow Missile",
+     "des_en": "Launches a Rainbow Missile at the enemy. When itself is Enhanced, launches 2 missiles and they will be shared among enemy Lumi on the field if there are multiple.",
      "power": [
-      0
+      50
      ],
      "cost": [
       1,
       40
      ],
-     "icon": "Fire_05"
+     "icon": "Fairy_01"
     },
     {
-     "id": 11003,
-     "name_en": "Toxic Spread",
-     "des_en": "Attacks the enemy, spreading its Poisoned debuff to target enemy's other Lumi at half the stack count.",
+     "id": 14006,
+     "name_en": "Magic Trick",
+     "des_en": "Swaps Flicker skill effects and uses with the enemy.",
      "power": [
-      30
+      10
      ],
      "cost": [
       1,
-      30
+      40
      ],
-     "icon": "Dark_03"
+     "icon": "Fairy_05"
     }
    ],
    "skill_pool2": [
+    {
+     "id": 14002,
+     "name_en": "Starry Dream",
+     "des_en": "Changes the field to Star Field, attacks [Battle_Target_EnemyOnGround], and gains 10 extra Flickergy.",
+     "power": [
+      40
+     ],
+     "cost": [
+      1,
+      50
+     ],
+     "icon": "Fairy_06"
+    },
     {
      "id": 3003,
      "name_en": "Scorch",
@@ -91713,39 +91726,26 @@
       40
      ],
      "icon": "Fire_03"
-    },
+    }
+   ],
+   "skill_pool3": [
     {
-     "id": 11002,
-     "name_en": "Poison",
-     "des_en": "Attacks the enemy, applying 2 stack(s) of Poisoned.",
+     "id": 1003,
+     "name_en": "Baton Pass",
+     "des_en": "Attacks the enemy, then leaves. Transfers itself's Attack and Defense Levels to the switched-in Lumi.",
      "power": [
-      20
+      30
      ],
      "cost": [
       1,
       40
      ],
-     "icon": "Dark_02"
-    }
-   ],
-   "skill_pool3": [
-    {
-     "id": 11007,
-     "name_en": "Poison Swamp",
-     "des_en": "Places a Poison trap at the enemy's position. The target enemy's Lumi gain 1 stack(s) of Poisoned upon entry.",
-     "power": [
-      0
-     ],
-     "cost": [
-      1,
-      30
-     ],
-     "icon": "Dark_06"
+     "icon": "Netral_03"
     },
     {
-     "id": 1001,
-     "name_en": "Fortify",
-     "des_en": "Increases itself's Attack Level by 1 and Defense Level by 1.",
+     "id": 1007,
+     "name_en": "Broomwind",
+     "des_en": "Removes all traps from the field.",
      "power": [
       0
      ],
@@ -91753,7 +91753,7 @@
       1,
       30
      ],
-     "icon": "Netral_01"
+     "icon": "Netral_07"
     }
    ],
    "battle_passive": {
@@ -91893,9 +91893,9 @@
    "active_skill": {
     "id": 13970102,
     "name_en": "Icing Command",
-    "des_en": "Reduces the enemy's Attack Level by 2 and Defense Level by 1, then further lowers one of them by {2} randomly, and attacks the enemy.",
+    "des_en": "Reduces the enemy's Attack Level by 2 and Defense Level by 1, then attacks the enemy and itself turns defeated.",
     "power": [
-     20
+     60
     ],
     "cost": [
      1,
@@ -91905,86 +91905,86 @@
    },
    "skill_pool1": [
     {
-     "id": 3005,
-     "name_en": "Absorb Fire",
-     "des_en": "Removes all Burn stacks from itself and the enemy, each stack healing itself for 5% of Max HP. Then, removes Leeched from itself.",
+     "id": 1005,
+     "name_en": "Earth Spike",
+     "des_en": "Places a trap at the enemy's position. The target enemy's Lumi take DMG equal to 10% of their Max HP upon entry.",
      "power": [
       0
      ],
      "cost": [
       1,
-      40
+      30
      ],
-     "icon": "Fire_05"
+     "icon": "Netral_05"
     },
     {
-     "id": 11003,
-     "name_en": "Toxic Spread",
-     "des_en": "Attacks the enemy, spreading its Poisoned debuff to target enemy's other Lumi at half the stack count.",
+     "id": 1002,
+     "name_en": "Double-Edge",
+     "des_en": "Charges into the enemy, itself loses HP equal to 20% of the damage dealt.",
      "power": [
-      30
+      100
      ],
      "cost": [
       1,
-      30
+      50
      ],
-     "icon": "Dark_03"
+     "icon": "Netral_02"
     }
    ],
    "skill_pool2": [
     {
-     "id": 3003,
-     "name_en": "Scorch",
-     "des_en": "Attacks the enemy, applying 2 stack(s) of Burn to it and 1 stack(s) of Burn to itself.",
+     "id": 1007,
+     "name_en": "Broomwind",
+     "des_en": "Removes all traps from the field.",
      "power": [
-      40
+      0
      ],
      "cost": [
       1,
-      40
+      30
      ],
-     "icon": "Fire_03"
+     "icon": "Netral_07"
     },
     {
-     "id": 11002,
-     "name_en": "Poison",
-     "des_en": "Attacks the enemy, applying 2 stack(s) of Poisoned.",
+     "id": 6003,
+     "name_en": "Earth Retreat",
+     "des_en": "Attacks the enemy and leaves, increasing the next Lumi's Defense Level by 1.",
      "power": [
-      20
+      30
      ],
      "cost": [
       1,
       40
      ],
-     "icon": "Dark_02"
+     "icon": "Earth_03"
     }
    ],
    "skill_pool3": [
     {
-     "id": 11007,
-     "name_en": "Poison Swamp",
-     "des_en": "Places a Poison trap at the enemy's position. The target enemy's Lumi gain 1 stack(s) of Poisoned upon entry.",
+     "id": 10006,
+     "name_en": "Sacrifice",
+     "des_en": "itself turns defeated after use, fully healing your other Lumi and removing their debuffs.",
      "power": [
       0
      ],
      "cost": [
       1,
-      30
+      100
      ],
-     "icon": "Dark_06"
+     "icon": "Bright_06"
     },
     {
-     "id": 1001,
-     "name_en": "Fortify",
-     "des_en": "Increases itself's Attack Level by 1 and Defense Level by 1.",
+     "id": 1006,
+     "name_en": "Vengeance",
+     "des_en": "Attacks the enemy. Attacks 1 extra time for each allied Lumi (field + bench) defeated, up to 6 times.",
      "power": [
-      0
+      40
      ],
      "cost": [
       1,
-      30
+      40
      ],
-     "icon": "Netral_01"
+     "icon": "Netral_06"
     }
    ],
    "battle_passive": {
@@ -92109,11 +92109,11 @@
     ]
    },
    "active_skill": {
-    "id": 13970102,
-    "name_en": "Icing Command",
-    "des_en": "Reduces the enemy's Attack Level by 2 and Defense Level by 1, then further lowers one of them by {2} randomly, and attacks the enemy.",
+    "id": 13970402,
+    "name_en": "Icing Command - Variant",
+    "des_en": "Reduces the enemy's Attack Level by 1 and Defense Level by 2, then attacks the enemy and itself turns defeated.",
     "power": [
-     20
+     60
     ],
     "cost": [
      1,
@@ -92123,86 +92123,86 @@
    },
    "skill_pool1": [
     {
-     "id": 3005,
-     "name_en": "Absorb Fire",
-     "des_en": "Removes all Burn stacks from itself and the enemy, each stack healing itself for 5% of Max HP. Then, removes Leeched from itself.",
+     "id": 1005,
+     "name_en": "Earth Spike",
+     "des_en": "Places a trap at the enemy's position. The target enemy's Lumi take DMG equal to 10% of their Max HP upon entry.",
      "power": [
       0
      ],
      "cost": [
       1,
-      40
+      30
      ],
-     "icon": "Fire_05"
+     "icon": "Netral_05"
     },
     {
-     "id": 11003,
-     "name_en": "Toxic Spread",
-     "des_en": "Attacks the enemy, spreading its Poisoned debuff to target enemy's other Lumi at half the stack count.",
+     "id": 1002,
+     "name_en": "Double-Edge",
+     "des_en": "Charges into the enemy, itself loses HP equal to 20% of the damage dealt.",
      "power": [
-      30
+      100
      ],
      "cost": [
       1,
-      30
+      50
      ],
-     "icon": "Dark_03"
+     "icon": "Netral_02"
     }
    ],
    "skill_pool2": [
     {
-     "id": 3003,
-     "name_en": "Scorch",
-     "des_en": "Attacks the enemy, applying 2 stack(s) of Burn to it and 1 stack(s) of Burn to itself.",
+     "id": 1007,
+     "name_en": "Broomwind",
+     "des_en": "Removes all traps from the field.",
      "power": [
-      40
+      0
      ],
      "cost": [
       1,
-      40
+      30
      ],
-     "icon": "Fire_03"
+     "icon": "Netral_07"
     },
     {
-     "id": 11002,
-     "name_en": "Poison",
-     "des_en": "Attacks the enemy, applying 2 stack(s) of Poisoned.",
+     "id": 6003,
+     "name_en": "Earth Retreat",
+     "des_en": "Attacks the enemy and leaves, increasing the next Lumi's Defense Level by 1.",
      "power": [
-      20
+      30
      ],
      "cost": [
       1,
       40
      ],
-     "icon": "Dark_02"
+     "icon": "Earth_03"
     }
    ],
    "skill_pool3": [
     {
-     "id": 11007,
-     "name_en": "Poison Swamp",
-     "des_en": "Places a Poison trap at the enemy's position. The target enemy's Lumi gain 1 stack(s) of Poisoned upon entry.",
+     "id": 10006,
+     "name_en": "Sacrifice",
+     "des_en": "itself turns defeated after use, fully healing your other Lumi and removing their debuffs.",
      "power": [
       0
      ],
      "cost": [
       1,
-      30
+      100
      ],
-     "icon": "Dark_06"
+     "icon": "Bright_06"
     },
     {
-     "id": 1001,
-     "name_en": "Fortify",
-     "des_en": "Increases itself's Attack Level by 1 and Defense Level by 1.",
+     "id": 1006,
+     "name_en": "Vengeance",
+     "des_en": "Attacks the enemy. Attacks 1 extra time for each allied Lumi (field + bench) defeated, up to 6 times.",
      "power": [
-      0
+      40
      ],
      "cost": [
       1,
-      30
+      40
      ],
-     "icon": "Netral_01"
+     "icon": "Netral_06"
     }
    ],
    "battle_passive": {
@@ -92540,7 +92540,7 @@
    },
    "active_skill": {
     "id": 13990102,
-    "name_en": "",
+    "name_en": "Chime Cyclone",
     "des_en": "Stirs up a whirlwind to attack the enemy.",
     "power": [
      60
@@ -93317,14 +93317,14 @@
    "active_skill": {
     "id": 14020102,
     "name_en": "Sleigh Bell Echo",
-    "des_en": "Attacks the enemy, dealing 2 hit(s) of DMG, with an extra 1 hit(s) during Snow. Each stack of Bud on itself increases Power by 10. Each stack of Thriving restores 3% of itself's Max HP.",
+    "des_en": "Attacks the enemy, dealing 2 hit(s) of DMG, with an extra 1 hit(s) during Snow. Each stack of Bud on itself increases Power by 5. Each stack of Thriving restores 3% of itself's Max HP.",
     "power": [
      25,
      25
     ],
     "cost": [
      1,
-     40
+     50
     ],
     "icon": "Grass_140201"
    },
@@ -93547,14 +93547,14 @@
    "active_skill": {
     "id": 14020402,
     "name_en": "Sleigh Bell Echo - Variant",
-    "des_en": "Attacks the enemy, dealing 2 hit(s) of DMG, with an extra 1 hit(s) during Snow. Each stack of Bud - Variant on itself increases Power by 10. Each stack of Thriving - Variant restores 3% of itself's Max HP.",
+    "des_en": "Attacks the enemy, dealing 2 hit(s) of DMG, with an extra 1 hit(s) during Snow. Each stack of Bud - Variant on itself increases Power by 5. Each stack of Thriving - Variant restores 2% of itself's Max HP.",
     "power": [
      25,
      25
     ],
     "cost": [
      1,
-     40
+     50
     ],
     "icon": "Grass_140204"
    },
@@ -94250,9 +94250,9 @@
    "active_skill": {
     "id": 14210102,
     "name_en": "Gingerbread Charge",
-    "des_en": "Randomly reduces the enemy's Attack or Defense Level by 1, then attacks the enemy.",
+    "des_en": "Randomly reduces the enemy's Attack or Defense Level by 1, then attacks the enemy and itself turns defeated.",
     "power": [
-     10
+     30
     ],
     "cost": [
      1,
@@ -94262,86 +94262,86 @@
    },
    "skill_pool1": [
     {
-     "id": 7001,
-     "name_en": "Wind Bullet",
-     "des_en": "Unleashes a wind bullet at the enemy, removing 1 stack(s) of Wet and 1 stack(s) of Swift from the target.",
+     "id": 1005,
+     "name_en": "Earth Spike",
+     "des_en": "Places a trap at the enemy's position. The target enemy's Lumi take DMG equal to 10% of their Max HP upon entry.",
      "power": [
-      55
+      0
      ],
      "cost": [
       1,
-      40
+      30
      ],
-     "icon": "Fly_01"
+     "icon": "Netral_05"
     },
     {
-     "id": 7005,
-     "name_en": "Cleansing Wind",
-     "des_en": "Unleashes cleansing wind to reset the Attack and Defense Levels of all Lumi on the field.",
+     "id": 1002,
+     "name_en": "Double-Edge",
+     "des_en": "Charges into the enemy, itself loses HP equal to 20% of the damage dealt.",
      "power": [
-      30
+      100
      ],
      "cost": [
       1,
-      30
+      50
      ],
-     "icon": "Fly_05"
+     "icon": "Netral_02"
     }
    ],
    "skill_pool2": [
     {
-     "id": 7002,
-     "name_en": "Primed",
-     "des_en": "Attacks the enemy. Guaranteed to CRIT when used as the first skill after entry.",
+     "id": 1007,
+     "name_en": "Broomwind",
+     "des_en": "Removes all traps from the field.",
      "power": [
-      75
+      0
      ],
      "cost": [
       1,
-      50
+      30
      ],
-     "icon": "Fly_02"
+     "icon": "Netral_07"
     },
     {
-     "id": 7003,
-     "name_en": "Round Trip",
-     "des_en": "Attacks the enemy and leaves.",
+     "id": 6003,
+     "name_en": "Earth Retreat",
+     "des_en": "Attacks the enemy and leaves, increasing the next Lumi's Defense Level by 1.",
      "power": [
       30
      ],
      "cost": [
       1,
-      30
+      40
      ],
-     "icon": "Fly_03"
+     "icon": "Earth_03"
     }
    ],
    "skill_pool3": [
     {
-     "id": 7004,
-     "name_en": "Storm Strike",
-     "des_en": "Changes weather to Storm, attacks [Battle_Target_EnemyOnGround], and resets Lumi switch cooldown.",
+     "id": 10006,
+     "name_en": "Sacrifice",
+     "des_en": "itself turns defeated after use, fully healing your other Lumi and removing their debuffs.",
+     "power": [
+      0
+     ],
+     "cost": [
+      1,
+      100
+     ],
+     "icon": "Bright_06"
+    },
+    {
+     "id": 1006,
+     "name_en": "Vengeance",
+     "des_en": "Attacks the enemy. Attacks 1 extra time for each allied Lumi (field + bench) defeated, up to 6 times.",
      "power": [
       40
      ],
      "cost": [
       1,
-      50
+      40
      ],
-     "icon": "Fly_04"
-    },
-    {
-     "id": 7006,
-     "name_en": "Tornado",
-     "des_en": "Unleashes a tornado at [Battle_Target_EnemyOnGround], removing all buffs and stat upgrades from the target.",
-     "power": [
-      120
-     ],
-     "cost": [
-      1,
-      70
-     ],
-     "icon": "Fly_06"
+     "icon": "Netral_06"
     }
    ],
    "battle_passive": {
@@ -94500,9 +94500,9 @@
    "active_skill": {
     "id": 14210102,
     "name_en": "Gingerbread Charge",
-    "des_en": "Randomly reduces the enemy's Attack or Defense Level by 1, then attacks the enemy.",
+    "des_en": "Randomly reduces the enemy's Attack or Defense Level by 1, then attacks the enemy and itself turns defeated.",
     "power": [
-     10
+     30
     ],
     "cost": [
      1,
@@ -94512,86 +94512,86 @@
    },
    "skill_pool1": [
     {
-     "id": 7001,
-     "name_en": "Wind Bullet",
-     "des_en": "Unleashes a wind bullet at the enemy, removing 1 stack(s) of Wet and 1 stack(s) of Swift from the target.",
+     "id": 1005,
+     "name_en": "Earth Spike",
+     "des_en": "Places a trap at the enemy's position. The target enemy's Lumi take DMG equal to 10% of their Max HP upon entry.",
      "power": [
-      55
+      0
      ],
      "cost": [
       1,
-      40
+      30
      ],
-     "icon": "Fly_01"
+     "icon": "Netral_05"
     },
     {
-     "id": 7005,
-     "name_en": "Cleansing Wind",
-     "des_en": "Unleashes cleansing wind to reset the Attack and Defense Levels of all Lumi on the field.",
+     "id": 1002,
+     "name_en": "Double-Edge",
+     "des_en": "Charges into the enemy, itself loses HP equal to 20% of the damage dealt.",
      "power": [
-      30
+      100
      ],
      "cost": [
       1,
-      30
+      50
      ],
-     "icon": "Fly_05"
+     "icon": "Netral_02"
     }
    ],
    "skill_pool2": [
     {
-     "id": 7002,
-     "name_en": "Primed",
-     "des_en": "Attacks the enemy. Guaranteed to CRIT when used as the first skill after entry.",
+     "id": 1007,
+     "name_en": "Broomwind",
+     "des_en": "Removes all traps from the field.",
      "power": [
-      75
+      0
      ],
      "cost": [
       1,
-      50
+      30
      ],
-     "icon": "Fly_02"
+     "icon": "Netral_07"
     },
     {
-     "id": 7003,
-     "name_en": "Round Trip",
-     "des_en": "Attacks the enemy and leaves.",
+     "id": 6003,
+     "name_en": "Earth Retreat",
+     "des_en": "Attacks the enemy and leaves, increasing the next Lumi's Defense Level by 1.",
      "power": [
       30
      ],
      "cost": [
       1,
-      30
+      40
      ],
-     "icon": "Fly_03"
+     "icon": "Earth_03"
     }
    ],
    "skill_pool3": [
     {
-     "id": 7004,
-     "name_en": "Storm Strike",
-     "des_en": "Changes weather to Storm, attacks [Battle_Target_EnemyOnGround], and resets Lumi switch cooldown.",
+     "id": 10006,
+     "name_en": "Sacrifice",
+     "des_en": "itself turns defeated after use, fully healing your other Lumi and removing their debuffs.",
+     "power": [
+      0
+     ],
+     "cost": [
+      1,
+      100
+     ],
+     "icon": "Bright_06"
+    },
+    {
+     "id": 1006,
+     "name_en": "Vengeance",
+     "des_en": "Attacks the enemy. Attacks 1 extra time for each allied Lumi (field + bench) defeated, up to 6 times.",
      "power": [
       40
      ],
      "cost": [
       1,
-      50
+      40
      ],
-     "icon": "Fly_04"
-    },
-    {
-     "id": 7006,
-     "name_en": "Tornado",
-     "des_en": "Unleashes a tornado at [Battle_Target_EnemyOnGround], removing all buffs and stat upgrades from the target.",
-     "power": [
-      120
-     ],
-     "cost": [
-      1,
-      70
-     ],
-     "icon": "Fly_06"
+     "icon": "Netral_06"
     }
    ],
    "battle_passive": {
@@ -94693,9 +94693,9 @@
    "active_skill": {
     "id": 14220102,
     "name_en": "Sweet Smash",
-    "des_en": "Reduces the enemy's Attack Level by 1 and Defense Level by 1, then attacks the enemy.",
+    "des_en": "Reduces the enemy's Attack Level by 1 and Defense Level by 1, then attacks the enemy and itself turns defeated.",
     "power": [
-     15
+     45
     ],
     "cost": [
      1,
@@ -94705,86 +94705,86 @@
    },
    "skill_pool1": [
     {
-     "id": 7001,
-     "name_en": "Wind Bullet",
-     "des_en": "Unleashes a wind bullet at the enemy, removing 1 stack(s) of Wet and 1 stack(s) of Swift from the target.",
+     "id": 1005,
+     "name_en": "Earth Spike",
+     "des_en": "Places a trap at the enemy's position. The target enemy's Lumi take DMG equal to 10% of their Max HP upon entry.",
      "power": [
-      55
+      0
      ],
      "cost": [
       1,
-      40
+      30
      ],
-     "icon": "Fly_01"
+     "icon": "Netral_05"
     },
     {
-     "id": 7005,
-     "name_en": "Cleansing Wind",
-     "des_en": "Unleashes cleansing wind to reset the Attack and Defense Levels of all Lumi on the field.",
+     "id": 1002,
+     "name_en": "Double-Edge",
+     "des_en": "Charges into the enemy, itself loses HP equal to 20% of the damage dealt.",
      "power": [
-      30
+      100
      ],
      "cost": [
       1,
-      30
+      50
      ],
-     "icon": "Fly_05"
+     "icon": "Netral_02"
     }
    ],
    "skill_pool2": [
     {
-     "id": 7002,
-     "name_en": "Primed",
-     "des_en": "Attacks the enemy. Guaranteed to CRIT when used as the first skill after entry.",
+     "id": 1007,
+     "name_en": "Broomwind",
+     "des_en": "Removes all traps from the field.",
      "power": [
-      75
+      0
      ],
      "cost": [
       1,
-      50
+      30
      ],
-     "icon": "Fly_02"
+     "icon": "Netral_07"
     },
     {
-     "id": 7003,
-     "name_en": "Round Trip",
-     "des_en": "Attacks the enemy and leaves.",
+     "id": 6003,
+     "name_en": "Earth Retreat",
+     "des_en": "Attacks the enemy and leaves, increasing the next Lumi's Defense Level by 1.",
      "power": [
       30
      ],
      "cost": [
       1,
-      30
+      40
      ],
-     "icon": "Fly_03"
+     "icon": "Earth_03"
     }
    ],
    "skill_pool3": [
     {
-     "id": 7004,
-     "name_en": "Storm Strike",
-     "des_en": "Changes weather to Storm, attacks [Battle_Target_EnemyOnGround], and resets Lumi switch cooldown.",
+     "id": 10006,
+     "name_en": "Sacrifice",
+     "des_en": "itself turns defeated after use, fully healing your other Lumi and removing their debuffs.",
+     "power": [
+      0
+     ],
+     "cost": [
+      1,
+      100
+     ],
+     "icon": "Bright_06"
+    },
+    {
+     "id": 1006,
+     "name_en": "Vengeance",
+     "des_en": "Attacks the enemy. Attacks 1 extra time for each allied Lumi (field + bench) defeated, up to 6 times.",
      "power": [
       40
      ],
      "cost": [
       1,
-      50
+      40
      ],
-     "icon": "Fly_04"
-    },
-    {
-     "id": 7006,
-     "name_en": "Tornado",
-     "des_en": "Unleashes a tornado at [Battle_Target_EnemyOnGround], removing all buffs and stat upgrades from the target.",
-     "power": [
-      120
-     ],
-     "cost": [
-      1,
-      70
-     ],
-     "icon": "Fly_06"
+     "icon": "Netral_06"
     }
    ],
    "battle_passive": {
@@ -94951,9 +94951,9 @@
    "active_skill": {
     "id": 14220102,
     "name_en": "Sweet Smash",
-    "des_en": "Reduces the enemy's Attack Level by 1 and Defense Level by 1, then attacks the enemy.",
+    "des_en": "Reduces the enemy's Attack Level by 1 and Defense Level by 1, then attacks the enemy and itself turns defeated.",
     "power": [
-     15
+     45
     ],
     "cost": [
      1,
@@ -94963,86 +94963,86 @@
    },
    "skill_pool1": [
     {
-     "id": 7001,
-     "name_en": "Wind Bullet",
-     "des_en": "Unleashes a wind bullet at the enemy, removing 1 stack(s) of Wet and 1 stack(s) of Swift from the target.",
+     "id": 1005,
+     "name_en": "Earth Spike",
+     "des_en": "Places a trap at the enemy's position. The target enemy's Lumi take DMG equal to 10% of their Max HP upon entry.",
      "power": [
-      55
+      0
      ],
      "cost": [
       1,
-      40
+      30
      ],
-     "icon": "Fly_01"
+     "icon": "Netral_05"
     },
     {
-     "id": 7005,
-     "name_en": "Cleansing Wind",
-     "des_en": "Unleashes cleansing wind to reset the Attack and Defense Levels of all Lumi on the field.",
+     "id": 1002,
+     "name_en": "Double-Edge",
+     "des_en": "Charges into the enemy, itself loses HP equal to 20% of the damage dealt.",
      "power": [
-      30
+      100
      ],
      "cost": [
       1,
-      30
+      50
      ],
-     "icon": "Fly_05"
+     "icon": "Netral_02"
     }
    ],
    "skill_pool2": [
     {
-     "id": 7002,
-     "name_en": "Primed",
-     "des_en": "Attacks the enemy. Guaranteed to CRIT when used as the first skill after entry.",
+     "id": 1007,
+     "name_en": "Broomwind",
+     "des_en": "Removes all traps from the field.",
      "power": [
-      75
+      0
      ],
      "cost": [
       1,
-      50
+      30
      ],
-     "icon": "Fly_02"
+     "icon": "Netral_07"
     },
     {
-     "id": 7003,
-     "name_en": "Round Trip",
-     "des_en": "Attacks the enemy and leaves.",
+     "id": 6003,
+     "name_en": "Earth Retreat",
+     "des_en": "Attacks the enemy and leaves, increasing the next Lumi's Defense Level by 1.",
      "power": [
       30
      ],
      "cost": [
       1,
-      30
+      40
      ],
-     "icon": "Fly_03"
+     "icon": "Earth_03"
     }
    ],
    "skill_pool3": [
     {
-     "id": 7004,
-     "name_en": "Storm Strike",
-     "des_en": "Changes weather to Storm, attacks [Battle_Target_EnemyOnGround], and resets Lumi switch cooldown.",
+     "id": 10006,
+     "name_en": "Sacrifice",
+     "des_en": "itself turns defeated after use, fully healing your other Lumi and removing their debuffs.",
+     "power": [
+      0
+     ],
+     "cost": [
+      1,
+      100
+     ],
+     "icon": "Bright_06"
+    },
+    {
+     "id": 1006,
+     "name_en": "Vengeance",
+     "des_en": "Attacks the enemy. Attacks 1 extra time for each allied Lumi (field + bench) defeated, up to 6 times.",
      "power": [
       40
      ],
      "cost": [
       1,
-      50
+      40
      ],
-     "icon": "Fly_04"
-    },
-    {
-     "id": 7006,
-     "name_en": "Tornado",
-     "des_en": "Unleashes a tornado at [Battle_Target_EnemyOnGround], removing all buffs and stat upgrades from the target.",
-     "power": [
-      120
-     ],
-     "cost": [
-      1,
-      70
-     ],
-     "icon": "Fly_06"
+     "icon": "Netral_06"
     }
    ],
    "battle_passive": {
@@ -100421,90 +100421,90 @@
    "active_skill": {
     "id": 15300102,
     "name_en": "Gift Delivery",
-    "des_en": "Consumes all Baubles and Candy Canes, each triggering one of the following effects: Bauble: Deals 1 hit(s) of Fire-type DMG at 20 Power. Candy Cane: Removes 1 stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore 5% of Max HP.",
+    "des_en": "Consumes all Baubles and Candy Canes, each triggering one of the following effects: Bauble: Deals 1 hit(s) of Fire-type DMG at 30 Power. Candy Cane: Removes 1 stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore 2.5% of Max HP.",
     "power": [
-     60
+     90
     ],
     "cost": [
      1,
-     40
+     60
     ],
     "icon": "Ice_153001"
    },
    "skill_pool1": [
     {
-     "id": 7001,
-     "name_en": "Wind Bullet",
-     "des_en": "Unleashes a wind bullet at the enemy, removing 1 stack(s) of Wet and 1 stack(s) of Swift from the target.",
+     "id": 1001,
+     "name_en": "Fortify",
+     "des_en": "Increases itself's Attack Level by 1 and Defense Level by 1.",
      "power": [
-      55
+      0
+     ],
+     "cost": [
+      1,
+      30
+     ],
+     "icon": "Netral_01"
+    },
+    {
+     "id": 8005,
+     "name_en": "Ice Shard",
+     "des_en": "Unleashes ice shards at the enemy, applying 1 stack(s) of Frostbite or 3 stacks if in Snow.",
+     "power": [
+      20
      ],
      "cost": [
       1,
       40
      ],
-     "icon": "Fly_01"
-    },
-    {
-     "id": 7005,
-     "name_en": "Cleansing Wind",
-     "des_en": "Unleashes cleansing wind to reset the Attack and Defense Levels of all Lumi on the field.",
-     "power": [
-      30
-     ],
-     "cost": [
-      1,
-      30
-     ],
-     "icon": "Fly_05"
+     "icon": "Ice_05"
     }
    ],
    "skill_pool2": [
     {
-     "id": 7002,
-     "name_en": "Primed",
-     "des_en": "Attacks the enemy. Guaranteed to CRIT when used as the first skill after entry.",
-     "power": [
-      75
-     ],
-     "cost": [
-      1,
-      50
-     ],
-     "icon": "Fly_02"
-    },
-    {
-     "id": 7003,
-     "name_en": "Round Trip",
-     "des_en": "Attacks the enemy and leaves.",
-     "power": [
-      30
-     ],
-     "cost": [
-      1,
-      30
-     ],
-     "icon": "Fly_03"
-    }
-   ],
-   "skill_pool3": [
-    {
-     "id": 7004,
-     "name_en": "Storm Strike",
-     "des_en": "Changes weather to Storm, attacks [Battle_Target_EnemyOnGround], and resets Lumi switch cooldown.",
+     "id": 3003,
+     "name_en": "Scorch",
+     "des_en": "Attacks the enemy, applying 2 stack(s) of Burn to it and 1 stack(s) of Burn to itself.",
      "power": [
       40
      ],
      "cost": [
       1,
-      50
+      40
      ],
-     "icon": "Fly_04"
+     "icon": "Fire_03"
     },
     {
-     "id": 7006,
-     "name_en": "Tornado",
-     "des_en": "Unleashes a tornado at [Battle_Target_EnemyOnGround], removing all buffs and stat upgrades from the target.",
+     "id": 1003,
+     "name_en": "Baton Pass",
+     "des_en": "Attacks the enemy, then leaves. Transfers itself's Attack and Defense Levels to the switched-in Lumi.",
+     "power": [
+      30
+     ],
+     "cost": [
+      1,
+      40
+     ],
+     "icon": "Netral_03"
+    }
+   ],
+   "skill_pool3": [
+    {
+     "id": 12008,
+     "name_en": "Snowball Fight",
+     "des_en": "Hurls a snowball at the enemy. SP cost decreases by 3 during Snow.",
+     "power": [
+      120
+     ],
+     "cost": [
+      1,
+      80
+     ],
+     "icon": "Fight_08"
+    },
+    {
+     "id": 11004,
+     "name_en": "Entrenched",
+     "des_en": "Summons shadows to attack the enemy. Each type of debuff on it reduces SP cost by 1, up to 5.",
      "power": [
       120
      ],
@@ -100512,7 +100512,7 @@
       1,
       70
      ],
-     "icon": "Fly_06"
+     "icon": "Dark_04"
     }
    ],
    "battle_passive": {
@@ -100631,88 +100631,88 @@
     "name_en": "Chaos Maker",
     "des_en": "Attacks [Battle_Target_EnemyOnGround], randomly applying 1 stack(s) of debuffs to them.",
     "power": [
-     50
+     60
     ],
     "cost": [
      1,
-     50
+     40
     ],
     "icon": "Ice_15310112"
    },
    "skill_pool1": [
     {
-     "id": 7001,
-     "name_en": "Wind Bullet",
-     "des_en": "Unleashes a wind bullet at the enemy, removing 1 stack(s) of Wet and 1 stack(s) of Swift from the target.",
+     "id": 1001,
+     "name_en": "Fortify",
+     "des_en": "Increases itself's Attack Level by 1 and Defense Level by 1.",
      "power": [
-      55
+      0
+     ],
+     "cost": [
+      1,
+      30
+     ],
+     "icon": "Netral_01"
+    },
+    {
+     "id": 8005,
+     "name_en": "Ice Shard",
+     "des_en": "Unleashes ice shards at the enemy, applying 1 stack(s) of Frostbite or 3 stacks if in Snow.",
+     "power": [
+      20
      ],
      "cost": [
       1,
       40
      ],
-     "icon": "Fly_01"
-    },
-    {
-     "id": 7005,
-     "name_en": "Cleansing Wind",
-     "des_en": "Unleashes cleansing wind to reset the Attack and Defense Levels of all Lumi on the field.",
-     "power": [
-      30
-     ],
-     "cost": [
-      1,
-      30
-     ],
-     "icon": "Fly_05"
+     "icon": "Ice_05"
     }
    ],
    "skill_pool2": [
     {
-     "id": 7002,
-     "name_en": "Primed",
-     "des_en": "Attacks the enemy. Guaranteed to CRIT when used as the first skill after entry.",
-     "power": [
-      75
-     ],
-     "cost": [
-      1,
-      50
-     ],
-     "icon": "Fly_02"
-    },
-    {
-     "id": 7003,
-     "name_en": "Round Trip",
-     "des_en": "Attacks the enemy and leaves.",
-     "power": [
-      30
-     ],
-     "cost": [
-      1,
-      30
-     ],
-     "icon": "Fly_03"
-    }
-   ],
-   "skill_pool3": [
-    {
-     "id": 7004,
-     "name_en": "Storm Strike",
-     "des_en": "Changes weather to Storm, attacks [Battle_Target_EnemyOnGround], and resets Lumi switch cooldown.",
+     "id": 3003,
+     "name_en": "Scorch",
+     "des_en": "Attacks the enemy, applying 2 stack(s) of Burn to it and 1 stack(s) of Burn to itself.",
      "power": [
       40
      ],
      "cost": [
       1,
-      50
+      40
      ],
-     "icon": "Fly_04"
+     "icon": "Fire_03"
     },
     {
-     "id": 7006,
-     "name_en": "Tornado",
-     "des_en": "Unleashes a tornado at [Battle_Target_EnemyOnGround], removing all buffs and stat upgrades from the target.",
+     "id": 1003,
+     "name_en": "Baton Pass",
+     "des_en": "Attacks the enemy, then leaves. Transfers itself's Attack and Defense Levels to the switched-in Lumi.",
+     "power": [
+      30
+     ],
+     "cost": [
+      1,
+      40
+     ],
+     "icon": "Netral_03"
+    }
+   ],
+   "skill_pool3": [
+    {
+     "id": 12008,
+     "name_en": "Snowball Fight",
+     "des_en": "Hurls a snowball at the enemy. SP cost decreases by 3 during Snow.",
+     "power": [
+      120
+     ],
+     "cost": [
+      1,
+      80
+     ],
+     "icon": "Fight_08"
+    },
+    {
+     "id": 11004,
+     "name_en": "Entrenched",
+     "des_en": "Summons shadows to attack the enemy. Each type of debuff on it reduces SP cost by 1, up to 5.",
      "power": [
       120
      ],
@@ -100720,7 +100720,7 @@
       1,
       70
      ],
-     "icon": "Fly_06"
+     "icon": "Dark_04"
     }
    ],
    "battle_passive": null,
@@ -102688,7 +102688,7 @@
     "Dragon"
    ],
    "genius": "Battle",
-   "story_en": "Pinkasaur Peach lets out mewing roars at every passerby, convinced it is the fiercest and most adorable cat—wait, dinosaur—in the eyes of Explorers.",
+   "story_en": "Pinkasaur Peach lets out mewing roars at every passerby, convinced it is the fiercest and most adorable cat\u2014wait, dinosaur\u2014in the eyes of Explorers.",
    "hp": [
     68,
     100
@@ -103347,7 +103347,7 @@
     "Neutral"
    ],
    "genius": "Work",
-   "story_en": "What do humans worry about every day? Peach just can't figure it out. So it puts on a little yellow hat, slings on a big backpack, and sets off to find out—just like an elementary schooler.",
+   "story_en": "What do humans worry about every day? Peach just can't figure it out. So it puts on a little yellow hat, slings on a big backpack, and sets off to find out\u2014just like an elementary schooler.",
    "hp": [
     52,
     76
@@ -104353,7 +104353,7 @@
     "Neutral"
    ],
    "genius": "Battle",
-   "story_en": "Emperor Dogdon has declared that everything in sight is its territory. To assert its authority, it patrols every day and picks up everything it likes along the way. And as for the things it does not—those belong to it, too.",
+   "story_en": "Emperor Dogdon has declared that everything in sight is its territory. To assert its authority, it patrols every day and picks up everything it likes along the way. And as for the things it does not\u2014those belong to it, too.",
    "hp": [
     63,
     95
@@ -105301,7 +105301,7 @@
    "active_skill": {
     "id": 100230102,
     "name_en": "Sharkitty Bite",
-    "des_en": "Attacks the enemy with 35% Pierce. If not Full, instead gains 4 Cat Treat(s) and leaves after using this skill.",
+    "des_en": "Attacks the enemy. If itself carries Cat Treats, the attack gains 35% Pierce. If itself carries no Cat Treats, it gains 4 Cat Treat(s) and leaves.",
     "power": [
      40
     ],
@@ -105948,7 +105948,7 @@
     "Fairy"
    ],
    "genius": "Battle",
-   "story_en": "Koi Sharkitty are convinced that they bring good luck, so every time they make a mess, they hold their heads high and wait for something good to happen. Their scale-patterned fur glows with a warm golden light. Explorers offer cat treats and dried fish to Koi Sharkitty. No one knows whether this is for a blessing or simply cat-owner instinct—probably both.",
+   "story_en": "Koi Sharkitty are convinced that they bring good luck, so every time they make a mess, they hold their heads high and wait for something good to happen. Their scale-patterned fur glows with a warm golden light. Explorers offer cat treats and dried fish to Koi Sharkitty. No one knows whether this is for a blessing or simply cat-owner instinct\u2014probably both.",
    "hp": [
     73,
     105
@@ -105985,7 +105985,7 @@
    "active_skill": {
     "id": 100260202,
     "name_en": "Koi Tail Whip",
-    "des_en": "Attacks the enemy. For every 1 Cat Treat(s) itself has, this skill gains 5 extra Power, up to 40 extra Power. If not Full, instead gains 4 Cat Treat(s) and immediately leaves after using this skill.",
+    "des_en": "Attacks the enemy. For every 1 Cat Treat(s) itself carries, this skill gains 5 Power, up to 40 extra Power. If itself carries no Cat Treats, it gains 4 Cat Treat(s) and leaves.",
     "power": [
      60
     ],
@@ -106424,7 +106424,7 @@
    "active_skill": {
     "id": 100280102,
     "name_en": "Orange Roll",
-    "des_en": "Exertion Skill: Attacks the enemy, increasing itself's Defense Level by 1 and reducing the DMG taken from the next 1 skills by 75%. If not Full, instead gains 4 Cat Treat(s) and leaves after using this skill.",
+    "des_en": "Exertion Skill: Attacks the enemy. If itself carries Cat Treats, it gains 1 Defense Level(s) and takes less DMG from the next 1 skill(s) by 75%. If itself carries no Cat Treats, it gains 4 Cat Treat(s) and leaves.",
     "power": [
      30
     ],
@@ -107062,7 +107062,7 @@
     "Neutral"
    ],
    "genius": "Work",
-   "story_en": "Capy Goma always sneaks into a Capy herd, soaking in the water and munching away. But its cover is blown every time—no real Capy is ever that lively!",
+   "story_en": "Capy Goma always sneaks into a Capy herd, soaking in the water and munching away. But its cover is blown every time\u2014no real Capy is ever that lively!",
    "hp": [
     42,
     66
@@ -107288,7 +107288,7 @@
     "Grass"
    ],
    "genius": "Work",
-   "story_en": "Thanks to its irresistibly adorable looks, Pan Pan Goma always gets bamboo from people. It doesn't matter if it can't chew through them—it will treasure every stalk like a prized possession.",
+   "story_en": "Thanks to its irresistibly adorable looks, Pan Pan Goma always gets bamboo from people. It doesn't matter if it can't chew through them\u2014it will treasure every stalk like a prized possession.",
    "hp": [
     42,
     66
@@ -108077,7 +108077,7 @@
     "Dark"
    ],
    "genius": "Battle",
-   "story_en": "Big Bad Goma always waves its paws and lets out a howling \"woo-woo\"—all in preparation for Little Red Peach's performance.",
+   "story_en": "Big Bad Goma always waves its paws and lets out a howling \"woo-woo\"\u2014all in preparation for Little Red Peach's performance.",
    "hp": [
     63,
     95
@@ -108448,7 +108448,7 @@
    "active_skill": {
     "id": 100370102,
     "name_en": "Nine-Toothed Rake",
-    "des_en": "Attacks the enemy. If this is itself's odd-numbered cast, restores an extra 30% of Max HP. If this is an even-numbered cast, the number of hits changes to 2–5.",
+    "des_en": "Attacks the enemy. If this is itself's odd-numbered cast, restores an extra 30% of Max HP. If this is an even-numbered cast, the number of hits changes to 2\u20135.",
     "power": [
      25
     ],
@@ -110400,7 +110400,7 @@
     "Fight"
    ],
    "genius": "Battle",
-   "story_en": "Years of relentless training have given Brawnturion a perfectly sculpted physique. It treats the battlefield as a stage and every battle as a performance, striking its most dashing poses between attacks—though it often ends up blushing at itself afterward.",
+   "story_en": "Years of relentless training have given Brawnturion a perfectly sculpted physique. It treats the battlefield as a stage and every battle as a performance, striking its most dashing poses between attacks\u2014though it often ends up blushing at itself afterward.",
    "hp": [
     68,
     100
