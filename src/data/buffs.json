@@ -1,11 +1,11 @@
 {
  "meta": {
-  "source": "res 104 vibstream 847a54c4d23c39c4acb681cef141ec04 BattleBuff/MultilingualEN text+params patched onto res 96 ownership index (owners unchanged); BattleBuff schema res 96, parses res 104 to exact EOF (2341 rows)",
-  "total_rows": 2341,
+  "source": "res 96 vibstream e50216480e7c20fb511599000235acfa tables BattleBuff / BattleEffect / TrainerSkill / MultilingualEN; BattleBuff schema from res 96 Game.dll (dlls bea7ceaf8d51e244b5729a7d622efce4)",
+  "total_rows": 2215,
   "total_buff_ids": 995,
   "total_entries": 998,
-  "named_entries": 120,
-  "unnamed_entries": 878,
+  "named_entries": 118,
+  "unnamed_entries": 880,
   "buffs": 4,
   "debuffs": 10,
   "marks": 6,
@@ -13,7 +13,7 @@
   "named_buffs": 4,
   "named_debuffs": 9,
   "named_marks": 5,
-  "named_unknown_kind": 102,
+  "named_unknown_kind": 100,
   "entries_with_owners": 583,
   "named_entries_with_owners": 57,
   "ownership_method": "table-proven: BattlePassive.BuffList + ActiveSkill SkillEffect -> BattleEffect AddBuff (following JumpToSkill/ReleaseSkill/ChangeSkill/CreateTrap/Random/DelayEffect), plus BattleBuff EffectId AddBuff chains as source='via_buff'; AddBuff with negative buff_lv and no BattleBuff row is relation='reduces'; TrainerSkill sources listed separately, not as Lumi owners",
@@ -45474,7 +45474,7 @@
    "id": 11850103,
    "key": "11850103",
    "name_en": "Laceration",
-   "des_en": "When the affected Lumi takes a Basic Attack, it loses 0.20000000298023224% of Max HP, stacking up to 20 times.",
+   "des_en": "When the affected Lumi performs a Basic Attack, it loses 0.20000000298023224% of Max HP, stacking up to 20 times.",
    "kind": "debuff",
    "buff_type": 3,
    "icon": "Buff_118501",
@@ -45482,140 +45482,140 @@
     {
      "lv": 1,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 0.20000000298023224% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 0.20000000298023224% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 2,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 0.4000000059604645% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 0.4000000059604645% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 3,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 0.6000000238418579% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 0.6000000238418579% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 4,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 0.800000011920929% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 0.800000011920929% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 5,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 1% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 1% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 6,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 1.2000000476837158% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 1.2000000476837158% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 7,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 1.399999976158142% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 1.399999976158142% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 8,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 1.600000023841858% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 1.600000023841858% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 9,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 1.7999999523162842% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 1.7999999523162842% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 10,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 2% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 2% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 11,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 2.200000047683716% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 2.200000047683716% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 12,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 2.4000000953674316% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 2.4000000953674316% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 13,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 2.5999999046325684% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 2.5999999046325684% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 14,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 2.799999952316284% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 2.799999952316284% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 15,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 3% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 3% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 16,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 3.200000047683716% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 3.200000047683716% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 17,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 3.4000000953674316% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 3.4000000953674316% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 18,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 3.5999999046325684% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 3.5999999046325684% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 19,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 3.799999952316284% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 3.799999952316284% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     },
     {
      "lv": 20,
      "name_en": "Laceration",
-     "des_en": "When the affected Lumi takes a Basic Attack, it loses 4% of Max HP, stacking up to 20 times.",
+     "des_en": "When the affected Lumi performs a Basic Attack, it loses 4% of Max HP, stacking up to 20 times.",
      "icon": "Buff_118501",
      "buff_type": 3
     }
@@ -58608,7 +58608,7 @@
    "id": 14000101,
    "key": "14000101",
    "name_en": "Bud",
-   "des_en": "CRIT Rate +8% per stack, stacking up to 4 times.",
+   "des_en": "CRIT Rate +6% per stack, stacking up to 4 times.",
    "kind": "unknown",
    "buff_type": 0,
    "icon": "Mistletoe",
@@ -58616,28 +58616,28 @@
     {
      "lv": 1,
      "name_en": "Bud",
-     "des_en": "CRIT Rate +8% per stack, stacking up to 4 times.",
+     "des_en": "CRIT Rate +6% per stack, stacking up to 4 times.",
      "icon": "Mistletoe",
      "buff_type": 0
     },
     {
      "lv": 2,
      "name_en": "Bud",
-     "des_en": "CRIT Rate +8% per stack, stacking up to 4 times.",
+     "des_en": "CRIT Rate +6% per stack, stacking up to 4 times.",
      "icon": "Mistletoe",
      "buff_type": 0
     },
     {
      "lv": 3,
      "name_en": "Bud",
-     "des_en": "CRIT Rate +8% per stack, stacking up to 4 times.",
+     "des_en": "CRIT Rate +6% per stack, stacking up to 4 times.",
      "icon": "Mistletoe",
      "buff_type": 0
     },
     {
      "lv": 4,
      "name_en": "Bud",
-     "des_en": "CRIT Rate +8% per stack, stacking up to 4 times.",
+     "des_en": "CRIT Rate +6% per stack, stacking up to 4 times.",
      "icon": "Mistletoe",
      "buff_type": 0
     }
@@ -58686,7 +58686,7 @@
    "id": 14000102,
    "key": "14000102",
    "name_en": "Thriving",
-   "des_en": "Skill DMG +8% per stack, stacking up to 4 times.",
+   "des_en": "Skill DMG +10% per stack, stacking up to 4 times.",
    "kind": "unknown",
    "buff_type": 0,
    "icon": "bell",
@@ -58694,28 +58694,28 @@
     {
      "lv": 1,
      "name_en": "Thriving",
-     "des_en": "Skill DMG +8% per stack, stacking up to 4 times.",
+     "des_en": "Skill DMG +10% per stack, stacking up to 4 times.",
      "icon": "bell",
      "buff_type": 0
     },
     {
      "lv": 2,
      "name_en": "Thriving",
-     "des_en": "Skill DMG +8% per stack, stacking up to 4 times.",
+     "des_en": "Skill DMG +10% per stack, stacking up to 4 times.",
      "icon": "bell",
      "buff_type": 0
     },
     {
      "lv": 3,
      "name_en": "Thriving",
-     "des_en": "Skill DMG +8% per stack, stacking up to 4 times.",
+     "des_en": "Skill DMG +10% per stack, stacking up to 4 times.",
      "icon": "bell",
      "buff_type": 0
     },
     {
      "lv": 4,
      "name_en": "Thriving",
-     "des_en": "Skill DMG +8% per stack, stacking up to 4 times.",
+     "des_en": "Skill DMG +10% per stack, stacking up to 4 times.",
      "icon": "bell",
      "buff_type": 0
     }
@@ -59066,7 +59066,7 @@
    "id": 14020402,
    "key": "14020402",
    "name_en": "Thriving - Variant",
-   "des_en": "Skill DMG +6% per stack, stacking up to 5 times.",
+   "des_en": "Skill DMG +10% per stack, stacking up to 5 times.",
    "kind": "unknown",
    "buff_type": 0,
    "icon": "bell",
@@ -59074,35 +59074,35 @@
     {
      "lv": 1,
      "name_en": "Thriving - Variant",
-     "des_en": "Skill DMG +6% per stack, stacking up to 5 times.",
+     "des_en": "Skill DMG +10% per stack, stacking up to 5 times.",
      "icon": "bell",
      "buff_type": 0
     },
     {
      "lv": 2,
      "name_en": "Thriving - Variant",
-     "des_en": "Skill DMG +6% per stack, stacking up to 5 times.",
+     "des_en": "Skill DMG +10% per stack, stacking up to 5 times.",
      "icon": "bell",
      "buff_type": 0
     },
     {
      "lv": 3,
      "name_en": "Thriving - Variant",
-     "des_en": "Skill DMG +6% per stack, stacking up to 5 times.",
+     "des_en": "Skill DMG +10% per stack, stacking up to 5 times.",
      "icon": "bell",
      "buff_type": 0
     },
     {
      "lv": 4,
      "name_en": "Thriving - Variant",
-     "des_en": "Skill DMG +6% per stack, stacking up to 5 times.",
+     "des_en": "Skill DMG +10% per stack, stacking up to 5 times.",
      "icon": "bell",
      "buff_type": 0
     },
     {
      "lv": 5,
      "name_en": "Thriving - Variant",
-     "des_en": "Skill DMG +6% per stack, stacking up to 5 times.",
+     "des_en": "Skill DMG +10% per stack, stacking up to 5 times.",
      "icon": "bell",
      "buff_type": 0
     }
@@ -61408,80 +61408,80 @@
   {
    "id": 15300102,
    "key": "15300102",
-   "name_en": "Bauble",
-   "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
+   "name_en": "",
+   "des_en": "",
    "kind": "unknown",
    "buff_type": 0,
-   "icon": "Buff_153002",
+   "icon": "",
    "levels": [
     {
      "lv": 1,
-     "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "Buff_153002",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 2,
-     "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "Buff_153002",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 3,
-     "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "Buff_153002",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 4,
-     "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "Buff_153002",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 5,
-     "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "Buff_153002",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 6,
-     "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "Buff_153002",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 7,
-     "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "Buff_153002",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 8,
-     "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "Buff_153002",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 9,
-     "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "Buff_153002",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 10,
-     "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "Buff_153002",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     }
    ],
@@ -61491,80 +61491,80 @@
   {
    "id": 15300103,
    "key": "15300103",
-   "name_en": "Candy Cane",
-   "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
+   "name_en": "",
+   "des_en": "",
    "kind": "unknown",
    "buff_type": 0,
-   "icon": "Buff_153001",
+   "icon": "",
    "levels": [
     {
      "lv": 1,
-     "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "Buff_153001",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 2,
-     "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "Buff_153001",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 3,
-     "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "Buff_153001",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 4,
-     "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "Buff_153001",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 5,
-     "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "Buff_153001",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 6,
-     "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "Buff_153001",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 7,
-     "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "Buff_153001",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 8,
-     "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "Buff_153001",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 9,
-     "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "Buff_153001",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     },
     {
      "lv": 10,
-     "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "Buff_153001",
+     "name_en": "",
+     "des_en": "",
+     "icon": "",
      "buff_type": 0
     }
    ],
@@ -61575,79 +61575,79 @@
    "id": 15300104,
    "key": "15300104",
    "name_en": "Bauble",
-   "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
+   "des_en": "Using an exclusive skill deals {1} hit(s) of Fire-type DMG at {2} Power for every {0} Bauble(s).",
    "kind": "unknown",
    "buff_type": 0,
-   "icon": "",
+   "icon": "Buff_153002",
    "levels": [
     {
      "lv": 1,
      "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "",
+     "des_en": "Using an exclusive skill deals {1} hit(s) of Fire-type DMG at {2} Power for every {0} Bauble(s).",
+     "icon": "Buff_153002",
      "buff_type": 0
     },
     {
      "lv": 2,
      "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "",
+     "des_en": "Using an exclusive skill deals {1} hit(s) of Fire-type DMG at {2} Power for every {0} Bauble(s).",
+     "icon": "Buff_153002",
      "buff_type": 0
     },
     {
      "lv": 3,
      "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "",
+     "des_en": "Using an exclusive skill deals {1} hit(s) of Fire-type DMG at {2} Power for every {0} Bauble(s).",
+     "icon": "Buff_153002",
      "buff_type": 0
     },
     {
      "lv": 4,
      "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "",
+     "des_en": "Using an exclusive skill deals {1} hit(s) of Fire-type DMG at {2} Power for every {0} Bauble(s).",
+     "icon": "Buff_153002",
      "buff_type": 0
     },
     {
      "lv": 5,
      "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "",
+     "des_en": "Using an exclusive skill deals {1} hit(s) of Fire-type DMG at {2} Power for every {0} Bauble(s).",
+     "icon": "Buff_153002",
      "buff_type": 0
     },
     {
      "lv": 6,
      "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "",
+     "des_en": "Using an exclusive skill deals {1} hit(s) of Fire-type DMG at {2} Power for every {0} Bauble(s).",
+     "icon": "Buff_153002",
      "buff_type": 0
     },
     {
      "lv": 7,
      "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "",
+     "des_en": "Using an exclusive skill deals {1} hit(s) of Fire-type DMG at {2} Power for every {0} Bauble(s).",
+     "icon": "Buff_153002",
      "buff_type": 0
     },
     {
      "lv": 8,
      "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "",
+     "des_en": "Using an exclusive skill deals {1} hit(s) of Fire-type DMG at {2} Power for every {0} Bauble(s).",
+     "icon": "Buff_153002",
      "buff_type": 0
     },
     {
      "lv": 9,
      "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "",
+     "des_en": "Using an exclusive skill deals {1} hit(s) of Fire-type DMG at {2} Power for every {0} Bauble(s).",
+     "icon": "Buff_153002",
      "buff_type": 0
     },
     {
      "lv": 10,
      "name_en": "Bauble",
-     "des_en": "For every 1 Bauble(s) carried, Exclusive Skills deal 1 hit(s) of Fire-type DMG at 30 Power. Max 10 Baubles.",
-     "icon": "",
+     "des_en": "Using an exclusive skill deals {1} hit(s) of Fire-type DMG at {2} Power for every {0} Bauble(s).",
+     "icon": "Buff_153002",
      "buff_type": 0
     }
    ],
@@ -61671,79 +61671,79 @@
    "id": 15300105,
    "key": "15300105",
    "name_en": "Candy Cane",
-   "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
+   "des_en": "When an Exclusive Skill is used, for every {0} Candy Cane(s), removes {1} stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore {2}% of Max HP.",
    "kind": "unknown",
    "buff_type": 0,
-   "icon": "",
+   "icon": "Buff_153001",
    "levels": [
     {
      "lv": 1,
      "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "",
+     "des_en": "When an Exclusive Skill is used, for every {0} Candy Cane(s), removes {1} stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore {2}% of Max HP.",
+     "icon": "Buff_153001",
      "buff_type": 0
     },
     {
      "lv": 2,
      "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "",
+     "des_en": "When an Exclusive Skill is used, for every {0} Candy Cane(s), removes {1} stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore {2}% of Max HP.",
+     "icon": "Buff_153001",
      "buff_type": 0
     },
     {
      "lv": 3,
      "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "",
+     "des_en": "When an Exclusive Skill is used, for every {0} Candy Cane(s), removes {1} stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore {2}% of Max HP.",
+     "icon": "Buff_153001",
      "buff_type": 0
     },
     {
      "lv": 4,
      "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "",
+     "des_en": "When an Exclusive Skill is used, for every {0} Candy Cane(s), removes {1} stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore {2}% of Max HP.",
+     "icon": "Buff_153001",
      "buff_type": 0
     },
     {
      "lv": 5,
      "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "",
+     "des_en": "When an Exclusive Skill is used, for every {0} Candy Cane(s), removes {1} stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore {2}% of Max HP.",
+     "icon": "Buff_153001",
      "buff_type": 0
     },
     {
      "lv": 6,
      "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "",
+     "des_en": "When an Exclusive Skill is used, for every {0} Candy Cane(s), removes {1} stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore {2}% of Max HP.",
+     "icon": "Buff_153001",
      "buff_type": 0
     },
     {
      "lv": 7,
      "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "",
+     "des_en": "When an Exclusive Skill is used, for every {0} Candy Cane(s), removes {1} stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore {2}% of Max HP.",
+     "icon": "Buff_153001",
      "buff_type": 0
     },
     {
      "lv": 8,
      "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "",
+     "des_en": "When an Exclusive Skill is used, for every {0} Candy Cane(s), removes {1} stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore {2}% of Max HP.",
+     "icon": "Buff_153001",
      "buff_type": 0
     },
     {
      "lv": 9,
      "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "",
+     "des_en": "When an Exclusive Skill is used, for every {0} Candy Cane(s), removes {1} stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore {2}% of Max HP.",
+     "icon": "Buff_153001",
      "buff_type": 0
     },
     {
      "lv": 10,
      "name_en": "Candy Cane",
-     "des_en": "For every 1 Candy Cane(s) carried, Exclusive Skills remove 1 stack(s) of each of your Lumi's debuffs and stat degrades. If they have no debuffs or stat degrades, they restore 2.5% of Max HP. Max 10 Candy Canes.",
-     "icon": "",
+     "des_en": "When an Exclusive Skill is used, for every {0} Candy Cane(s), removes {1} stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore {2}% of Max HP.",
+     "icon": "Buff_153001",
      "buff_type": 0
     }
    ],
@@ -62842,7 +62842,7 @@
    "id": 100230101,
    "key": "100230101",
    "name_en": "Cat Treat",
-   "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+   "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
    "kind": "unknown",
    "buff_type": 0,
    "icon": "cat_treat",
@@ -62850,140 +62850,140 @@
     {
      "lv": 1,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 2,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 3,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 4,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 5,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 6,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 7,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 8,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 9,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 10,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 11,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 12,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 13,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 14,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 15,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 16,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 17,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 18,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 19,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     },
     {
      "lv": 20,
      "name_en": "Cat Treat",
-     "des_en": "Sharkitty has plenty of Cat Treats and is not hungry yet",
+     "des_en": "There are plenty of Cat Treats. Sharkitty is full.",
      "icon": "cat_treat",
      "buff_type": 0
     }
